@@ -1,0 +1,41 @@
+{
+  "id": "7424fa46-7656-48d9-8832-f4ec7c57c4eb",
+  "title": "未命名",
+  "artist": "",
+  "folderId": "4c71b55c-fe8a-40d7-8b01-81994c8cd7bd",
+  "filePath": "data/scores/7424fa46-7656-48d9-8832-f4ec7c57c4eb.json",
+  "sections": [
+    {
+      "id": "96a639a6-5db8-4413-8c33-50964af4d351",
+      "label": "主歌",
+      "lines": [
+        {
+          "lyric": " ",
+          "chords": []
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776322295917,
+  "favorite": false,
+  "createdAt": 1776322294156,
+  "rawText": "Title: 未命名\n\n[主歌]"
+}

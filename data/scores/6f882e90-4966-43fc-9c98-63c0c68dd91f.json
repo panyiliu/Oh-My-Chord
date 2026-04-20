@@ -1,0 +1,30 @@
+{
+  "id": "6f882e90-4966-43fc-9c98-63c0c68dd91f",
+  "title": "未命名",
+  "artist": "",
+  "folderId": null,
+  "rawText": "",
+  "sections": [],
+  "style": {
+    "columns": 1,
+    "syncRawPreviewTypography": false,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "createdAt": 1776328595754,
+  "updatedAt": 1776328595754,
+  "favorite": false
+}

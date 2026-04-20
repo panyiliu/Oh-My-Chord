@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat \"D:/Coding/cursorrule/.cursor/rules/\"*.mdc)",
+      "Bash(cat \"D:/Coding/cursorrule/.cursor/rules/\"*)"
+    ]
+  }
+}

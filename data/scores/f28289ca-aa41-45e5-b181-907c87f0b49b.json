@@ -1,0 +1,460 @@
+{
+  "id": "f28289ca-aa41-45e5-b181-907c87f0b49b",
+  "title": "Leaving On A Jet Plane1 副本 副本 副本",
+  "artist": "John Denver",
+  "folderId": "4c71b55c-fe8a-40d7-8b01-81994c8cd7bd",
+  "filePath": "data/scores/f28289ca-aa41-45e5-b181-907c87f0b49b.json",
+  "sections": [
+    {
+      "id": "5cccdeea-34c2-4162-83b8-95d5848d24e5",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "Take Me Home, Country Roads",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "by John Denver02大V大V ",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Capo 2",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "8d10915b-2965-434c-a086-148bb543fb8f",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "  Almost Heaven, West Virginia, Blue Ridge Mountains, Shenandoah River.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "Em",
+              "charIndex": 15
+            },
+            {
+              "chord": "D",
+              "charIndex": 30
+            },
+            {
+              "chord": "C",
+              "charIndex": 54
+            },
+            {
+              "chord": "G",
+              "charIndex": 65
+            }
+          ],
+          "chordSourceLine": "G              Em             D                       C          G"
+        },
+        {
+          "lyric": "  Life is old there, older than the trees, younger than the mountains, growin' ",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "Em",
+              "charIndex": 21
+            },
+            {
+              "chord": "D",
+              "charIndex": 43
+            },
+            {
+              "chord": "C",
+              "charIndex": 71
+            }
+          ],
+          "chordSourceLine": "G                    Em                    D                           C"
+        },
+        {
+          "lyric": "like a breeze.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 9
+            }
+          ],
+          "chordSourceLine": "         G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "fe0c019c-8192-4f36-8158-c36c85e18f4c",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "          ",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "G/D",
+              "charIndex": 3
+            },
+            {
+              "chord": "x4",
+              "charIndex": 8
+            }
+          ],
+          "chordSourceLine": "G  G/D  x4"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "2efd4651-66e8-4d97-afbc-190bcbe8c0d8",
+      "label": "Verse 2",
+      "lines": [
+        {
+          "lyric": " All my memories  gather 'round her, miner's lady, stranger to blue water.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "Em",
+              "charIndex": 16
+            },
+            {
+              "chord": "D",
+              "charIndex": 35
+            },
+            {
+              "chord": "C",
+              "charIndex": 51
+            },
+            {
+              "chord": "G",
+              "charIndex": 68
+            }
+          ],
+          "chordSourceLine": "G               Em                 D               C                G"
+        },
+        {
+          "lyric": "  Dark and dusty, painted on the sky, misty taste of moonshine, teardrop in my eye.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "Em",
+              "charIndex": 18
+            },
+            {
+              "chord": "D",
+              "charIndex": 38
+            },
+            {
+              "chord": "C",
+              "charIndex": 64
+            },
+            {
+              "chord": "G",
+              "charIndex": 79
+            }
+          ],
+          "chordSourceLine": "G                 Em                  D                         C              G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "cec6b214-8e2f-452a-9c01-17e8b291132f",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "Country Roads, take me home, to the place I belong",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "D",
+              "charIndex": 23
+            },
+            {
+              "chord": "Em",
+              "charIndex": 36
+            },
+            {
+              "chord": "C",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "        G              D            Em        C"
+        },
+        {
+          "lyric": "West Virginia, mountain mama, take me home, country roads.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            },
+            {
+              "chord": "C",
+              "charIndex": 38
+            },
+            {
+              "chord": "G",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "        G               D             C             G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "5368e6b7-254c-4d58-8336-4cd778a0e4c9",
+      "label": "Bridge",
+      "lines": [
+        {
+          "lyric": " I hear her voice, in the mornin' hour she calls me.",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 0
+            },
+            {
+              "chord": "D/F#",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "Em          D/F#          G"
+        },
+        {
+          "lyric": "The radio reminds me of my home far away.",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 4
+            },
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "D",
+              "charIndex": 27
+            }
+          ],
+          "chordSourceLine": "    C       G              D"
+        },
+        {
+          "lyric": "And drivin' down the road I get a feelin' that I should have been home ",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 4
+            },
+            {
+              "chord": "F",
+              "charIndex": 21
+            },
+            {
+              "chord": "C",
+              "charIndex": 34
+            },
+            {
+              "chord": "G",
+              "charIndex": 49
+            }
+          ],
+          "chordSourceLine": "    Em               F            C              G"
+        },
+        {
+          "lyric": "yesterday, yesterday.",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            },
+            {
+              "chord": "D7",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "D                D7"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "f3248c48-a6b4-4a6b-b489-808ed1227679",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "Country Roads, take me home, to the place I belong",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "D",
+              "charIndex": 23
+            },
+            {
+              "chord": "Em",
+              "charIndex": 36
+            },
+            {
+              "chord": "C",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "        G              D            Em        C"
+        },
+        {
+          "lyric": "West Virginia, mountain mama, take me home, country roads.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            },
+            {
+              "chord": "C",
+              "charIndex": 38
+            },
+            {
+              "chord": "G",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "        G               D             C             G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Country Roads, take me home, to the place I belong",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "D",
+              "charIndex": 23
+            },
+            {
+              "chord": "Em",
+              "charIndex": 36
+            },
+            {
+              "chord": "C",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "        G              D            Em        C"
+        },
+        {
+          "lyric": "West Virginia, mountain mama, take me home, country roads.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            },
+            {
+              "chord": "C",
+              "charIndex": 38
+            },
+            {
+              "chord": "G",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "        G               D             C             G"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "\"Times New Roman\", Times, serif",
+    "sectionFontSize": 17,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 14,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "lyricFontSize": 19,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.57
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776310410987,
+  "favorite": false,
+  "createdAt": 1776266474953,
+  "rawText": "Take Me Home, Country Roads\nby John Denver02大V大V \n\nCapo 2\n\n[Verse 1]\nG              Em             D                       C          G\n  Almost Heaven, West Virginia, Blue Ridge Mountains, Shenandoah River.\nG                    Em                    D                           C\n  Life is old there, older than the trees, younger than the mountains, growin' \n         G\nlike a breeze.\n\n\n[Intro]\nG  G/D  x4\n\n[Verse 2]\nG               Em                 D               C                G\n All my memories  gather 'round her, miner's lady, stranger to blue water.\nG                 Em                  D                         C              G\n  Dark and dusty, painted on the sky, misty taste of moonshine, teardrop in my eye.\n\n[Chorus]\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads.\n\n[Bridge]\nEm          D/F#          G\n I hear her voice, in the mornin' hour she calls me.\n    C       G              D\nThe radio reminds me of my home far away.\n    Em               F            C              G\nAnd drivin' down the road I get a feelin' that I should have been home \nD                D7\nyesterday, yesterday.\n\n[Chorus]\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads.\n\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads."
+}

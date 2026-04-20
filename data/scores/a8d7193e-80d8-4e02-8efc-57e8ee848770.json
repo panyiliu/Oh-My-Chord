@@ -1,0 +1,29 @@
+{
+  "id": "a8d7193e-80d8-4e02-8efc-57e8ee848770",
+  "title": "未命名",
+  "artist": "",
+  "folderId": null,
+  "rawText": "",
+  "sections": [],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "createdAt": 1776268512050,
+  "updatedAt": 1776268512050,
+  "favorite": false
+}

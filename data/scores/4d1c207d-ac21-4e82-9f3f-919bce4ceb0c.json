@@ -1,0 +1,927 @@
+{
+  "id": "4d1c207d-ac21-4e82-9f3f-919bce4ceb0c",
+  "title": "Sunday Morning",
+  "artist": "Maroon 5",
+  "folderId": null,
+  "filePath": "data/scores/4d1c207d-ac21-4e82-9f3f-919bce4ceb0c.json",
+  "sections": [
+    {
+      "id": "5c32c27b-4462-450f-a77a-e1e9df962870",
+      "label": "Tabs during instrumental",
+      "lines": [
+        {
+          "lyric": "e|------------------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "B|------------------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G|------------------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "D|------1-2---------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "A|--3---------2-1-0---2-3-----2-3-----2-3-----------------1-3-|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "E|------------------------3-------2-------1----1-3-----3------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "e|----------------------------------------------------0-------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "B|----------------------------------------------------1---5---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G|----------------------------------------------------0---3---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "D|------1-2-------------------------------------------2---5---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "A|--3---------2-1-0---2-3-----2-3-----2-3-------------3---4---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "E|------------------------3-------2-------1----1-3------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "46639209-f12c-46a6-9675-0b71e04f41b2",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "-",
+              "charIndex": 4
+            },
+            {
+              "chord": "G7",
+              "charIndex": 6
+            },
+            {
+              "chord": "-",
+              "charIndex": 9
+            },
+            {
+              "chord": "C",
+              "charIndex": 11
+            }
+          ],
+          "chordSourceLine": "Dm7 - G7 - C"
+        },
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "-",
+              "charIndex": 4
+            },
+            {
+              "chord": "G7",
+              "charIndex": 6
+            },
+            {
+              "chord": "-",
+              "charIndex": 9
+            },
+            {
+              "chord": "C",
+              "charIndex": 11
+            }
+          ],
+          "chordSourceLine": "Dm7 - G7 - C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "88582e9f-aa67-4095-be46-f077d042d3fd",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "   Sunday morning rain is falling",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 11
+            },
+            {
+              "chord": "C",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "Dm7        G7             C"
+        },
+        {
+          "lyric": "   Steal some covers share some skin",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 14
+            },
+            {
+              "chord": "C",
+              "charIndex": 28
+            }
+          ],
+          "chordSourceLine": "Dm7           G7            C"
+        },
+        {
+          "lyric": "   Clouds are shrouding us in moments unforgettable",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 14
+            },
+            {
+              "chord": "C",
+              "charIndex": 31
+            }
+          ],
+          "chordSourceLine": "Dm7           G7               C"
+        },
+        {
+          "lyric": "You twist to fit the mold that I am in",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 4
+            },
+            {
+              "chord": "G7",
+              "charIndex": 22
+            },
+            {
+              "chord": "C",
+              "charIndex": 37
+            }
+          ],
+          "chordSourceLine": "    Dm7               G7             C"
+        },
+        {
+          "lyric": "But things just get so crazy living life gets hard to do",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 5
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 36
+            }
+          ],
+          "chordSourceLine": "     Dm7               G7           C"
+        },
+        {
+          "lyric": "And I would gladly hit the road get up and go if I knew",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 12
+            },
+            {
+              "chord": "G7",
+              "charIndex": 27
+            },
+            {
+              "chord": "C",
+              "charIndex": 43
+            }
+          ],
+          "chordSourceLine": "            Dm7            G7              C"
+        },
+        {
+          "lyric": "That someday it would lead me back to you",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 5
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 38
+            }
+          ],
+          "chordSourceLine": "     Dm7               G7             C"
+        },
+        {
+          "lyric": "That someday it would lead me back to you",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 5
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 38
+            }
+          ],
+          "chordSourceLine": "     Dm7               G7             C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "22e1d29a-1ee2-41ba-88a1-6bcfbea30c54",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "That may be all I  need",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 12
+            },
+            {
+              "chord": "G7",
+              "charIndex": 16
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "            Dm7 G7 C"
+        },
+        {
+          "lyric": "In darkness she is all I  see",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 19
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "                   Dm7 G7 C"
+        },
+        {
+          "lyric": "Come and rest your bones with me",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 19
+            },
+            {
+              "chord": "G7",
+              "charIndex": 26
+            },
+            {
+              "chord": "C",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "                   Dm7    G7  C"
+        },
+        {
+          "lyric": "Driving slow on Sunday morning",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "                       Dm7"
+        },
+        {
+          "lyric": "And I never want to leave",
+          "chords": [
+            {
+              "chord": "G7",
+              "charIndex": 7
+            },
+            {
+              "chord": "C",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "       G7            C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "ca2f6a60-2b8b-43dd-b839-07836bcd8342",
+      "label": "Verse 2",
+      "lines": [
+        {
+          "lyric": "   Fingers trace your every outline, oh yay yay",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 12
+            },
+            {
+              "chord": "C",
+              "charIndex": 29
+            }
+          ],
+          "chordSourceLine": "Dm7         G7               C"
+        },
+        {
+          "lyric": "   Paint a picture with my hands, oh oh",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 12
+            },
+            {
+              "chord": "C",
+              "charIndex": 27
+            }
+          ],
+          "chordSourceLine": "Dm7         G7             C"
+        },
+        {
+          "lyric": "   And back and forth we sway like branches in a storm",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 16
+            },
+            {
+              "chord": "C",
+              "charIndex": 35
+            }
+          ],
+          "chordSourceLine": "Dm7             G7                 C"
+        },
+        {
+          "lyric": "Change the weather still together when it ends",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 11
+            },
+            {
+              "chord": "G7",
+              "charIndex": 29
+            },
+            {
+              "chord": "C",
+              "charIndex": 44
+            }
+          ],
+          "chordSourceLine": "           Dm7               G7             C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "903350e1-8ac8-45f8-97c7-b037ad93aba2",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "That may be all I  need",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 12
+            },
+            {
+              "chord": "G7",
+              "charIndex": 16
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "            Dm7 G7 C"
+        },
+        {
+          "lyric": "In darkness she is all I  see",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 19
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "                   Dm7 G7 C"
+        },
+        {
+          "lyric": "Come and rest your bones with me",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 19
+            },
+            {
+              "chord": "G7",
+              "charIndex": 26
+            },
+            {
+              "chord": "C",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "                   Dm7    G7  C"
+        },
+        {
+          "lyric": "Driving slow on Sunday morning",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "                       Dm7"
+        },
+        {
+          "lyric": "And I never want to leave",
+          "chords": [
+            {
+              "chord": "G7",
+              "charIndex": 6
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "      G7            C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "aad31976-dde1-41ec-a967-3d8cce2cfdbb",
+      "label": "Instrumental tabs",
+      "lines": [
+        {
+          "lyric": "e|------------------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "B|------------------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G|------------------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "D|------1-2---------------------------------------------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "A|--3---------2-1-0---2-3-----2-3-----2-3-----------------1-3-|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "E|------------------------3-------2-------1----1-3-----3------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "e|----------------------------------------------------0-------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "B|----------------------------------------------------1---5---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G|----------------------------------------------------0---3---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "D|------1-2-------------------------------------------2---5---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "A|--3---------2-1-0---2-3-----2-3-----2-3-------------3---4---|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "E|------------------------3-------2-------1----1-3------------|",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "e915a359-6c76-4fec-b0ed-ffc600e53d2e",
+      "label": "Bridge",
+      "lines": [
+        {
+          "lyric": "But things just get so crazy living life gets hard to do (life gets hard)",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 5
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 36
+            }
+          ],
+          "chordSourceLine": "     Dm7               G7           C"
+        },
+        {
+          "lyric": "Sunday morning rain is falling and I'm calling out to you",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 7
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 39
+            }
+          ],
+          "chordSourceLine": "       Dm7             G7              C"
+        },
+        {
+          "lyric": "Singin' someday it will bring me back to you, yeah",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 8
+            },
+            {
+              "chord": "G7",
+              "charIndex": 24
+            },
+            {
+              "chord": "C",
+              "charIndex": 42
+            }
+          ],
+          "chordSourceLine": "        Dm7             G7                C"
+        },
+        {
+          "lyric": "Find a way to bring myself back home to you ... may not know",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 7
+            },
+            {
+              "chord": "G7",
+              "charIndex": 22
+            },
+            {
+              "chord": "C",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "       Dm7            G7                C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "14b5f721-af9d-4a60-839a-bcd012017d3b",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "That may be all I  need       (all I need)",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 12
+            },
+            {
+              "chord": "G7",
+              "charIndex": 16
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "            Dm7 G7 C"
+        },
+        {
+          "lyric": "In darkness she is all I  see (you are all I see)",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 19
+            },
+            {
+              "chord": "G7",
+              "charIndex": 23
+            },
+            {
+              "chord": "C",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "                   Dm7 G7 C"
+        },
+        {
+          "lyric": "Come and rest your bones with me",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 19
+            },
+            {
+              "chord": "G7",
+              "charIndex": 26
+            },
+            {
+              "chord": "C",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "                   Dm7    G7  C"
+        },
+        {
+          "lyric": "Driving slow on Sunday morning",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "                       Dm7"
+        },
+        {
+          "lyric": "Driving slow... yeah yeah, ah yeah yeah ",
+          "chords": [
+            {
+              "chord": "G7",
+              "charIndex": 8
+            },
+            {
+              "chord": "C",
+              "charIndex": 16
+            }
+          ],
+          "chordSourceLine": "        G7      C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "229d5ca9-21ea-40ec-987e-f4ac33dfce96",
+      "label": "Outro",
+      "lines": [
+        {
+          "lyric": "All I  need   (Ah yeah yeah...)",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 7
+            }
+          ],
+          "chordSourceLine": "Dm7 G7 C"
+        },
+        {
+          "lyric": "All I  see    (There's a flower in your hair...)",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 7
+            }
+          ],
+          "chordSourceLine": "Dm7 G7 C"
+        },
+        {
+          "lyric": "Bones with me",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 6
+            },
+            {
+              "chord": "C",
+              "charIndex": 11
+            }
+          ],
+          "chordSourceLine": "Dm7   G7   C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "(Ad lib and fade)",
+          "chords": [
+            {
+              "chord": "Dm7",
+              "charIndex": 0
+            },
+            {
+              "chord": "G7",
+              "charIndex": 8
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            }
+          ],
+          "chordSourceLine": "Dm7     G7     C"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "X",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776336130302,
+  "favorite": false,
+  "createdAt": 1776333441214,
+  "rawText": "[Tabs during instrumental]\n \ne|------------------------------------------------------------|\nB|------------------------------------------------------------|\nG|------------------------------------------------------------|\nD|------1-2---------------------------------------------------|\nA|--3---------2-1-0---2-3-----2-3-----2-3-----------------1-3-|\nE|------------------------3-------2-------1----1-3-----3------|\n \n \ne|----------------------------------------------------0-------|\nB|----------------------------------------------------1---5---|\nG|----------------------------------------------------0---3---|\nD|------1-2-------------------------------------------2---5---|\nA|--3---------2-1-0---2-3-----2-3-----2-3-------------3---4---|\nE|------------------------3-------2-------1----1-3------------|\n \n \n[Intro]\n \nDm7 - G7 - C\nDm7 - G7 - C\n \n \n[Verse 1]\n \nDm7        G7             C\n   Sunday morning rain is falling\nDm7           G7            C\n   Steal some covers share some skin\nDm7           G7               C\n   Clouds are shrouding us in moments unforgettable\n    Dm7               G7             C\nYou twist to fit the mold that I am in\n     Dm7               G7           C\nBut things just get so crazy living life gets hard to do\n            Dm7            G7              C\nAnd I would gladly hit the road get up and go if I knew\n     Dm7               G7             C\nThat someday it would lead me back to you\n     Dm7               G7             C\nThat someday it would lead me back to you\n \n \n[Chorus]\n \n            Dm7 G7 C\nThat may be all I  need\n                   Dm7 G7 C\nIn darkness she is all I  see\n                   Dm7    G7  C\nCome and rest your bones with me\n                       Dm7\nDriving slow on Sunday morning\n       G7            C\nAnd I never want to leave\n \n \n[Verse 2]\n \nDm7         G7               C\n   Fingers trace your every outline, oh yay yay\nDm7         G7             C\n   Paint a picture with my hands, oh oh\nDm7             G7                 C\n   And back and forth we sway like branches in a storm\n           Dm7               G7             C\nChange the weather still together when it ends\n \n \n[Chorus]\n \n            Dm7 G7 C\nThat may be all I  need\n                   Dm7 G7 C\nIn darkness she is all I  see\n                   Dm7    G7  C\nCome and rest your bones with me\n                       Dm7\nDriving slow on Sunday morning\n      G7            C\nAnd I never want to leave\n \n \n[Instrumental tabs]\n \ne|------------------------------------------------------------|\nB|------------------------------------------------------------|\nG|------------------------------------------------------------|\nD|------1-2---------------------------------------------------|\nA|--3---------2-1-0---2-3-----2-3-----2-3-----------------1-3-|\nE|------------------------3-------2-------1----1-3-----3------|\n \n \ne|----------------------------------------------------0-------|\nB|----------------------------------------------------1---5---|\nG|----------------------------------------------------0---3---|\nD|------1-2-------------------------------------------2---5---|\nA|--3---------2-1-0---2-3-----2-3-----2-3-------------3---4---|\nE|------------------------3-------2-------1----1-3------------|\n \n \n[Bridge]\n \n     Dm7               G7           C\nBut things just get so crazy living life gets hard to do (life gets hard)\n       Dm7             G7              C\nSunday morning rain is falling and I'm calling out to you\n        Dm7             G7                C\nSingin' someday it will bring me back to you, yeah\n       Dm7            G7                C\nFind a way to bring myself back home to you ... may not know\n \n \n[Chorus]\n \n            Dm7 G7 C\nThat may be all I  need       (all I need)\n                   Dm7 G7 C\nIn darkness she is all I  see (you are all I see)\n                   Dm7    G7  C\nCome and rest your bones with me\n                       Dm7\nDriving slow on Sunday morning\n        G7      C\nDriving slow... yeah yeah, ah yeah yeah \n \n \n[Outro]\n \nDm7 G7 C\nAll I  need   (Ah yeah yeah...)\nDm7 G7 C\nAll I  see    (There's a flower in your hair...)\nDm7   G7   C\nBones with me\n \nDm7     G7     C\n(Ad lib and fade)\n\nX"
+}

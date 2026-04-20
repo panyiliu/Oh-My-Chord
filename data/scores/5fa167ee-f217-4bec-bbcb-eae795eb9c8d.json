@@ -1,0 +1,753 @@
+{
+  "id": "5fa167ee-f217-4bec-bbcb-eae795eb9c8d",
+  "title": "When I Look",
+  "artist": "KidSpring",
+  "folderId": "a14bfd38-0fbb-406f-b50f-cc3752549753",
+  "filePath": "data/scores/5fa167ee-f217-4bec-bbcb-eae795eb9c8d.json",
+  "key": "A",
+  "sections": [
+    {
+      "id": "6623fcd7-7cb9-444d-986b-6fefa40ab379",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "Key: A",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Capo: ",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "b8a0da29-47e3-4a3c-807b-b52994b56cde",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "        ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 2
+            },
+            {
+              "chord": "Em",
+              "charIndex": 4
+            },
+            {
+              "chord": "D",
+              "charIndex": 7
+            }
+          ],
+          "chordSourceLine": "C G Em D"
+        },
+        {
+          "lyric": "        ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 2
+            },
+            {
+              "chord": "Em",
+              "charIndex": 4
+            },
+            {
+              "chord": "D",
+              "charIndex": 7
+            }
+          ],
+          "chordSourceLine": "C G Em D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "75821ff8-a9fd-44b7-9f01-c240814ac49f",
+      "label": "Verse",
+      "lines": [
+        {
+          "lyric": "God made me He made everything",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "Em",
+              "charIndex": 18
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            }
+          ],
+          "chordSourceLine": "C       G         Em    D"
+        },
+        {
+          "lyric": "God loves me he can do anything",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "Em",
+              "charIndex": 18
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            }
+          ],
+          "chordSourceLine": "C       G         Em    D"
+        },
+        {
+          "lyric": "If I run over here if I run over there",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 5
+            },
+            {
+              "chord": "G",
+              "charIndex": 14
+            },
+            {
+              "chord": "Em",
+              "charIndex": 24
+            },
+            {
+              "chord": "D",
+              "charIndex": 33
+            }
+          ],
+          "chordSourceLine": "     C        G         Em       D"
+        },
+        {
+          "lyric": "God is everywhere and He loves me ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 7
+            },
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "Em",
+              "charIndex": 22
+            },
+            {
+              "chord": "D",
+              "charIndex": 27
+            },
+            {
+              "chord": "N.C.",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "       C    G         Em   D  N.C."
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "f0f0aebd-40cb-4cda-ba21-5a446dadbe34",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "When I look up up up",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 18
+            }
+          ],
+          "chordSourceLine": "            C     G"
+        },
+        {
+          "lyric": "I know he's real",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 2
+            },
+            {
+              "chord": "D",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "  Em        D"
+        },
+        {
+          "lyric": "When I look down down down",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 22
+            }
+          ],
+          "chordSourceLine": "            C         G"
+        },
+        {
+          "lyric": "I believe what I found",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 5
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "     Em          D"
+        },
+        {
+          "lyric": "When I look in God's word",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 8
+            },
+            {
+              "chord": "G",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "        C            G"
+        },
+        {
+          "lyric": "and I search for him",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 7
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "       Em        D"
+        },
+        {
+          "lyric": "He rewards me  ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 6
+            },
+            {
+              "chord": "G",
+              "charIndex": 14
+            }
+          ],
+          "chordSourceLine": "      C       G"
+        },
+        {
+          "lyric": "cause He loves me         ",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 9
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            },
+            {
+              "chord": "G",
+              "charIndex": 20
+            },
+            {
+              "chord": "Em",
+              "charIndex": 22
+            },
+            {
+              "chord": "D",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "      Em D     C    G Em D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "ea275ab3-bea3-40d6-b948-2c2e3cf48d87",
+      "label": "Verse",
+      "lines": [
+        {
+          "lyric": "God made me He made everything",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "Em",
+              "charIndex": 18
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            }
+          ],
+          "chordSourceLine": "C       G         Em    D"
+        },
+        {
+          "lyric": "God loves me he can do anything",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "Em",
+              "charIndex": 18
+            },
+            {
+              "chord": "D",
+              "charIndex": 24
+            }
+          ],
+          "chordSourceLine": "C       G         Em    D"
+        },
+        {
+          "lyric": "If I run over here if I run over there",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 5
+            },
+            {
+              "chord": "G",
+              "charIndex": 14
+            },
+            {
+              "chord": "Em",
+              "charIndex": 24
+            },
+            {
+              "chord": "D",
+              "charIndex": 33
+            }
+          ],
+          "chordSourceLine": "     C        G         Em       D"
+        },
+        {
+          "lyric": "God is everywhere and He loves me ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 7
+            },
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "Em",
+              "charIndex": 22
+            },
+            {
+              "chord": "D",
+              "charIndex": 27
+            },
+            {
+              "chord": "N.C.",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "       C    G         Em   D  N.C."
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "780e2c0d-42c0-421e-8e48-c172d79467d6",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "When I look up up up",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 18
+            }
+          ],
+          "chordSourceLine": "            C     G"
+        },
+        {
+          "lyric": "I know he's real",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 2
+            },
+            {
+              "chord": "D",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "  Em        D"
+        },
+        {
+          "lyric": "When I look down down down",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 22
+            }
+          ],
+          "chordSourceLine": "            C         G"
+        },
+        {
+          "lyric": "I believe what I found",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 5
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "     Em          D"
+        },
+        {
+          "lyric": "When I look in God's word",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 8
+            },
+            {
+              "chord": "G",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "        C            G"
+        },
+        {
+          "lyric": "and I search for him",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 7
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "       Em        D"
+        },
+        {
+          "lyric": "He rewards me  ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 6
+            },
+            {
+              "chord": "G",
+              "charIndex": 14
+            }
+          ],
+          "chordSourceLine": "      C       G"
+        },
+        {
+          "lyric": "cause He loves me         ",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 9
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            },
+            {
+              "chord": "G",
+              "charIndex": 20
+            },
+            {
+              "chord": "Em",
+              "charIndex": 22
+            },
+            {
+              "chord": "D",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "      Em D     C    G Em D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "f4949afa-1ff5-4829-9b05-c5ecd793c241",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "When I look up up up",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 18
+            }
+          ],
+          "chordSourceLine": "            C     G"
+        },
+        {
+          "lyric": "I know he's real",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 2
+            },
+            {
+              "chord": "D",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "  Em        D"
+        },
+        {
+          "lyric": "When I look down down down",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 22
+            }
+          ],
+          "chordSourceLine": "            C         G"
+        },
+        {
+          "lyric": "I believe what I found",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 5
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "     Em          D"
+        },
+        {
+          "lyric": "When I look in God's word",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 8
+            },
+            {
+              "chord": "G",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "        C            G"
+        },
+        {
+          "lyric": "and I search for him",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 7
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "       Em        D"
+        },
+        {
+          "lyric": "He rewards me  ",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 6
+            },
+            {
+              "chord": "G",
+              "charIndex": 14
+            }
+          ],
+          "chordSourceLine": "      C       G"
+        },
+        {
+          "lyric": "cause He loves me    ",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 9
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            },
+            {
+              "chord": "G",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "      Em D     C    G"
+        },
+        {
+          "lyric": "cause He loves me    ",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 9
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            },
+            {
+              "chord": "G",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "      Em D     C    G"
+        },
+        {
+          "lyric": "cause He loves me",
+          "chords": [
+            {
+              "chord": "Em",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 9
+            },
+            {
+              "chord": "G",
+              "charIndex": 15
+            }
+          ],
+          "chordSourceLine": "      Em D     G"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776575227600,
+  "favorite": false,
+  "createdAt": 1776575094661,
+  "rawText": "\nKey: A\nCapo: \n[Intro]\nC G Em D\nC G Em D\n \n[Verse]\nC       G         Em    D\nGod made me He made everything\nC       G         Em    D\nGod loves me he can do anything\n     C        G         Em       D\nIf I run over here if I run over there\n       C    G         Em   D  N.C.\nGod is everywhere and He loves me\n \n[Chorus]\n            C     G\nWhen I look up up up\n  Em        D\nI know he's real\n            C         G\nWhen I look down down down\n     Em          D\nI believe what I found\n        C            G\nWhen I look in God's word\n       Em        D\nand I search for him\n      C       G\nHe rewards me\n      Em D     C    G Em D\ncause He loves me\n \n[Verse]\nC       G         Em    D\nGod made me He made everything\nC       G         Em    D\nGod loves me he can do anything\n     C        G         Em       D\nIf I run over here if I run over there\n       C    G         Em   D  N.C.\nGod is everywhere and He loves me\n \n[Chorus]\n            C     G\nWhen I look up up up\n  Em        D\nI know he's real\n            C         G\nWhen I look down down down\n     Em          D\nI believe what I found\n        C            G\nWhen I look in God's word\n       Em        D\nand I search for him\n      C       G\nHe rewards me\n      Em D     C    G Em D\ncause He loves me\n \n[Chorus]\n            C     G\nWhen I look up up up\n  Em        D\nI know he's real\n            C         G\nWhen I look down down down\n     Em          D\nI believe what I found\n        C            G\nWhen I look in God's word\n       Em        D\nand I search for him\n      C       G\nHe rewards me\n      Em D     C    G\ncause He loves me\n      Em D     C    G\ncause He loves me\n      Em D     G\ncause He loves me"
+}

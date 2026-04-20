@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model PersistSnapshot {
+  id           String   @id
+  songsJson    String
+  playlistsJson String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SongRecord {
+  id        String   @id
+  title     String
+  artist    String
+  favorite  Boolean  @default(false)
+  createdAt BigInt
+  updatedAt BigInt
+  songJson  String
+  playlists PlaylistSong[]
+}
+
+model PlaylistRecord {
+  id    String @id
+  name  String
+  songs PlaylistSong[]
+}
+
+model PlaylistSong {
+  playlistId String
+  songId     String
+  position   Int
+
+  playlist PlaylistRecord @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  song     SongRecord     @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@id([playlistId, songId])
+  @@index([playlistId, position])
+}
+
+model FolderRecord {
+  id     String @id
+  name   String
+  scores ScoreRecord[]
+}
+
+model ScoreRecord {
+  id        String   @id
+  title     String
+  filePath  String   @unique
+  folderId  String?
+  createdAt BigInt
+  updatedAt BigInt
+  scoreJson String
+
+  folder FolderRecord? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+
+  @@index([folderId])
+}
+
+model AppMeta {
+  key       String @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+

@@ -1,0 +1,197 @@
+{
+  "id": "c4d2dd3a-c024-4bb6-852a-9ad6ebfb8ed1",
+  "title": "Jesus Loves The Little Children",
+  "artist": "Misc Praise Songs",
+  "folderId": "79282dd8-b75e-4c61-babf-3d1d101d3e21",
+  "filePath": "data/scores/c4d2dd3a-c024-4bb6-852a-9ad6ebfb8ed1.json",
+  "sections": [
+    {
+      "id": "f497afa4-93fa-4716-9598-cbb60c6b82fa",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "CAPO 3",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "CAPO 5",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "8bdc4a24-2e22-48ec-a12a-ca55aacda6de",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "Jesus loves the little children,",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "D"
+        },
+        {
+          "lyric": "All the children of the world.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 0
+            },
+            {
+              "chord": "A7",
+              "charIndex": 24
+            }
+          ],
+          "chordSourceLine": "A                       A7"
+        },
+        {
+          "lyric": "Red and yellow, black, and white,",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 8
+            }
+          ],
+          "chordSourceLine": "        D"
+        },
+        {
+          "lyric": "They are precious in His sight.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 9
+            },
+            {
+              "chord": "D",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "         G               D"
+        },
+        {
+          "lyric": "Jesus loves the little children of the world.",
+          "chords": [
+            {
+              "chord": "A7",
+              "charIndex": 23
+            },
+            {
+              "chord": "D",
+              "charIndex": 39
+            }
+          ],
+          "chordSourceLine": "                       A7              D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "860b8ed0-4393-4775-bb65-b2c754f6de21",
+      "label": "Verse 2",
+      "lines": [
+        {
+          "lyric": "Jesus died for all the children,",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "D"
+        },
+        {
+          "lyric": "All the children of the world.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 0
+            },
+            {
+              "chord": "A7",
+              "charIndex": 24
+            }
+          ],
+          "chordSourceLine": "A                       A7"
+        },
+        {
+          "lyric": "Red and yellow, black and white,",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 8
+            }
+          ],
+          "chordSourceLine": "        D"
+        },
+        {
+          "lyric": "They are precious in His sight.",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 9
+            },
+            {
+              "chord": "D",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "         G               D"
+        },
+        {
+          "lyric": "Jesus died for all the children of the world.",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 6
+            },
+            {
+              "chord": "A7",
+              "charIndex": 23
+            },
+            {
+              "chord": "D",
+              "charIndex": 39
+            }
+          ],
+          "chordSourceLine": "      D                A7              D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776575010142,
+  "favorite": false,
+  "createdAt": 1776574261673,
+  "rawText": "CAPO 3\nCAPO 5\n[Verse 1]\nD\nJesus loves the little children,\nA                       A7\nAll the children of the world.\n        D\nRed and yellow, black, and white,\n         G               D\nThey are precious in His sight.\n                       A7              D\nJesus loves the little children of the world.\n \n[Verse 2]\nD\nJesus died for all the children,\nA                       A7\nAll the children of the world.\n        D\nRed and yellow, black and white,\n         G               D\nThey are precious in His sight.\n      D                A7              D\nJesus died for all the children of the world.\n"
+}

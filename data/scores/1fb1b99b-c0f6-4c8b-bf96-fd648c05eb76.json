@@ -1,0 +1,813 @@
+{
+  "id": "1fb1b99b-c0f6-4c8b-bf96-fd648c05eb76",
+  "title": "Perfect",
+  "artist": "Ed Sheeran",
+  "folderId": null,
+  "filePath": "data/scores/1fb1b99b-c0f6-4c8b-bf96-fd648c05eb76.json",
+  "sections": [
+    {
+      "id": "c330c117-df16-4da6-9a5b-6e1ee30b9989",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "Title: Perfect",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Artist: Ed Sheeran",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": " -A-D-G-B-e",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G     3-x-0-0-3(3)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Em    0-2-2-0-3(3) (= Em7)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C     x-3-2-0-3(3) (= Cadd9)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "623de243-77d0-4c23-8826-513aac879a5e",
+      "label": "Coda",
+      "lines": [
+        {
+          "lyric": "Dsus4 x-x-0-2-3-3 or x-x-0-0-3-3 (= a D chord which is neither major nor minor)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G/B   x-2-0-0-0-3  (= G chord with a \"b\" as the root)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "D/F#  2-x-0-2-3-x  (= D chord with a \"f#\" as the root)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "The \"%\" signs mean \"repeat the bar before\", so \"| D | % |\" = two bars of D.",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "It's a common abbreviation. (Real Book etc.: ",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "https://www.swiss-jazz.ch/standards-jazz/AllOfMe.pdf)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "--------------------------------------------------------------------------------------------",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "-------",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "59141a97-964d-4ff0-b39a-37a3a440ee66",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "  ",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "B"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "76fec472-5a9b-400d-9428-3ca4dc533e2d",
+      "label": "Pre-Chorus",
+      "lines": [
+        {
+          "lyric": "Cause we were just kids when we fell in love",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 32
+            }
+          ],
+          "chordSourceLine": "                                B"
+        },
+        {
+          "lyric": "Not knowing what it was, I will not give you up this ti-ime",
+          "chords": [
+            {
+              "chord": "G#m",
+              "charIndex": 12
+            },
+            {
+              "chord": "E",
+              "charIndex": 36
+            },
+            {
+              "chord": "B",
+              "charIndex": 53
+            },
+            {
+              "chord": "F#",
+              "charIndex": 56
+            }
+          ],
+          "chordSourceLine": "            G#m                     E                B  F#"
+        },
+        {
+          "lyric": "Darling just kiss me slow, your heart is all I own",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 13
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "             B                           G#m"
+        },
+        {
+          "lyric": "And in your eyes you're holding mine",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 12
+            },
+            {
+              "chord": "F#",
+              "charIndex": 34
+            }
+          ],
+          "chordSourceLine": "            E                     F#"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "e49f5c56-fa51-4765-923d-7ed0e2b1c442",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "I found a love for me ",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 10
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "          B        G#m"
+        },
+        {
+          "lyric": "Darling, just dive right in, and follow my lead",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 14
+            },
+            {
+              "chord": "F#",
+              "charIndex": 43
+            }
+          ],
+          "chordSourceLine": "              E                            F#"
+        },
+        {
+          "lyric": "Well, I found a girl beautiful and sweet",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 16
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 27
+            }
+          ],
+          "chordSourceLine": "                B          G#m"
+        },
+        {
+          "lyric": "I never knew you were the someone waiting for me",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 8
+            },
+            {
+              "chord": "F#",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "        E                                     F#"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "ad92e5e3-2ff1-4707-9ff6-47cfe9ea9900",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "Baby, I'm dancing in the dark, with you between my arms",
+          "chords": [
+            {
+              "chord": "G#m",
+              "charIndex": 6
+            },
+            {
+              "chord": "E",
+              "charIndex": 11
+            },
+            {
+              "chord": "B",
+              "charIndex": 25
+            },
+            {
+              "chord": "F#",
+              "charIndex": 36
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 51
+            }
+          ],
+          "chordSourceLine": "      G#m  E             B          F#             G#m"
+        },
+        {
+          "lyric": "Barefoot on the grass, listening to our favourite song",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 0
+            },
+            {
+              "chord": "B",
+              "charIndex": 17
+            },
+            {
+              "chord": "F#",
+              "charIndex": 23
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "E                B     F#               G#m"
+        },
+        {
+          "lyric": "When you said you looked a mess, I whispered underneath my breath",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 27
+            },
+            {
+              "chord": "F#",
+              "charIndex": 45
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 60
+            }
+          ],
+          "chordSourceLine": "          E                B                 F#             G#m"
+        },
+        {
+          "lyric": "But you heard it, darling you look perfect tonight",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 9
+            },
+            {
+              "chord": "B",
+              "charIndex": 26
+            },
+            {
+              "chord": "F#",
+              "charIndex": 35
+            },
+            {
+              "chord": "B",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "         E                B        F#         B"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "(G) F#/A#G#mF#   E  F#",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "51be347a-bb56-4ad3-87c9-4a75f00de5ca",
+      "label": "Verse 2",
+      "lines": [
+        {
+          "lyric": "Well, I found a woman, stronger than anyone I know",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 16
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 37
+            }
+          ],
+          "chordSourceLine": "                B                    G#m"
+        },
+        {
+          "lyric": "She shares my dreams, I hope that someday I'll share her home",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 14
+            },
+            {
+              "chord": "F#",
+              "charIndex": 57
+            }
+          ],
+          "chordSourceLine": "              E                                          F#"
+        },
+        {
+          "lyric": "I found a love, to carry more than just my secrets",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 11
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "           B             G#m"
+        },
+        {
+          "lyric": "To carry love, to carry children of our own",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 9
+            },
+            {
+              "chord": "F#",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "         E                              F#"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "dee421be-9b3c-48f9-bfaa-9aaa8543563d",
+      "label": "Pre-Chorus",
+      "lines": [
+        {
+          "lyric": "We are still kids, but we're so in love, fighting against all odds",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 29
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 51
+            }
+          ],
+          "chordSourceLine": "                             B                     G#m"
+        },
+        {
+          "lyric": "I know we'll be alright this ti-ime",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 13
+            },
+            {
+              "chord": "B",
+              "charIndex": 29
+            },
+            {
+              "chord": "F#",
+              "charIndex": 32
+            }
+          ],
+          "chordSourceLine": "             E               B  F#"
+        },
+        {
+          "lyric": "Darling just hold my hand, be my girl, I'll be your man",
+          "chords": [
+            {
+              "chord": "B",
+              "charIndex": 13
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 44
+            }
+          ],
+          "chordSourceLine": "             B                              G#m"
+        },
+        {
+          "lyric": "I see my future in your eyes",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 9
+            },
+            {
+              "chord": "F#",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "         E               F#"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "77122824-955c-4e14-aaae-f24985c5a397",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "Baby, I'm dancing in the dark, with you between my arms",
+          "chords": [
+            {
+              "chord": "G#m",
+              "charIndex": 6
+            },
+            {
+              "chord": "E",
+              "charIndex": 11
+            },
+            {
+              "chord": "B",
+              "charIndex": 26
+            },
+            {
+              "chord": "F#",
+              "charIndex": 36
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 51
+            }
+          ],
+          "chordSourceLine": "      G#m  E              B         F#             G#m"
+        },
+        {
+          "lyric": "Barefoot on the grass, listening to our favourite song",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 0
+            },
+            {
+              "chord": "B",
+              "charIndex": 17
+            },
+            {
+              "chord": "F#",
+              "charIndex": 23
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "E                B     F#               G#m"
+        },
+        {
+          "lyric": "When I saw you in that dress, looking so beautiful",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 8
+            },
+            {
+              "chord": "B",
+              "charIndex": 25
+            },
+            {
+              "chord": "F#",
+              "charIndex": 42
+            }
+          ],
+          "chordSourceLine": "        E                B                F#"
+        },
+        {
+          "lyric": "I don't deserve this, darling you look perfect tonight",
+          "chords": [
+            {
+              "chord": "G#m",
+              "charIndex": 2
+            },
+            {
+              "chord": "E",
+              "charIndex": 11
+            },
+            {
+              "chord": "B",
+              "charIndex": 30
+            },
+            {
+              "chord": "F#",
+              "charIndex": 39
+            },
+            {
+              "chord": "B",
+              "charIndex": 50
+            }
+          ],
+          "chordSourceLine": "  G#m      E                  B        F#         B"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "f6b47a51-f587-4aae-ae59-190c2020ea53",
+      "label": "Interlude",
+      "lines": [
+        {
+          "lyric": "(G)    G    Em    %",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C    %    D    %",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "557a3dec-50fa-4028-b322-7a18bc8f37f9",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "Baby, I'm dancing in the dark, with you between my arms",
+          "chords": [
+            {
+              "chord": "G#m",
+              "charIndex": 6
+            },
+            {
+              "chord": "E",
+              "charIndex": 11
+            },
+            {
+              "chord": "B",
+              "charIndex": 26
+            },
+            {
+              "chord": "F#",
+              "charIndex": 36
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 51
+            }
+          ],
+          "chordSourceLine": "      G#m  E              B         F#             G#m"
+        },
+        {
+          "lyric": "Barefoot on the grass, listening to our favourite song",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 0
+            },
+            {
+              "chord": "B",
+              "charIndex": 17
+            },
+            {
+              "chord": "F#",
+              "charIndex": 23
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "E                B     F#               G#m"
+        },
+        {
+          "lyric": "I have faith in what I see, now I know I have met an angel",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 8
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            },
+            {
+              "chord": "F#",
+              "charIndex": 39
+            },
+            {
+              "chord": "G#m",
+              "charIndex": 53
+            }
+          ],
+          "chordSourceLine": "        E              B               F#            G#m"
+        },
+        {
+          "lyric": "In person, and she looks perfect",
+          "chords": [
+            {
+              "chord": "E",
+              "charIndex": 4
+            },
+            {
+              "chord": "B",
+              "charIndex": 15
+            },
+            {
+              "chord": "F#",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "    E          B         F#"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "576d148c-ee75-4e18-8498-79627ae4008b",
+      "label": "Outro",
+      "lines": [
+        {
+          "lyric": "I don't deserve this, you look perfect tonight",
+          "chords": [
+            {
+              "chord": "B/D#",
+              "charIndex": 2
+            },
+            {
+              "chord": "E",
+              "charIndex": 10
+            },
+            {
+              "chord": "F#sus4",
+              "charIndex": 22
+            },
+            {
+              "chord": "F#",
+              "charIndex": 31
+            },
+            {
+              "chord": "B",
+              "charIndex": 42
+            }
+          ],
+          "chordSourceLine": "  B/D#    E           F#sus4   F#         B"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "|(G) F#/A#G#mF#| E  F# | B",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776410979619,
+  "favorite": false,
+  "createdAt": 1776341270212,
+  "rawText": "Title: Perfect\nArtist: Ed Sheeran\n\nTitle: Perfect\nArtist: Ed Sheeran\n\n -A-D-G-B-e\nG     3-x-0-0-3(3)\nEm    0-2-2-0-3(3) (= Em7)\nC     x-3-2-0-3(3) (= Cadd9)\n\n\n[Coda]\nDsus4 x-x-0-2-3-3 or x-x-0-0-3-3 (= a D chord which is neither major nor minor)\nG/B   x-2-0-0-0-3  (= G chord with a \"b\" as the root)\nD/F#  2-x-0-2-3-x  (= D chord with a \"f#\" as the root)\n\nThe \"%\" signs mean \"repeat the bar before\", so \"| D | % |\" = two bars of D.\nIt's a common abbreviation. (Real Book etc.: \nhttps://www.swiss-jazz.ch/standards-jazz/AllOfMe.pdf)\n\n--------------------------------------------------------------------------------------------\n-------\n\n\n[Intro]\nB\n\n\n[Pre-Chorus]\n                                B\nCause we were just kids when we fell in love\n            G#m                     E                B  F#\nNot knowing what it was, I will not give you up this ti-ime\n             B                           G#m\nDarling just kiss me slow, your heart is all I own\n            E                     F#\nAnd in your eyes you're holding mine\n\n\n[Verse 1]\n          B        G#m\nI found a love for me\n              E                            F#\nDarling, just dive right in, and follow my lead\n                B          G#m\nWell, I found a girl beautiful and sweet\n        E                                     F#\nI never knew you were the someone waiting for me\n\n\n[Chorus]\n      G#m  E             B          F#             G#m\nBaby, I'm dancing in the dark, with you between my arms\nE                B     F#               G#m\nBarefoot on the grass, listening to our favourite song\n          E                B                 F#             G#m\nWhen you said you looked a mess, I whispered underneath my breath\n         E                B        F#         B\nBut you heard it, darling you look perfect tonight\n\n(G) F#/A#G#mF#   E  F#\n\n\n[Verse 2]\n                B                    G#m\nWell, I found a woman, stronger than anyone I know\n              E                                          F#\nShe shares my dreams, I hope that someday I'll share her home\n           B             G#m\nI found a love, to carry more than just my secrets\n         E                              F#\nTo carry love, to carry children of our own\n\n\n[Pre-Chorus]\n                             B                     G#m\nWe are still kids, but we're so in love, fighting against all odds\n             E               B  F#\nI know we'll be alright this ti-ime\n             B                              G#m\nDarling just hold my hand, be my girl, I'll be your man\n         E               F#\nI see my future in your eyes\n\n\n[Chorus]\n      G#m  E              B         F#             G#m\nBaby, I'm dancing in the dark, with you between my arms\nE                B     F#               G#m\nBarefoot on the grass, listening to our favourite song\n        E                B                F#\nWhen I saw you in that dress, looking so beautiful\n  G#m      E                  B        F#         B\nI don't deserve this, darling you look perfect tonight\n\n\n[Interlude]\n(G)    G    Em    %\nC    %    D    %\n\n\n[Chorus]\n      G#m  E              B         F#             G#m\nBaby, I'm dancing in the dark, with you between my arms\nE                B     F#               G#m\nBarefoot on the grass, listening to our favourite song\n        E              B               F#            G#m\nI have faith in what I see, now I know I have met an angel\n    E          B         F#\nIn person, and she looks perfect\n\n\n[Outro]\n  B/D#    E           F#sus4   F#         B\nI don't deserve this, you look perfect tonight\n\n|(G) F#/A#G#mF#| E  F# | B"
+}

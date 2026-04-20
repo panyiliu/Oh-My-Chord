@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma sqlite local data
+prisma/dev.db
+prisma/dev.db-journal
+
+# Playwright UG simulate persistent profiles (local cookies/session)
+.chordly-ug-bg/
+.chordly-ug-verify/
+
+# TMP raw dump cache (UG/API fetch debugging)
+.chordly-tmp/
+
+# local large data / tooling artifacts (avoid build scanner overreach)
+.cursor/
+chord-collection-master/

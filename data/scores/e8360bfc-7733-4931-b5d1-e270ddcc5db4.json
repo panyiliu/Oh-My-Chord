@@ -1,0 +1,41 @@
+{
+  "id": "e8360bfc-7733-4931-b5d1-e270ddcc5db4",
+  "title": "未命名",
+  "artist": "",
+  "folderId": null,
+  "filePath": "data/scores/e8360bfc-7733-4931-b5d1-e270ddcc5db4.json",
+  "sections": [
+    {
+      "id": "bb215bbd-95b3-4a68-b8d0-d5227888fd0e",
+      "label": "主歌",
+      "lines": [
+        {
+          "lyric": " ",
+          "chords": []
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776310410376,
+  "favorite": false,
+  "createdAt": 1776261230958,
+  "rawText": "Title: 未命名\n\n[主歌]"
+}

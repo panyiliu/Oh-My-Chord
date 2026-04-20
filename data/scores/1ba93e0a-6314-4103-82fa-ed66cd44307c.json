@@ -1,0 +1,746 @@
+{
+  "id": "1ba93e0a-6314-4103-82fa-ed66cd44307c",
+  "title": "CREEP",
+  "artist": "",
+  "folderId": "52286eb3-97f1-4280-99d4-15a3b668bc1a",
+  "filePath": "data/scores/1ba93e0a-6314-4103-82fa-ed66cd44307c.json",
+  "sections": [
+    {
+      "id": "0ab3b7bd-178e-4aee-b7b2-c6a6bdb788a6",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "        ",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "B",
+              "charIndex": 2
+            },
+            {
+              "chord": "C",
+              "charIndex": 4
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 6
+            }
+          ],
+          "chordSourceLine": "G B C Cm"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "19082f40-1710-4358-811a-9b5acfcbc13b",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "When you were here before, couldn't look you in the eyes",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 21
+            },
+            {
+              "chord": "B",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "                     G                              B"
+        },
+        {
+          "lyric": "You're just like an angel, your skin makes me cry",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "                    C                         Cm"
+        },
+        {
+          "lyric": "You float like a feather in a beautiful world",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 17
+            },
+            {
+              "chord": "B",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "                 G                      B"
+        },
+        {
+          "lyric": "I wish I was special, you're so fucking special",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 13
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "             C                          Cm"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "3f6dde07-449b-4fa0-89b8-c358da125ff6",
+      "label": "Verse 2",
+      "lines": [
+        {
+          "lyric": "I don't care if it hurts, I wanna have control",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 19
+            },
+            {
+              "chord": "B",
+              "charIndex": 42
+            }
+          ],
+          "chordSourceLine": "                   G                      B"
+        },
+        {
+          "lyric": "I want a perfect body, I want a perfect soul",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 17
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "                 C                      Cm"
+        },
+        {
+          "lyric": "I want you to notice when I'm not around",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 14
+            },
+            {
+              "chord": "B",
+              "charIndex": 35
+            }
+          ],
+          "chordSourceLine": "              G                    B"
+        },
+        {
+          "lyric": "You're so fucking special, I wish I was special",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 18
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "                  C                     Cm"
+        },
+        {
+          "lyric": "[Chorus] (play loud)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "(x3, very short)",
+          "chords": [
+            {
+              "chord": "Cm",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "Cm"
+        },
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        },
+        {
+          "lyric": "[Bridge] (play loud)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Oooh, oooh, she's running out the door...",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "B",
+              "charIndex": 34
+            }
+          ],
+          "chordSourceLine": "            G                     B"
+        },
+        {
+          "lyric": "She's running out, she run, run, run...",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "C                      Cm"
+        },
+        {
+          "lyric": "Ruuuuuuuun...",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "B",
+              "charIndex": 6
+            }
+          ],
+          "chordSourceLine": "G     B"
+        },
+        {
+          "lyric": "Ruuuuuuuuuuun...",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 6
+            }
+          ],
+          "chordSourceLine": "C     Cm"
+        },
+        {
+          "lyric": "[Verse 3] (play soft until the end)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Whatever makes you happy, whatever you want",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 19
+            },
+            {
+              "chord": "B",
+              "charIndex": 39
+            }
+          ],
+          "chordSourceLine": "                   G                   B"
+        },
+        {
+          "lyric": "You're so fucking special, I wish I was special",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 18
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "                  C                     Cm"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "b8e67050-9f33-4ac0-8cf1-2bf11ddd443a",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        },
+        {
+          "lyric": "I don't belong here",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            }
+          ],
+          "chordSourceLine": "          G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "b6f11aa0-d11f-4996-9a3f-0afc94241c98",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        },
+        {
+          "lyric": "I don't belong here",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            }
+          ],
+          "chordSourceLine": "          G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "4757e5a5-3a7e-4cd9-98c2-bcba888792e1",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "(x3, very short)",
+          "chords": [
+            {
+              "chord": "Cm",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "Cm"
+        },
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "05ea6f83-f1c3-4fd5-afa4-384e8827f0ad",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "When you were here before, couldn't look you in the eyes",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 21
+            },
+            {
+              "chord": "B",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "                     G                              B"
+        },
+        {
+          "lyric": "You're just like an angel, your skin makes me cry",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "                    C                         Cm"
+        },
+        {
+          "lyric": "You float like a feather in a beautiful world",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 17
+            },
+            {
+              "chord": "B",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "                 G                      B"
+        },
+        {
+          "lyric": "I wish I was special, you're so fucking special",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 13
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "             C                          Cm"
+        },
+        {
+          "lyric": "[Chorus] (play loud)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "(x3, very short)",
+          "chords": [
+            {
+              "chord": "Cm",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "Cm"
+        },
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "e71cb777-b67b-4a6b-9a9d-37764271b9a6",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        },
+        {
+          "lyric": "I don't belong here",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            }
+          ],
+          "chordSourceLine": "          G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "1f9ca4b8-2962-4a38-8dd8-dfbd2548ff73",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "When you were here before, couldn't look you in the eyes",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 21
+            },
+            {
+              "chord": "B",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "                     G                              B"
+        },
+        {
+          "lyric": "You're just like an angel, your skin makes me cry",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "                    C                         Cm"
+        },
+        {
+          "lyric": "You float like a feather in a beautiful world",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 17
+            },
+            {
+              "chord": "B",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "                 G                      B"
+        },
+        {
+          "lyric": "I wish I was special, you're so fucking special",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 13
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "             C                          Cm"
+        },
+        {
+          "lyric": "[Chorus] (play loud)",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "(x3, very short)",
+          "chords": [
+            {
+              "chord": "Cm",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "Cm"
+        },
+        {
+          "lyric": "But I'm a creep, I'm a weirdo",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "B",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "          G            B"
+        },
+        {
+          "lyric": "What the hell am I doing here? I don't belong here",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 25
+            },
+            {
+              "chord": "Cm",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "                         C               Cm"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "lyricFontSize": 12,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776310501527,
+  "favorite": false,
+  "createdAt": 1776101748827,
+  "rawText": "[Intro]\nG B C Cm\n\n[Verse 1]\n                     G                              B\nWhen you were here before, couldn't look you in the eyes\n                    C                         Cm\nYou're just like an angel, your skin makes me cry\n                 G                      B\nYou float like a feather in a beautiful world\n             C                          Cm\nI wish I was special, you're so fucking special\n\n[Verse 2]\n                   G                      B\nI don't care if it hurts, I wanna have control\n                 C                      Cm\nI want a perfect body, I want a perfect soul\n              G                    B\nI want you to notice when I'm not around\n                  C                     Cm\nYou're so fucking special, I wish I was special\n[Chorus] (play loud)\nCm\n(x3, very short)\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here\n[Bridge] (play loud)\n            G                     B\nOooh, oooh, she's running out the door...\nC                      Cm\nShe's running out, she run, run, run...\nG     B\nRuuuuuuuun...\nC     Cm\nRuuuuuuuuuuun...\n[Verse 3] (play soft until the end)\n                   G                   B\nWhatever makes you happy, whatever you want\n                  C                     Cm\nYou're so fucking special, I wish I was special\n\n[Chorus]\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here\n          G\nI don't belong here\n\n[Chorus]\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here\n          G\nI don't belong here\n\n[Chorus]\n\nCm\n(x3, very short)\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here\n\n[Verse 1]\n                     G                              B\nWhen you were here before, couldn't look you in the eyes\n                    C                         Cm\nYou're just like an angel, your skin makes me cry\n                 G                      B\nYou float like a feather in a beautiful world\n             C                          Cm\nI wish I was special, you're so fucking special\n[Chorus] (play loud)\nCm\n(x3, very short)\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here\n\n[Chorus]\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here\n          G\nI don't belong here\n\n[Verse 1]\n                     G                              B\nWhen you were here before, couldn't look you in the eyes\n                    C                         Cm\nYou're just like an angel, your skin makes me cry\n                 G                      B\nYou float like a feather in a beautiful world\n             C                          Cm\nI wish I was special, you're so fucking special\n[Chorus] (play loud)\nCm\n(x3, very short)\n          G            B\nBut I'm a creep, I'm a weirdo\n                         C               Cm\nWhat the hell am I doing here? I don't belong here"
+}

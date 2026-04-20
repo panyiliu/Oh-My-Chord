@@ -1,0 +1,779 @@
+{
+  "id": "ac00a2e6-474c-4fdc-ab35-bd477b7fd2f6",
+  "title": "Annies Song",
+  "artist": "John Denver",
+  "folderId": "c99f2472-405b-4d9e-9279-cf7de0a481fd",
+  "filePath": "data/scores/ac00a2e6-474c-4fdc-ab35-bd477b7fd2f6.json",
+  "sections": [
+    {
+      "id": "344d36fd-232f-4984-aa2f-d15729bf923b",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "TITLE: Annies Song",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "ARTISTs: John Denver Annies Song",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "--- TAB ---",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "561d7963-f12f-4c8b-919b-e4cea029e4b0",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 3
+            },
+            {
+              "chord": "D",
+              "charIndex": 10
+            },
+            {
+              "chord": "Dsus2",
+              "charIndex": 13
+            },
+            {
+              "chord": "D",
+              "charIndex": 20
+            },
+            {
+              "chord": "Dmaj7",
+              "charIndex": 23
+            },
+            {
+              "chord": "D6",
+              "charIndex": 29
+            }
+          ],
+          "chordSourceLine": "D  Dsus4  D  Dsus2  D  Dmaj7 D6"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "b7c67778-b6cf-412f-9fd9-6cebaf5e4eee",
+      "label": "Verse",
+      "lines": [
+        {
+          "lyric": "You fill up my senses     like a night in the forest,",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 4
+            },
+            {
+              "chord": "G",
+              "charIndex": 15
+            },
+            {
+              "chord": "A",
+              "charIndex": 18
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 23
+            },
+            {
+              "chord": "G",
+              "charIndex": 33
+            },
+            {
+              "chord": "D",
+              "charIndex": 46
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 53
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 58
+            }
+          ],
+          "chordSourceLine": "    D          G  A    Bm        G            D      F#m  Bm"
+        },
+        {
+          "lyric": "Like the mountains in springtime,     like a walk in the rain,",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 9
+            },
+            {
+              "chord": "G",
+              "charIndex": 22
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 28
+            },
+            {
+              "chord": "Em",
+              "charIndex": 34
+            },
+            {
+              "chord": "G",
+              "charIndex": 45
+            },
+            {
+              "chord": "A",
+              "charIndex": 57
+            },
+            {
+              "chord": "Asus4",
+              "charIndex": 62
+            },
+            {
+              "chord": "A",
+              "charIndex": 69
+            }
+          ],
+          "chordSourceLine": "         A            G     F#m   Em         G           A    Asus4  A"
+        },
+        {
+          "lyric": "Like a storm in the desert,     like a sleepy blue ocean.",
+          "chords": [
+            {
+              "chord": "Asus4",
+              "charIndex": 7
+            },
+            {
+              "chord": "G",
+              "charIndex": 20
+            },
+            {
+              "chord": "A",
+              "charIndex": 23
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 28
+            },
+            {
+              "chord": "G",
+              "charIndex": 39
+            },
+            {
+              "chord": "D",
+              "charIndex": 51
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 57
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 62
+            }
+          ],
+          "chordSourceLine": "       Asus4        G  A    Bm         G           D     F#m  Bm"
+        },
+        {
+          "lyric": "You fill up my senses.    Come fill me again.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 4
+            },
+            {
+              "chord": "G",
+              "charIndex": 15
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 18
+            },
+            {
+              "chord": "Em",
+              "charIndex": 23
+            },
+            {
+              "chord": "A7",
+              "charIndex": 31
+            },
+            {
+              "chord": "D",
+              "charIndex": 39
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 46
+            },
+            {
+              "chord": "D",
+              "charIndex": 53
+            }
+          ],
+          "chordSourceLine": "    A          G  F#m  Em      A7      D      Dsus4  D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "f6784bc8-3782-42e7-8afb-51a216cd2d71",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "Come let me love you.     Let me give my life to you.",
+          "chords": [
+            {
+              "chord": "Dsus4",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "A",
+              "charIndex": 17
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 22
+            },
+            {
+              "chord": "G",
+              "charIndex": 33
+            },
+            {
+              "chord": "D",
+              "charIndex": 46
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 53
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 58
+            }
+          ],
+          "chordSourceLine": "Dsus4       G    A    Bm         G            D      F#m  Bm"
+        },
+        {
+          "lyric": "Let me drown in your laughter.     Let me die in your arms.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 7
+            },
+            {
+              "chord": "G",
+              "charIndex": 21
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 26
+            },
+            {
+              "chord": "Em",
+              "charIndex": 31
+            },
+            {
+              "chord": "G",
+              "charIndex": 42
+            },
+            {
+              "chord": "A",
+              "charIndex": 54
+            },
+            {
+              "chord": "A6",
+              "charIndex": 59
+            },
+            {
+              "chord": "A7",
+              "charIndex": 63
+            }
+          ],
+          "chordSourceLine": "       A             G    F#m  Em         G           A    A6  A7"
+        },
+        {
+          "lyric": "Let me lay down beside you.     Let me always be with you.",
+          "chords": [
+            {
+              "chord": "Asus4",
+              "charIndex": 7
+            },
+            {
+              "chord": "G",
+              "charIndex": 18
+            },
+            {
+              "chord": "A",
+              "charIndex": 23
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 28
+            },
+            {
+              "chord": "G",
+              "charIndex": 39
+            },
+            {
+              "chord": "D",
+              "charIndex": 49
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 58
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 63
+            }
+          ],
+          "chordSourceLine": "       Asus4      G    A    Bm         G         D        F#m  Bm"
+        },
+        {
+          "lyric": "Come let me love you.     Come love me again.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 17
+            },
+            {
+              "chord": "Em",
+              "charIndex": 22
+            },
+            {
+              "chord": "A7",
+              "charIndex": 31
+            },
+            {
+              "chord": "D",
+              "charIndex": 40
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 45
+            },
+            {
+              "chord": "D",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "A           G    F#m  Em       A7       D    Dsus4  D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "8786d808-4449-4800-bbe2-5d377408feea",
+      "label": "Bridge",
+      "lines": [
+        {
+          "lyric": "(Instrumental)",
+          "chords": [
+            {
+              "chord": "Dsus4",
+              "charIndex": 1
+            },
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "A",
+              "charIndex": 16
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 25
+            },
+            {
+              "chord": "G",
+              "charIndex": 33
+            },
+            {
+              "chord": "D",
+              "charIndex": 40
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 47
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 55
+            }
+          ],
+          "chordSourceLine": " Dsus4    G     A        Bm      G      D      F#m     Bm"
+        },
+        {
+          "lyric": "(Instrumental)",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 1
+            },
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 16
+            },
+            {
+              "chord": "Em",
+              "charIndex": 25
+            },
+            {
+              "chord": "G",
+              "charIndex": 33
+            },
+            {
+              "chord": "A",
+              "charIndex": 40
+            },
+            {
+              "chord": "A6",
+              "charIndex": 47
+            },
+            {
+              "chord": "A7",
+              "charIndex": 55
+            }
+          ],
+          "chordSourceLine": " A        G     F#m      Em      G      A      A6      A7"
+        },
+        {
+          "lyric": "    (Instrumental)       Let me give my life to you.",
+          "chords": [
+            {
+              "chord": "Asus4",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "A",
+              "charIndex": 16
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 20
+            },
+            {
+              "chord": "G",
+              "charIndex": 32
+            },
+            {
+              "chord": "D",
+              "charIndex": 45
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 52
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 57
+            }
+          ],
+          "chordSourceLine": "Asus4     G     A   Bm          G            D      F#m  Bm"
+        },
+        {
+          "lyric": "Come let me love you.     Come love me again.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 0
+            },
+            {
+              "chord": "G",
+              "charIndex": 12
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 17
+            },
+            {
+              "chord": "Em",
+              "charIndex": 22
+            },
+            {
+              "chord": "A7",
+              "charIndex": 31
+            },
+            {
+              "chord": "D",
+              "charIndex": 40
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 47
+            },
+            {
+              "chord": "D",
+              "charIndex": 54
+            }
+          ],
+          "chordSourceLine": "A           G    F#m  Em       A7       D      Dsus4  D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "25cc3915-9d9e-40e1-98ff-4f8ad646659f",
+      "label": "Verse",
+      "lines": [
+        {
+          "lyric": "You fill up my senses     like a night in the forest,",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 4
+            },
+            {
+              "chord": "G",
+              "charIndex": 15
+            },
+            {
+              "chord": "A",
+              "charIndex": 18
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 23
+            },
+            {
+              "chord": "G",
+              "charIndex": 33
+            },
+            {
+              "chord": "D",
+              "charIndex": 46
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 54
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 59
+            }
+          ],
+          "chordSourceLine": "D   Dsus4      G  A    Bm        G            D       F#m  Bm"
+        },
+        {
+          "lyric": "Like the mountains in springtime,     like a walk in the rain,",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 9
+            },
+            {
+              "chord": "G",
+              "charIndex": 22
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 28
+            },
+            {
+              "chord": "Em",
+              "charIndex": 34
+            },
+            {
+              "chord": "G",
+              "charIndex": 45
+            },
+            {
+              "chord": "A",
+              "charIndex": 57
+            },
+            {
+              "chord": "A6",
+              "charIndex": 61
+            },
+            {
+              "chord": "A7",
+              "charIndex": 65
+            }
+          ],
+          "chordSourceLine": "         A            G     F#m   Em         G           A   A6  A7"
+        },
+        {
+          "lyric": "Like a storm in the desert,     like a sleepy blue ocean.",
+          "chords": [
+            {
+              "chord": "Asus4",
+              "charIndex": 7
+            },
+            {
+              "chord": "G",
+              "charIndex": 20
+            },
+            {
+              "chord": "A",
+              "charIndex": 23
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 28
+            },
+            {
+              "chord": "G",
+              "charIndex": 41
+            },
+            {
+              "chord": "D",
+              "charIndex": 51
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 57
+            },
+            {
+              "chord": "Bm",
+              "charIndex": 62
+            }
+          ],
+          "chordSourceLine": "       Asus4        G  A    Bm           G         D     F#m  Bm"
+        },
+        {
+          "lyric": "You fill up my senses.     Come fill me again.",
+          "chords": [
+            {
+              "chord": "A",
+              "charIndex": 4
+            },
+            {
+              "chord": "G",
+              "charIndex": 15
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 18
+            },
+            {
+              "chord": "Em",
+              "charIndex": 24
+            },
+            {
+              "chord": "A7",
+              "charIndex": 32
+            },
+            {
+              "chord": "D",
+              "charIndex": 41
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 46
+            },
+            {
+              "chord": "D",
+              "charIndex": 53
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 56
+            },
+            {
+              "chord": "D",
+              "charIndex": 63
+            },
+            {
+              "chord": "Dsus4",
+              "charIndex": 66
+            },
+            {
+              "chord": "D",
+              "charIndex": 73
+            }
+          ],
+          "chordSourceLine": "    A          G  F#m   Em      A7       D    Dsus4  D  Dsus4  D  Dsus4  D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "\"Times New Roman\", Times, serif",
+    "sectionFontSize": 16,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 16,
+    "chordColor": "#ac36c4",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "lyricFontSize": 16,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.52
+  },
+  "transposeOffset": 0,
+  "updatedAt": 1776328172719,
+  "favorite": false,
+  "createdAt": 1776322549158,
+  "rawText": "TITLE: Annies Song\nARTISTs: John Denver Annies Song\n\n--- TAB ---\n\n[Intro]\n \nD  Dsus4  D  Dsus2  D  Dmaj7 D6\n \n \n[Verse]\n \n    D          G  A    Bm        G            D      F#m  Bm\nYou fill up my senses     like a night in the forest,\n         A            G     F#m   Em         G           A    Asus4  A\nLike the mountains in springtime,     like a walk in the rain,\n       Asus4        G  A    Bm         G           D     F#m  Bm\nLike a storm in the desert,     like a sleepy blue ocean.\n    A          G  F#m  Em      A7      D      Dsus4  D\nYou fill up my senses.    Come fill me again.\n \n \n[Chorus]\n \nDsus4       G    A    Bm         G            D      F#m  Bm\nCome let me love you.     Let me give my life to you.\n       A             G    F#m  Em         G           A    A6  A7\nLet me drown in your laughter.     Let me die in your arms.\n       Asus4      G    A    Bm         G         D        F#m  Bm\nLet me lay down beside you.     Let me always be with you.\nA           G    F#m  Em       A7       D    Dsus4  D\nCome let me love you.     Come love me again.\n \n \n[Bridge]\n \n Dsus4    G     A        Bm      G      D      F#m     Bm\n(Instrumental)\n A        G     F#m      Em      G      A      A6      A7\n(Instrumental)\nAsus4     G     A   Bm          G            D      F#m  Bm\n    (Instrumental)       Let me give my life to you.\nA           G    F#m  Em       A7       D      Dsus4  D\nCome let me love you.     Come love me again.\n \n \n[Verse]\n \nD   Dsus4      G  A    Bm        G            D       F#m  Bm\nYou fill up my senses     like a night in the forest,\n         A            G     F#m   Em         G           A   A6  A7\nLike the mountains in springtime,     like a walk in the rain,\n       Asus4        G  A    Bm           G         D     F#m  Bm\nLike a storm in the desert,     like a sleepy blue ocean.\n    A          G  F#m   Em      A7       D    Dsus4  D  Dsus4  D  Dsus4  D\nYou fill up my senses.     Come fill me again.\n"
+}

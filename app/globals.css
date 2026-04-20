@@ -1,26 +1,1557 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #eef3fb;
+  --surface: #f8fbff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-dim: #1d4ed8;
+  --hair: rgba(15, 23, 42, 0.12);
+  --shadow: rgba(15, 23, 42, 0.08);
+  --sidebar-hover: #e2e8f0;
+  --sidebar-active-bg: #dbeafe;
+  --sidebar-active-text: #1e3a8a;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  --family-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --family-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --family-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --font-display: var(--family-display);
+  --font-body: var(--family-body);
+  --font-mono: var(--family-mono);
+
+  /* Typography scale (refined light baseline) */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* Radii + elevation */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --elev-1: 0 10px 25px var(--shadow);
+  --elev-2: 0 18px 40px color-mix(in oklab, var(--shadow) 90%, transparent);
+
+  /* Control density */
+  --control-h: 40px;
+  --control-px: 12px;
+  --control-py: 8px;
+  --btn-primary-bg: color-mix(in oklab, var(--accent) 92%, #000000);
+  --btn-primary-bg-hover: color-mix(in oklab, var(--accent-dim) 94%, #000000);
+  --btn-primary-fg: #ffffff;
+  --btn-secondary-bg: color-mix(in oklab, #ffffff 85%, var(--surface));
+  --btn-secondary-bg-hover: color-mix(in oklab, #ffffff 74%, var(--surface));
+  --btn-secondary-fg: color-mix(in oklab, var(--ink) 92%, #000000);
+  --btn-ghost-bg: transparent;
+  --btn-ghost-bg-hover: color-mix(in oklab, var(--surface) 65%, transparent);
+  --btn-ghost-fg: color-mix(in oklab, var(--ink) 90%, var(--muted));
+  --btn-danger-bg: color-mix(in oklab, #ef4444 82%, #000000);
+  --btn-danger-bg-hover: color-mix(in oklab, #dc2626 85%, #000000);
+  --btn-danger-fg: #ffffff;
+  --focus-ring: color-mix(in oklab, var(--accent) 42%, transparent);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--family-display);
+  --font-mono: var(--family-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html[data-theme="dark"] {
+  --paper: #0b1220;
+  --surface: #111b2e;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-dim: #2563eb;
+  --hair: rgba(226, 232, 240, 0.14);
+  --shadow: rgba(0, 0, 0, 0.35);
+  --sidebar-hover: #1e293b;
+  --sidebar-active-bg: #1e3a8a66;
+  --sidebar-active-text: #dbeafe;
+  --btn-secondary-bg: color-mix(in oklab, #111b2e 92%, #0b1220);
+  --btn-secondary-bg-hover: color-mix(in oklab, #111b2e 80%, #000000);
+  --btn-secondary-fg: color-mix(in oklab, var(--ink) 95%, #ffffff);
+  --btn-ghost-bg-hover: color-mix(in oklab, #1e293b 90%, transparent);
+  --btn-ghost-fg: color-mix(in oklab, var(--ink) 92%, var(--muted));
+  --focus-ring: color-mix(in oklab, var(--accent) 55%, transparent);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* -----------------------------
+ * Sidebar hover-expand smoothing
+ * Keep DOM stable; animate visibility only
+ * ----------------------------- */
+aside[data-collapsed="1"] .cs-sidebar-text,
+aside[data-collapsed="1"] .cs-sidebar-brand {
+  opacity: 0;
+  transform: translateX(-3px);
+  width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+aside .cs-sidebar-text,
+aside .cs-sidebar-brand {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 160ms ease, transform 200ms ease;
+}
+
+aside .cs-sidebar-fold {
+  max-height: 520px;
+  opacity: 1;
+  transition: max-height 220ms cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 160ms ease;
+}
+
+aside[data-collapsed="1"] .cs-sidebar-fold {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* -----------------------------
+ * Cross-app refined UI primitives
+ * (semantic classes, not layout engine contract)
+ * ----------------------------- */
+.cs-muted {
+  color: var(--muted);
+}
+
+.cs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  min-height: var(--control-h);
+  padding: var(--control-py) var(--control-px);
+  color: var(--btn-secondary-fg);
+  background: var(--btn-secondary-bg);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--hair) 40%, transparent),
+    0 10px 22px color-mix(in oklab, var(--shadow) 55%, transparent);
+  transition: background-color 160ms ease, color 160ms ease, transform 180ms ease,
+    box-shadow 160ms ease, opacity 120ms ease;
+}
+
+.cs-btn:hover {
+  background: var(--btn-secondary-bg-hover);
+  transform: translateY(-0.5px);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--hair) 40%, transparent),
+    0 14px 28px color-mix(in oklab, var(--shadow) 72%, transparent);
+}
+
+.cs-btn:active {
+  transform: translateY(0.5px);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--hair) 45%, transparent),
+    0 8px 18px color-mix(in oklab, var(--shadow) 50%, transparent);
+}
+
+.cs-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cs-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.cs-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 2.3rem;
+  padding-inline: 10px;
+}
+
+.cs-btn-icon > svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+.cs-btn-secondary {
+  border: 0;
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+}
+
+.cs-btn-secondary:hover {
+  background: var(--btn-secondary-bg-hover);
+}
+
+.cs-btn-primary {
+  border: 0;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.cs-btn-primary:hover {
+  background: var(--btn-primary-bg-hover);
+}
+
+.cs-btn-ghost {
+  border: 0;
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-fg);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--hair) 28%, transparent),
+    0 8px 18px color-mix(in oklab, var(--shadow) 35%, transparent);
+}
+
+.cs-btn-ghost:hover {
+  background: var(--btn-ghost-bg-hover);
+}
+
+.cs-btn-danger {
+  border: 0;
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-fg);
+}
+
+.cs-btn-danger:hover {
+  background: var(--btn-danger-bg-hover);
+}
+
+.cs-sidebar-icon-wrap {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in oklab, var(--ink) 88%, var(--accent));
+}
+
+.cs-icon-slot {
+  display: inline-flex;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-icon {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.75;
+}
+
+.cs-sidebar-icon-wrap > svg {
+  display: block;
+}
+
+.cs-sidebar-btn {
+  min-height: var(--control-h);
+}
+
+aside[data-collapsed="1"] .cs-sidebar-btn {
+  gap: 0;
+}
+
+.cs-duotone-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: color-mix(in oklab, var(--accent) 18%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-sidebar-nav-btn {
+  color: var(--ink);
+}
+
+.cs-sidebar-nav-btn:hover {
+  background: var(--sidebar-hover);
+}
+
+.cs-sidebar-nav-btn-active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-text);
+}
+
+.cs-panel {
+  border: 1px solid var(--hair);
+  background: color-mix(in oklab, var(--surface) 92%, #ffffff);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-1);
+}
+
+.cs-card {
+  border: 1px solid var(--hair);
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--hair) 55%, transparent);
+}
+
+.cs-label {
+  font-size: var(--text-sm);
+  letter-spacing: 0.01em;
+  color: color-mix(in oklab, var(--ink) 78%, var(--muted));
+}
+
+:where(.cs-control) {
+  height: var(--control-h);
+  padding: var(--control-py) var(--control-px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--hair) 55%, transparent);
+}
+
+:where(.cs-control):not([class*="bg-"]) {
+  background: color-mix(in oklab, #ffffff 85%, var(--surface));
+}
+
+:where(.cs-control):focus {
+  outline: 2px solid color-mix(in oklab, var(--accent) 38%, transparent);
+  outline-offset: 2px;
+}
+
+.cs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--hair);
+  background: color-mix(in oklab, var(--surface) 88%, #ffffff);
+  padding: var(--space-2) var(--space-3);
+}
+
+.cs-split-shell {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.cs-sidepanel {
+  display: flex;
+  min-height: 0;
+  width: min(340px, 100%);
+  flex-shrink: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--hair);
+  border-top-left-radius: 22px;
+  border-bottom-left-radius: 22px;
+  background: color-mix(in oklab, var(--surface) 96%, #ffffff);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+/* Sidepanel scrolling surface: keep panel shell clipped */
+:where(.cs-sidepanel) > :where(.cs-sidepanel-scroll) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cs-section {
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, #ffffff 88%, var(--surface));
+  padding: var(--space-3);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--hair) 45%, transparent);
+}
+
+.cs-segment {
+  display: flex;
+  width: 100%;
+  flex-wrap: nowrap;
+  gap: 8px;
+  border: 1px solid var(--hair);
+  border-radius: 9999px;
+  background: color-mix(in oklab, #ffffff 76%, var(--surface));
+  padding: 6px;
+}
+
+.cs-segment > button {
+  flex: 1;
+  min-width: 0;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  padding: 7px 10px;
+  font-size: var(--text-xs);
+  color: color-mix(in oklab, var(--ink) 82%, var(--muted));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cs-segment > button:hover {
+  background: color-mix(in oklab, #ffffff 84%, var(--surface));
+}
+
+.cs-segment > button[data-active="true"] {
+  background: color-mix(in oklab, var(--accent) 92%, #000000);
+  color: #ffffff;
+}
+
+.cs-range {
+  width: 100%;
+  accent-color: color-mix(in oklab, var(--accent) 84%, #ffffff);
+}
+
+.cs-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--hair) 45%, transparent);
+}
+
+.cs-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  border: 2px solid color-mix(in oklab, #ffffff 85%, var(--surface));
+}
+
+.cs-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--hair) 45%, transparent);
+}
+
+.cs-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  border: 2px solid color-mix(in oklab, #ffffff 85%, var(--surface));
+}
+
+.cs-accordion {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0.55;
+  transition: max-height 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.2s ease;
+}
+
+.cs-accordion.is-open {
+  max-height: 520px;
+  opacity: 1;
+}
+
+.cs-accordion-inner {
+  min-height: 0;
+  padding-top: 0;
+}
+
+/** 展示标题字体（避免 Tailwind 任意类 `font-[family-name:…]` 在部分环境下解析异常） */
+.cs-font-display {
+  font-family: var(--family-display), Georgia, serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-rise-delay-1 {
+  animation-delay: 0.08s;
+}
+.animate-rise-delay-2 {
+  animation-delay: 0.16s;
+}
+.animate-rise-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.panel-slide {
+  animation: panel-slide 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panel-slide {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/** 默认纸张；编辑器内会注入更高优先级的 `@page` 覆盖 */
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+  @bottom-right {
+    content: counter(page) "/" counter(pages);
+    font-size: 9pt;
+    color: #57534e;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    margin-bottom: 2mm;
+  }
+}
+
+#score-container.score-print-hide-meta .chord-score-meta {
+  display: none !important;
+}
+
+.score-print-hide-meta .chord-score-meta {
+  display: none !important;
+}
+
+/**
+ * ChordLineView v3：单层内联流；和弦与歌词同一换行上下文。
+ */
+.chord-line--flow {
+  display: block;
+  margin-bottom: 0.32em;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.chord-line--plain {
+  margin-bottom: 0.32em;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.chord-line--plain .lyric-plain {
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.chord-token,
+.chord-score-chord-token,
+.chord-score-lyric-token {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.chord-token,
+.chord-score-chord-token {
+  line-height: 1;
+  white-space: pre;
+}
+
+.chord-score-section-heading {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* UG layout engine (migrated from ug-chord-editor) */
+.ug-score-root {
+  color: var(--ug-lyric-color, var(--ink));
+  font-family: var(--ug-lyric-font-family, var(--font-mono)) !important;
+  font-size: var(--ug-font-size, 13px) !important;
+  line-height: var(--ug-line-height, 1.5) !important;
+}
+
+._22BVQ {
+  font-family: var(--ug-lyric-font-family, var(--font-mono)) !important;
+  font-size: var(--ug-lyric-font-size, var(--ug-font-size, 13px)) !important;
+  line-height: var(--ug-line-height, 1.5) !important;
+  color: var(--ug-lyric-color, var(--ink));
+  font-weight: var(--ug-lyric-font-weight, 400);
+}
+
+._22BVQ.uwJ7i {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ug-col-gap, 20px);
+}
+
+.EWlOf {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.CMdAe {
+  margin: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+._6yV4q {
+  white-space: pre-wrap !important;
+  word-break: keep-all;
+  margin: 0;
+}
+
+.ug-row-lyric {
+  font-family: var(--ug-lyric-font-family, var(--font-mono)) !important;
+  font-size: var(--ug-lyric-font-size, var(--ug-font-size, 13px)) !important;
+  color: var(--ug-lyric-color, var(--ink));
+  font-weight: var(--ug-lyric-font-weight, 400);
+}
+
+.ug-row-chord {
+  font-family: var(--ug-chord-font-family, var(--font-mono)) !important;
+  font-size: var(--ug-chord-font-size, var(--ug-font-size, 13px)) !important;
+  color: var(--ug-chord-color, #1d4ed8);
+  font-weight: var(--ug-chord-font-weight, 700);
+  text-shadow: var(--ug-chord-shadow, none);
+}
+
+.c2VLQ.eSJpP {
+  color: inherit;
+  font-weight: inherit;
+  text-shadow: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.chord-diagram-summary {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  /* Tunables (set via inline CSS vars on /print)；列宽用 minmax(0,1fr) 避免 ≥7 列时最小宽度之和撑破纸宽 */
+  grid-template-columns: repeat(
+    var(--chord-diagram-summary-cols, 10),
+    minmax(0, 1fr)
+  );
+  gap: 6px 6px;
+  align-items: start;
+  margin: 0 0 6px 0;
+  padding: 4px 0 6px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--hair) 56%, transparent);
+}
+
+.chord-diagram-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  max-width: 100%;
+  /* 期望最小卡片宽不超过当前格宽，避免与多列 grid 冲突 */
+  min-width: min(var(--chord-diagram-summary-card-min-w, 0px), 100%);
+  /* 高度随内容；--card-h 通过 footer 下边距实现「卡片底部留白」（与「图高」解耦） */
+  height: auto;
+  min-height: 0;
+  padding: var(--chord-diagram-summary-card-padding, 3px 3px 2px);
+  border: var(--chord-diagram-summary-card-border-w, 1px) solid
+    color-mix(in oklab, var(--hair) 42%, transparent);
+  border-radius: var(--chord-diagram-summary-card-radius, 3px);
+  background: var(--chord-diagram-summary-card-bg, #fff);
+  box-shadow: 0 var(--chord-diagram-summary-shadow-offset-y, 0px)
+    var(--chord-diagram-summary-shadow-blur, 0px)
+    rgba(16, 24, 40, var(--chord-diagram-summary-shadow-opacity, 0));
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chord-diagram-summary--plain {
+  border-bottom-color: transparent;
+  padding: 0;
+  margin-bottom: 0;
+  /**
+   * Plain mode is "SVG-only" packing（列定义与默认模式一致，避免多列溢出纸宽）
+   */
+  grid-template-columns: repeat(
+    var(--chord-diagram-summary-cols, 10),
+    minmax(0, 1fr)
+  );
+  gap: 2px 2px;
+}
+
+.chord-diagram-summary-item--plain {
+  position: relative;
+  height: auto;
+  min-height: calc(var(--chord-diagram-summary-svg-h, 90px) + 14px);
+  padding: 0;
+  padding-bottom: calc(
+    20px + var(--chord-diagram-summary-footer-gap, 6px) + var(--chord-diagram-summary-card-h, 0px)
+  );
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.chord-diagram-summary-item--plain .chord-diagram-summary-header {
+  margin-bottom: var(--chord-diagram-summary-title-gap, 4px);
+  min-height: 14px;
+}
+
+.chord-diagram-summary-item--plain .chord-diagram-summary-footer {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  margin-bottom: 0;
+  padding: 0;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.chord-diagram-summary-item--plain .chord-diagram-summary-nav-btn {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: color-mix(in oklab, var(--hair) 60%, transparent);
+}
+
+.chord-diagram-summary-item--plain .chord-diagram-summary-index {
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+
+.chord-diagram-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--chord-diagram-summary-title-gap, 4px);
+  min-height: 14px;
+}
+
+.chord-diagram-summary-title {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: color-mix(in oklab, var(--ink) 88%, #000);
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.chord-diagram-summary-svg {
+  flex: 0 0 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  /* 图高：固定指法图占位高度（与卡片总高解耦） */
+  height: var(--chord-diagram-summary-svg-h, 90px);
+  min-height: var(--chord-diagram-summary-svg-h, 90px);
+  max-height: var(--chord-diagram-summary-svg-h, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.chord-diagram-summary-svg svg {
+  display: block;
+  width: auto;
+  height: auto;
+  /* 图宽：限制 SVG 最大宽度并在格内居中 */
+  max-width: min(100%, var(--chord-diagram-summary-svg-w, 10000px));
+  max-height: 100%;
+}
+
+@keyframes chord-diagram-swap-in {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chord-diagram-swap-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chord-diagram-swap-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chord-diagram-summary-svg svg {
+    animation: none !important;
+  }
+}
+
+.chord-diagram-summary-item .chord-diagram-summary-svg svg {
+  animation: none;
+}
+
+.chord-diagram-summary-item[data-nav-dir] .chord-diagram-summary-svg svg {
+  animation: chord-diagram-swap-in 160ms ease-out both;
+}
+
+.chord-diagram-summary-item[data-nav-dir="next"] .chord-diagram-summary-svg svg {
+  animation-name: chord-diagram-swap-in-next;
+}
+
+.chord-diagram-summary-item[data-nav-dir="prev"] .chord-diagram-summary-svg svg {
+  animation-name: chord-diagram-swap-in-prev;
+}
+
+.chord-diagram-summary-footer {
+  margin-top: var(--chord-diagram-summary-footer-gap, 6px);
+  margin-bottom: var(--chord-diagram-summary-card-h, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.chord-diagram-summary-nav-btn {
+  width: var(--chord-diagram-summary-nav-size, 15px);
+  height: var(--chord-diagram-summary-nav-size, 15px);
+  border: var(--chord-diagram-summary-nav-border-w, 1px) solid
+    color-mix(in oklab, var(--hair) 55%, transparent);
+  border-radius: var(--chord-diagram-summary-nav-radius, 2px);
+  background: transparent;
+  color: color-mix(in oklab, var(--ink) 72%, #000);
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: var(--chord-diagram-summary-nav-opacity, 0.85);
+}
+
+.chord-diagram-summary-nav-btn:disabled {
+  opacity: 0.28;
+}
+
+.chord-diagram-summary-index {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.chord-diagram-summary-item--missing {
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 8px 10px;
+  height: auto;
+  min-height: 0;
+}
+
+.chord-diagram-summary-missing-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.chord-diagram-summary-missing-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sectionTitle {
+  font-family: var(--ug-section-font-family, var(--font-mono)) !important;
+  font-size: var(--ug-section-font-size, var(--ug-font-size, 13px)) !important;
+  color: var(--ug-section-color, var(--ink));
+  font-weight: var(--ug-section-font-weight, 800);
+  margin: 0;
+}
+
+.emptyLine {
+  min-height: 1.5em;
+}
+
+.page-container {
+  width: var(--ug-page-width, 210mm);
+  min-height: var(--ug-page-height, 297mm);
+  margin: 0 auto 16px auto;
+  padding: 12mm;
+  box-sizing: border-box;
+  border: 1px dashed var(--hair);
+  background: #fff;
+}
+
+/* Editor preview stable geometry: remove extra viewport and page offsets */
+.print-preview-viewport--flush {
+  align-items: flex-start;
+}
+
+.print-preview-viewport--flush .ug-score-root {
+  width: auto;
+  max-width: 100%;
+}
+
+.print-preview-viewport--flush .page-container {
+  margin: 0 !important;
+}
+
+.HH2dX {
+  margin-top: var(--space-2);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* -----------------------------
+ * Diagram Lab (isolated route)
+ * ----------------------------- */
+.diagram-lab-root {
+  min-height: 100dvh;
+  padding: 12px;
+  background: #f3f6fb;
+  color: #101828;
+}
+
+.diagram-lab-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.diagram-lab-topbar h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.diagram-lab-topbar p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #4b5d79;
+}
+
+.diagram-lab-topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.diagram-lab-link-btn {
+  border: 1px solid #ccd5e4;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #1f2a3d;
+  text-decoration: none;
+  background: #fff;
+}
+
+.diagram-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(680px, 1.2fr) minmax(620px, 1fr);
+  gap: 10px;
+  align-items: start;
+  min-height: calc(100dvh - 104px);
+}
+
+.diagram-lab-workspace,
+.diagram-lab-panel {
+  border: 1px solid #d5ddec;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px;
+}
+
+.diagram-lab-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diagram-lab-workspace-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.diagram-lab-workspace-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #4d5d78;
+}
+
+.diagram-lab-workspace-toolbar input,
+.diagram-lab-workspace-toolbar select {
+  width: 100%;
+  border: 1px solid #ccd6e8;
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 13px;
+  background: #fff;
+}
+
+.diagram-lab-workspace-toolbar p {
+  margin: 0;
+  padding: 0 4px 8px;
+  font-size: 12px;
+  color: #60708d;
+}
+
+.diagram-lab-center {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  flex: 1;
+}
+
+.diagram-lab-print-meta {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d8e0ee;
+}
+
+.diagram-lab-print-meta h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.diagram-lab-print-meta p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #60708d;
+}
+
+.diagram-lab-panel h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.diagram-lab-error {
+  margin-top: 8px;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.diagram-lab-empty {
+  border: 1px dashed #c4d0e3;
+  border-radius: 10px;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  color: #61708a;
+  font-size: 13px;
+}
+
+.diagram-lab-preview-card {
+  --diagram-lab-shadow-opacity: 0.18;
+  --diagram-lab-shadow-blur: 22px;
+  --diagram-lab-shadow-offset-y: 8px;
+  --diagram-lab-arrow-size: 16px;
+  --diagram-lab-arrow-radius: 4px;
+  --diagram-lab-arrow-border-width: 1px;
+  --diagram-lab-arrow-opacity: 0.85;
+  --diagram-lab-diagram-width: 240px;
+  --diagram-lab-diagram-height: 170px;
+  border: 1px solid #d0d9ea;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 var(--diagram-lab-shadow-offset-y) var(--diagram-lab-shadow-blur)
+    rgba(16, 24, 40, var(--diagram-lab-shadow-opacity));
+}
+
+.diagram-lab-preview-card--plain {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.diagram-lab-preview-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.diagram-lab-preview-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.diagram-lab-preview-header span {
+  font-size: 12px;
+  color: #52627e;
+}
+
+.diagram-lab-preview-diagram {
+  margin-top: 8px;
+  width: var(--diagram-lab-diagram-width);
+  min-height: var(--diagram-lab-diagram-height);
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.diagram-lab-preview-svg svg {
+  width: 100%;
+  height: auto;
+}
+
+.diagram-lab-preview-footer {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.diagram-lab-arrow-btn {
+  width: var(--diagram-lab-arrow-size);
+  height: var(--diagram-lab-arrow-size);
+  border-style: solid;
+  border-color: #b9c7dd;
+  border-width: var(--diagram-lab-arrow-border-width);
+  border-radius: var(--diagram-lab-arrow-radius);
+  background: transparent;
+  color: #24324a;
+  opacity: var(--diagram-lab-arrow-opacity);
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.diagram-lab-summary {
+  --diagram-lab-summary-cols: 8;
+  --diagram-lab-summary-height: 96px;
+  --diagram-lab-card-min-width: 128px;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(
+    var(--diagram-lab-summary-cols),
+    minmax(var(--diagram-lab-card-min-width), 1fr)
+  );
+  gap: 6px;
+}
+
+.diagram-lab-summary-item {
+  border: 1px solid #d2dbea;
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px;
+}
+
+.diagram-lab-summary-item--plain {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.diagram-lab-summary-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  margin-bottom: 2px;
+}
+
+.diagram-lab-summary-title span {
+  color: #60708d;
+  font-size: 10px;
+}
+
+.diagram-lab-summary-diagram {
+  min-height: var(--diagram-lab-summary-height);
+  display: grid;
+  place-items: center;
+}
+
+.diagram-lab-summary-svg svg {
+  width: auto;
+  max-width: 100%;
+  height: var(--diagram-lab-summary-height);
+}
+
+.diagram-lab-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.diagram-lab-panel-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.diagram-lab-panel {
+  max-height: calc(100dvh - 114px);
+  overflow: auto;
+}
+
+.diagram-lab-link-row {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+}
+
+.diagram-lab-link-row input {
+  border: 1px solid #ccd6e8;
+  border-radius: 8px;
+  padding: 6px 7px;
+  font-size: 12px;
+}
+
+.diagram-lab-panel button {
+  border: 1px solid #cfd8ea;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.diagram-lab-section {
+  border: 1px solid #d5deed;
+  border-radius: 10px;
+  padding: 8px;
+  margin-top: 8px;
+}
+
+.diagram-lab-section h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.diagram-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 1440px) {
+  .diagram-lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.diagram-lab-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: #4d5d78;
+}
+
+.diagram-lab-grid input,
+.diagram-lab-grid select {
+  width: 100%;
+  border: 1px solid #ccd6e8;
+  border-radius: 8px;
+  padding: 6px 7px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.diagram-lab-grid textarea {
+  width: 100%;
+  border: 1px solid #ccd6e8;
+  border-radius: 8px;
+  padding: 8px 9px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.diagram-lab-checkbox {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px !important;
+}
+
+@media (max-width: 1440px) {
+  .diagram-lab-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .diagram-lab-workspace-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 1180px) {
+  .diagram-lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/**
+ * 分页预览：屏幕按内容高度，避免短页被 min-height 拉成「半页空白」；
+ * 打印时仍用纸张高度作页框下限（由 #score-container 注入 --paper-height-mm）。
+ */
+.chord-print-page-frame {
+  box-sizing: border-box;
+}
+
+/* 编辑页右侧预览：单栏连续流，视觉贴近原始稿输入框 */
+.chord-studio-editor-preview-sheet {
+  border: 1px solid color-mix(in oklab, var(--hair) 75%, transparent);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+@media print {
+  /**
+   * economy 在部分引擎下会过度“省墨”，与 overflow:hidden 组合时曾出现正文空白；
+   * exact 保留前景色与文本绘制（运行时日志：DOM 有文本、颜色正常，仅 PDF 空白）。
+   */
+  html {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    background-image: none !important;
+    color: #1c1917 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .chord-studio-print-sheet,
+  .chord-studio-print-column {
+    background: white !important;
+    background-color: white !important;
+    background-image: none !important;
+  }
+
+  .chord-studio-no-print {
+    display: none !important;
+  }
+
+  /**
+   * 打印路由：屏幕用 dvh + overflow:hidden；打印时必须放开高度/overflow，
+   * 否则长谱只输出第一页（与 UG 浏览器分页共存，勿删）。
+   */
+  .chord-studio-print-route {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .chord-studio-app,
+  .chord-studio-app > .animate-rise,
+  .chord-studio-app main {
+    overflow: visible !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .chord-studio-editor-shell {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    flex: none !important;
+    width: 100% !important;
+  }
+
+  .chord-studio-print-grid {
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  /** ChordScoreSheet 外层滚动容器（屏幕为 overflow:auto） */
+  .chord-studio-print-column > div.min-h-0.flex-1 {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  .chord-studio-print-grid .chord-studio-print-column {
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /** 仅打印谱面：与预览内联字号一致（WYSIWYG） */
+  #score-container {
+    position: static !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #1c1917 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: auto;
+  }
+
+  .chord-print-page-frame {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .page-container.chord-print-page-frame {
+    min-height: 0 !important;
+  }
+
+  .page-container {
+    border: none !important;
+    margin: 0 !important;
+    width: var(--ug-page-width, 210mm) !important;
+    min-height: 0 !important;
+    height: var(--ug-page-height, 297mm) !important;
+    padding: 12mm !important;
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /**
+   * Chromium 打印/PDF：固定纸高 + paged media 时，整卷高度会落在「多 1 物理页」一侧；
+   * Playwright 实测 CSS zoom 0.99 可消除（0.992 仍多页）；略缩谱面避免系统预览空白尾页。
+   */
+  .chord-studio-print-route .ug-score-root {
+    zoom: 0.99;
+  }
+
+  /** 页框之间强制换页（避免与 :last-child 尾随文本节点交互） */
+  .page-container:not(:last-of-type) {
+    break-after: page !important;
+    page-break-after: auto !important;
+  }
+
+  .page-container:last-of-type {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .HH2dX {
+    display: none !important;
+  }
+
+  .print-preview-viewport,
+  .print-preview-page {
+    display: block !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+  }
+
+  .chord-studio-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    break-inside: auto;
+  }
+
+  /**
+   * UG 模式：整段尽量不跨栏断裂；过长段落仍可能由引擎拆分。
+   */
+  .chord-score-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chord-score-line {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chord-line--flow {
+    padding-top: 0.15em;
+  }
+
+  .animate-rise {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

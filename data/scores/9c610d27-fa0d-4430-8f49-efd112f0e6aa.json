@@ -1,0 +1,716 @@
+{
+  "id": "9c610d27-fa0d-4430-8f49-efd112f0e6aa",
+  "title": "Leaving On A Jet Plane",
+  "artist": "John Denver",
+  "folderId": null,
+  "rawText": "[Intro]\nD\n \n[Verse 1]\n       G                    C\nAll my bags are packed, I'm ready to go\n    G                C\nI'm standing here outside your door\nG                   C             D\nI hate to wake you up to say goodbye\n        G                      C\nBut the dawn is breaking, it's early morn,\n    G                    C\nThe taxi's waiting, he's blowing his horn\nG               C                D\nAlready I'm so lonesome I could die\n \n[Chorus]\n   G           C\nSo kiss me and smile for me\nG                   C\nTell me that you'll wait for me\nG                   C             D\nHold me like you'll never let me go\n    G       C\nI'm leaving on a jet plane\nG                  C\n   Don't know when I'll be back again\nG     C              D\n  Oh babe, I hate to go\n \n[Verse 2]\n          G                C\nThere's so many times I've let you down\n G                 C\nSo many times I've played around\nG               C                 D\n I tell you now they don't mean a thing\n      G               C\nEvery place I go I'll think of you\n      G                C\nEvery song I sing I'll sing for you\n     G             C                     D\nWhen I come back I'll bring your wedding ring\n \n[Chorus]\n   G           C\nSo kiss me and smile for me\nG                   C\nTell me that you'll wait for me\nG                   C             D\nHold me like you'll never let me go\n    G       C\nI'm leaving on a jet plane\nG                  C\n   Don't know when I'll be back again\nG     C              D\n  Oh babe, I hate to go\n \n[Verse 3]\nG                C\nNow the time has come to leave you\nG             C\nOne more time let me kiss you\n     G               C             D\nThen close your eyes I'll be on my way\nG               C\nDream about the days to come\n     G               C\nWhen I won't have to leave alone\n G              C               D\nAbout the times I won't have to say\n \n[Chorus]\n   G           C\nSo kiss me and smile for me\nG                   C\nTell me that you'll wait for me\nG                   C            D\nHold me like you'll never let me go\n    G       C\nI'm leaving on a jet plane\nG                  C\n   Don't know when I'll be back again\nG    C               D\n  Oh babe, I hate to go\n \n    G       C\nI'm leaving on a jet plane\nG                  C\n   Don't know when I'll be back again\nG    C               D\n  Oh babe, I hate to go",
+  "sections": [
+    {
+      "id": "ba2b43f1-163b-48da-bde7-0a2c8edf02b8",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "e689875e-a4c6-44d3-88a1-d92fb621fced",
+      "label": "Verse 1",
+      "lines": [
+        {
+          "lyric": "All my bags are packed, I'm ready to go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 7
+            },
+            {
+              "chord": "C",
+              "charIndex": 28
+            }
+          ],
+          "chordSourceLine": "       G                    C"
+        },
+        {
+          "lyric": "I'm standing here outside your door",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "    G                C"
+        },
+        {
+          "lyric": "I hate to wake you up to say goodbye",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "D",
+              "charIndex": 34
+            }
+          ],
+          "chordSourceLine": "G                   C             D"
+        },
+        {
+          "lyric": "But the dawn is breaking, it's early morn,",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 8
+            },
+            {
+              "chord": "C",
+              "charIndex": 31
+            }
+          ],
+          "chordSourceLine": "        G                      C"
+        },
+        {
+          "lyric": "The taxi's waiting, he's blowing his horn",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 25
+            }
+          ],
+          "chordSourceLine": "    G                    C"
+        },
+        {
+          "lyric": "Already I'm so lonesome I could die",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 16
+            },
+            {
+              "chord": "D",
+              "charIndex": 33
+            }
+          ],
+          "chordSourceLine": "G               C                D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "94031973-2726-4800-8488-1749a6f45ebf",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "So kiss me and smile for me",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 3
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            }
+          ],
+          "chordSourceLine": "   G           C"
+        },
+        {
+          "lyric": "Tell me that you'll wait for me",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "G                   C"
+        },
+        {
+          "lyric": "Hold me like you'll never let me go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "D",
+              "charIndex": 34
+            }
+          ],
+          "chordSourceLine": "G                   C             D"
+        },
+        {
+          "lyric": "I'm leaving on a jet plane",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "    G       C"
+        },
+        {
+          "lyric": "   Don't know when I'll be back again",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "G                  C"
+        },
+        {
+          "lyric": "  Oh babe, I hate to go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "G     C              D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "29566f1d-4d7f-48c2-ac3f-4b7be6628ac5",
+      "label": "Verse 2",
+      "lines": [
+        {
+          "lyric": "There's so many times I've let you down",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "C",
+              "charIndex": 27
+            }
+          ],
+          "chordSourceLine": "          G                C"
+        },
+        {
+          "lyric": "So many times I've played around",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 1
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": " G                 C"
+        },
+        {
+          "lyric": " I tell you now they don't mean a thing",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 16
+            },
+            {
+              "chord": "D",
+              "charIndex": 34
+            }
+          ],
+          "chordSourceLine": "G               C                 D"
+        },
+        {
+          "lyric": "Every place I go I'll think of you",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 6
+            },
+            {
+              "chord": "C",
+              "charIndex": 22
+            }
+          ],
+          "chordSourceLine": "      G               C"
+        },
+        {
+          "lyric": "Every song I sing I'll sing for you",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 6
+            },
+            {
+              "chord": "C",
+              "charIndex": 23
+            }
+          ],
+          "chordSourceLine": "      G                C"
+        },
+        {
+          "lyric": "When I come back I'll bring your wedding ring",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 5
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            },
+            {
+              "chord": "D",
+              "charIndex": 41
+            }
+          ],
+          "chordSourceLine": "     G             C                     D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "e8664112-9e2f-41d7-ac0b-309cfd4b519d",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "So kiss me and smile for me",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 3
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            }
+          ],
+          "chordSourceLine": "   G           C"
+        },
+        {
+          "lyric": "Tell me that you'll wait for me",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "G                   C"
+        },
+        {
+          "lyric": "Hold me like you'll never let me go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "D",
+              "charIndex": 34
+            }
+          ],
+          "chordSourceLine": "G                   C             D"
+        },
+        {
+          "lyric": "I'm leaving on a jet plane",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "    G       C"
+        },
+        {
+          "lyric": "   Don't know when I'll be back again",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "G                  C"
+        },
+        {
+          "lyric": "  Oh babe, I hate to go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "G     C              D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "2021816f-a79a-4355-8d52-63f0389acf90",
+      "label": "Verse 3",
+      "lines": [
+        {
+          "lyric": "Now the time has come to leave you",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 17
+            }
+          ],
+          "chordSourceLine": "G                C"
+        },
+        {
+          "lyric": "One more time let me kiss you",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 14
+            }
+          ],
+          "chordSourceLine": "G             C"
+        },
+        {
+          "lyric": "Then close your eyes I'll be on my way",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 5
+            },
+            {
+              "chord": "C",
+              "charIndex": 21
+            },
+            {
+              "chord": "D",
+              "charIndex": 35
+            }
+          ],
+          "chordSourceLine": "     G               C             D"
+        },
+        {
+          "lyric": "Dream about the days to come",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 16
+            }
+          ],
+          "chordSourceLine": "G               C"
+        },
+        {
+          "lyric": "When I won't have to leave alone",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 5
+            },
+            {
+              "chord": "C",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "     G               C"
+        },
+        {
+          "lyric": "About the times I won't have to say",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 1
+            },
+            {
+              "chord": "C",
+              "charIndex": 16
+            },
+            {
+              "chord": "D",
+              "charIndex": 32
+            }
+          ],
+          "chordSourceLine": " G              C               D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "de6c4cd8-1419-4999-aa88-ca4ee6d9144d",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "So kiss me and smile for me",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 3
+            },
+            {
+              "chord": "C",
+              "charIndex": 15
+            }
+          ],
+          "chordSourceLine": "   G           C"
+        },
+        {
+          "lyric": "Tell me that you'll wait for me",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "G                   C"
+        },
+        {
+          "lyric": "Hold me like you'll never let me go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 20
+            },
+            {
+              "chord": "D",
+              "charIndex": 33
+            }
+          ],
+          "chordSourceLine": "G                   C            D"
+        },
+        {
+          "lyric": "I'm leaving on a jet plane",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "    G       C"
+        },
+        {
+          "lyric": "   Don't know when I'll be back again",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "G                  C"
+        },
+        {
+          "lyric": "  Oh babe, I hate to go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 5
+            },
+            {
+              "chord": "D",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "G    C               D"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "I'm leaving on a jet plane",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "C",
+              "charIndex": 12
+            }
+          ],
+          "chordSourceLine": "    G       C"
+        },
+        {
+          "lyric": "   Don't know when I'll be back again",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 19
+            }
+          ],
+          "chordSourceLine": "G                  C"
+        },
+        {
+          "lyric": "  Oh babe, I hate to go",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 5
+            },
+            {
+              "chord": "D",
+              "charIndex": 21
+            }
+          ],
+          "chordSourceLine": "G    C               D"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "syncRawPreviewTypography": false,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "createdAt": 1776330422028,
+  "updatedAt": 1776330990190,
+  "favorite": false
+}

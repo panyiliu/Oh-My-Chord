@@ -1,0 +1,369 @@
+{
+  "id": "281762de-6833-45bb-a793-2db87ab9b8cf",
+  "title": "https://tabs.ultimate-guitar.com/tab/oasis/sitting-here-in-silence-on-my-own-chords-186994",
+  "artist": "",
+  "folderId": null,
+  "rawText": "The bonus song from the Oasis new CD released in Japan... simple, beautiful, \nand\nreally easy to play... follow me:\n \nChords:\n \nC - x32010\nD - xx0232\nEm - 022000\nF#m - 244222\nG - 320033\nG7 - xx0001\nBm - x24432\n \nThe stuff:\n \nC, D, G\nC, D, G, G7\nC, D, Bm, C\nC, D, G\n \nC             D            G\n  Sitting in silence on my own\nC           D            G    G7\n  Wait 'til everybody's gone\n \n    C           D\nAnd only I can see\nBm                C\nWhat it means to be\nC                D            G    G7\nSitting here in silence on my own\n \n    C           D\nAnd only I can see\nBm                C\nWhat it means to be\nC                D            Em   F#m  G\nSitting here in silence on my own\nC                D            G\nSitting here in silence on my own\n \nC, D, G\nC, D, G, G7\nC, D, Bm, C\nC, D, G\n \n  And it's all... doubts, emails to s.chapuisat@bol.com.br... see ya...\n \n   By: Cristiano Tulio\n\nX",
+  "sections": [
+    {
+      "id": "f7a2e75a-648b-4c6e-b3d0-ed06b7fa0a7b",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "The bonus song from the Oasis new CD released in Japan... simple, beautiful, ",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "and",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "really easy to play... follow me:",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Chords:",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C - x32010",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "D - xx0232",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Em - 022000",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "F#m - 244222",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G - 320033",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "G7 - xx0001",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "Bm - x24432",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "The stuff:",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, G",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, G, G7",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, Bm, C",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, G",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "  Sitting in silence on my own",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "D",
+              "charIndex": 14
+            },
+            {
+              "chord": "G",
+              "charIndex": 27
+            }
+          ],
+          "chordSourceLine": "C             D            G"
+        },
+        {
+          "lyric": "  Wait 'til everybody's gone",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "D",
+              "charIndex": 12
+            },
+            {
+              "chord": "G",
+              "charIndex": 25
+            },
+            {
+              "chord": "G7",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "C           D            G    G7"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "And only I can see",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 4
+            },
+            {
+              "chord": "D",
+              "charIndex": 16
+            }
+          ],
+          "chordSourceLine": "    C           D"
+        },
+        {
+          "lyric": "What it means to be",
+          "chords": [
+            {
+              "chord": "Bm",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 18
+            }
+          ],
+          "chordSourceLine": "Bm                C"
+        },
+        {
+          "lyric": "Sitting here in silence on my own",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            },
+            {
+              "chord": "G",
+              "charIndex": 30
+            },
+            {
+              "chord": "G7",
+              "charIndex": 35
+            }
+          ],
+          "chordSourceLine": "C                D            G    G7"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "And only I can see",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 4
+            },
+            {
+              "chord": "D",
+              "charIndex": 16
+            }
+          ],
+          "chordSourceLine": "    C           D"
+        },
+        {
+          "lyric": "What it means to be",
+          "chords": [
+            {
+              "chord": "Bm",
+              "charIndex": 0
+            },
+            {
+              "chord": "C",
+              "charIndex": 18
+            }
+          ],
+          "chordSourceLine": "Bm                C"
+        },
+        {
+          "lyric": "Sitting here in silence on my own",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            },
+            {
+              "chord": "Em",
+              "charIndex": 30
+            },
+            {
+              "chord": "F#m",
+              "charIndex": 35
+            },
+            {
+              "chord": "G",
+              "charIndex": 40
+            }
+          ],
+          "chordSourceLine": "C                D            Em   F#m  G"
+        },
+        {
+          "lyric": "Sitting here in silence on my own",
+          "chords": [
+            {
+              "chord": "C",
+              "charIndex": 0
+            },
+            {
+              "chord": "D",
+              "charIndex": 17
+            },
+            {
+              "chord": "G",
+              "charIndex": 30
+            }
+          ],
+          "chordSourceLine": "C                D            G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, G",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, G, G7",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, Bm, C",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "C, D, G",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "  And it's all... doubts, emails to s.chapuisat@bol.com.br... see ya...",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "   By: Cristiano Tulio",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "X",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "syncRawPreviewTypography": false,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "createdAt": 1776333085082,
+  "updatedAt": 1776333095576,
+  "favorite": false
+}

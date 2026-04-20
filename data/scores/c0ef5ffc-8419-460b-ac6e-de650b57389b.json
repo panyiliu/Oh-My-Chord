@@ -1,0 +1,189 @@
+{
+  "id": "c0ef5ffc-8419-460b-ac6e-de650b57389b",
+  "title": "未命名",
+  "artist": "",
+  "folderId": null,
+  "rawText": "GD GFDG DF \nSDF SDF SD F\nSDF \nSD F\nDS F\nSD \nF\nSD F\n\nSD \nDF \nD\nF \n\nDS\n F\nSD\n F\n\n",
+  "sections": [
+    {
+      "id": "1668b066-974d-447d-9860-82ab969ea5af",
+      "label": "",
+      "lines": [
+        {
+          "lyric": "                ",
+          "chords": [
+            {
+              "chord": "G",
+              "charIndex": 0
+            },
+            {
+              "chord": "D",
+              "charIndex": 2
+            },
+            {
+              "chord": "G",
+              "charIndex": 4
+            },
+            {
+              "chord": "F",
+              "charIndex": 6
+            },
+            {
+              "chord": "D",
+              "charIndex": 8
+            },
+            {
+              "chord": "G",
+              "charIndex": 10
+            },
+            {
+              "chord": "D",
+              "charIndex": 12
+            },
+            {
+              "chord": "F",
+              "charIndex": 14
+            }
+          ],
+          "chordSourceLine": "G D G F D G D F "
+        },
+        {
+          "lyric": "SDF SDF SD F",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "SDF ",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "SD F",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "DS F",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "SD ",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "SD F",
+          "chords": [
+            {
+              "chord": "F",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "F"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "SD ",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            },
+            {
+              "chord": "F",
+              "charIndex": 2
+            }
+          ],
+          "chordSourceLine": "D F "
+        },
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "D",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "D"
+        },
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "F",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "F "
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "DS",
+          "chords": [],
+          "chordSourceLine": ""
+        },
+        {
+          "lyric": "SD",
+          "chords": [
+            {
+              "chord": "F",
+              "charIndex": 1
+            }
+          ],
+          "chordSourceLine": " F"
+        },
+        {
+          "lyric": "",
+          "chords": [
+            {
+              "chord": "F",
+              "charIndex": 1
+            }
+          ],
+          "chordSourceLine": " F"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "syncRawPreviewTypography": false,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 0,
+  "createdAt": 1776323542262,
+  "updatedAt": 1776323553732,
+  "favorite": false
+}

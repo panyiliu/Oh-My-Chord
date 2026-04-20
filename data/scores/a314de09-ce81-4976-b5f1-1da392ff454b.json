@@ -1,0 +1,190 @@
+{
+  "id": "a314de09-ce81-4976-b5f1-1da392ff454b",
+  "title": "Ive Got The Joy",
+  "artist": "Misc Praise Songs",
+  "folderId": "a14bfd38-0fbb-406f-b50f-cc3752549753",
+  "filePath": "data/scores/a314de09-ce81-4976-b5f1-1da392ff454b.json",
+  "sections": [
+    {
+      "id": "4949fe67-f1fe-45fc-81f3-b5ae62da51d5",
+      "label": "Intro",
+      "lines": [
+        {
+          "lyric": "     ",
+          "chords": [
+            {
+              "chord": "G#",
+              "charIndex": 0
+            },
+            {
+              "chord": "D#",
+              "charIndex": 2
+            },
+            {
+              "chord": "G#",
+              "charIndex": 4
+            }
+          ],
+          "chordSourceLine": "G D G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "125139e6-0f4f-4f2e-8ccf-31b89f741766",
+      "label": "Verse",
+      "lines": [
+        {
+          "lyric": "I’ve got the joy, joy, joy, joy down in my heart, (where!?)",
+          "chords": [
+            {
+              "chord": "G#",
+              "charIndex": 0
+            }
+          ],
+          "chordSourceLine": "G"
+        },
+        {
+          "lyric": "Down in my heart, (where?), down in my heart,",
+          "chords": [
+            {
+              "chord": "D#",
+              "charIndex": 0
+            },
+            {
+              "chord": "G#",
+              "charIndex": 28
+            }
+          ],
+          "chordSourceLine": "D                           G"
+        },
+        {
+          "lyric": "I’ve got the joy, joy, joy, joy down in my heart, (where!?)",
+          "chords": [
+            {
+              "chord": "G#",
+              "charIndex": 0
+            },
+            {
+              "chord": "G#",
+              "charIndex": 13
+            }
+          ],
+          "chordSourceLine": "G            G"
+        },
+        {
+          "lyric": "down in my heart to stay.",
+          "chords": [
+            {
+              "chord": "D#",
+              "charIndex": 0
+            },
+            {
+              "chord": "G#",
+              "charIndex": 20
+            }
+          ],
+          "chordSourceLine": "D                   G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    },
+    {
+      "id": "10a39486-7c3d-49ff-a45c-76ea7f389465",
+      "label": "Chorus",
+      "lines": [
+        {
+          "lyric": "And I’m so happy, so very happy.",
+          "chords": [
+            {
+              "chord": "C#",
+              "charIndex": 11
+            },
+            {
+              "chord": "G#",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "           C              G"
+        },
+        {
+          "lyric": "I’ve got the love of Jesus in my heart.",
+          "chords": [
+            {
+              "chord": "D#",
+              "charIndex": 5
+            },
+            {
+              "chord": "G#",
+              "charIndex": 33
+            }
+          ],
+          "chordSourceLine": "     D                           G"
+        },
+        {
+          "lyric": "And I’m so happy, so very happy.",
+          "chords": [
+            {
+              "chord": "C#",
+              "charIndex": 11
+            },
+            {
+              "chord": "G#",
+              "charIndex": 26
+            }
+          ],
+          "chordSourceLine": "           C              G"
+        },
+        {
+          "lyric": "I’ve got the love of Jesus in my heart",
+          "chords": [
+            {
+              "chord": "D#",
+              "charIndex": 5
+            },
+            {
+              "chord": "G#",
+              "charIndex": 33
+            }
+          ],
+          "chordSourceLine": "     D                           G"
+        },
+        {
+          "lyric": "",
+          "chords": [],
+          "chordSourceLine": ""
+        }
+      ]
+    }
+  ],
+  "style": {
+    "columns": 1,
+    "sectionFontFamily": "var(--font-mono)",
+    "sectionFontSize": 14,
+    "sectionColor": "#374151",
+    "sectionBold": true,
+    "chordFontFamily": "var(--font-mono)",
+    "chordFontSize": 13,
+    "chordColor": "#2563eb",
+    "chordBold": true,
+    "chordShadow": false,
+    "lyricFontFamily": "var(--font-mono)",
+    "lyricFontSize": 15,
+    "lyricColor": "#1f2937",
+    "lyricBold": false,
+    "lyricLineHeight": 1.45
+  },
+  "transposeOffset": 1,
+  "updatedAt": 1776675143627,
+  "favorite": false,
+  "createdAt": 1776573919335,
+  "rawText": "Title: Ive Got The Joy\nArtist: Misc Praise Songs\n\n[Intro]\nG#D#G#\n\n\n[Verse]\nG#\nI’ve got the joy, joy, joy, joy down in my heart, (where!?)\nD#                          G#\nDown in my heart, (where?), down in my heart,\nG#           G#\nI’ve got the joy, joy, joy, joy down in my heart, (where!?)\nD#                  G#\ndown in my heart to stay.\n\n\n[Chorus]\n           C#             G#\nAnd I’m so happy, so very happy.\n     D#                          G#\nI’ve got the love of Jesus in my heart.\n           C#             G#\nAnd I’m so happy, so very happy.\n     D#                          G#\nI’ve got the love of Jesus in my heart"
+}
