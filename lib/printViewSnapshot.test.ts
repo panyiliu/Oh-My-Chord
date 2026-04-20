@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   buildPrintViewHref,
+  buildPrintViewHrefShort,
   parsePrintSnapshotParam,
+  resolvePrintSnapshotPayload,
 } from "@/lib/printViewSnapshot";
 
 describe("printViewSnapshot", () => {
@@ -29,6 +31,7 @@ describe("printViewSnapshot", () => {
     expect(url.searchParams.get("two_col")).toBe("1");
     expect(url.searchParams.get("col_gap")).toBe("2.5");
     expect(url.searchParams.get("show_meta")).toBe("0");
+    expect(url.searchParams.get("snapshot_key")).toBeNull();
 
     const parsedSnapshot = parsePrintSnapshotParam(url.searchParams.get("snapshot"));
     expect(parsedSnapshot).toEqual({
@@ -45,5 +48,59 @@ describe("printViewSnapshot", () => {
     expect(parsePrintSnapshotParam("{")).toBeNull();
     expect(parsePrintSnapshotParam(JSON.stringify({ title: "", rawText: "x" }))).toBeNull();
     expect(parsePrintSnapshotParam(JSON.stringify({ title: "Ok", rawText: 1 }))).toBeNull();
+  });
+
+  it("resolves legacy snapshot from search params", () => {
+    const sp = new URLSearchParams();
+    sp.set("snapshot", JSON.stringify({ title: "Legacy", rawText: "C" }));
+    expect(resolvePrintSnapshotPayload(sp)).toEqual({
+      title: "Legacy",
+      rawText: "C",
+    });
+  });
+
+  it("uses snapshot_key when browser storage is available", () => {
+    const bag = new Map<string, string>();
+    const localStorageMock: Storage = {
+      get length() {
+        return bag.size;
+      },
+      clear: () => bag.clear(),
+      getItem: (k: string) => bag.get(k) ?? null,
+      key: (i: number) => Array.from(bag.keys())[i] ?? null,
+      removeItem: (k: string) => {
+        bag.delete(k);
+      },
+      setItem: (k: string, v: string) => {
+        bag.set(k, v);
+      },
+    };
+    const prevWindow = (globalThis as { window?: Window }).window;
+    (globalThis as { window?: Partial<Window> }).window = {
+      localStorage: localStorageMock,
+    } as Partial<Window>;
+
+    try {
+      const href = buildPrintViewHrefShort({
+        songId: "song-123",
+        snapshot: {
+          title: "Keyed Song",
+          rawText: "C",
+        },
+        paper: "a4",
+        fontStep: 0,
+        twoColumnMode: false,
+        showMeta: true,
+      });
+      const url = new URL(href, "https://example.com");
+      expect(url.searchParams.get("snapshot_key")).toBeTruthy();
+      expect(url.searchParams.get("snapshot")).toBeNull();
+      expect(resolvePrintSnapshotPayload(url.searchParams)).toEqual({
+        title: "Keyed Song",
+        rawText: "C",
+      });
+    } finally {
+      (globalThis as { window?: Window }).window = prevWindow;
+    }
   });
 });

@@ -9,7 +9,7 @@ import {
 } from "@/lib/parser/ugSourceParser";
 import { readFetchApiToken } from "@/lib/fetchPrefs";
 import { printPaperMeta, type PrintPaperSize } from "@/lib/printPaper";
-import { buildPrintViewHref } from "@/lib/printViewSnapshot";
+import { buildPrintViewHref, buildPrintViewHrefShort } from "@/lib/printViewSnapshot";
 import { readUgTemplate } from "@/lib/ugTemplatePrefs";
 import { readTmpRawDumpPrefs } from "@/lib/tmpRawDumpPrefs";
 import { defaultStyleConfig, type UgTemplateMeta } from "@/lib/types";
@@ -881,9 +881,24 @@ export function SongEditorShell({ songId }: { songId: string }) {
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() =>
-                window.open(printViewHref, "_blank", "noopener,noreferrer")
-              }
+              onClick={() => {
+                if (!song) return;
+                const shortHref = buildPrintViewHrefShort({
+                  songId,
+                  snapshot: {
+                    id: song.id,
+                    title: draftTitle.trim() || song.title,
+                    artist: draftArtist.trim() || song.artist,
+                    rawText: draftRaw,
+                    style: song.style,
+                  },
+                  paper: printPaper,
+                  fontStep: printFontStep,
+                  twoColumnMode: printTwoColumnMode,
+                  showMeta: printShowMeta,
+                });
+                window.open(shortHref, "_blank", "noopener,noreferrer");
+              }}
               title="预览"
               aria-label="预览"
               className="cs-btn cs-btn-primary cs-btn-icon h-auto rounded-xl px-3 text-sm font-medium transition"

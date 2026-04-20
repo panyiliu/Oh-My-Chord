@@ -6,6 +6,20 @@
 
 （记录从此开始）
 
+## #2026-04-21-06 | 预览链接过长且短链方案触发 hydration mismatch
+- 现象：
+  - 点击预览时地址栏携带完整 `snapshot` JSON，URL 过长，不利于可读性与稳定传输。
+  - 初版短链化把 `snapshot_key` 直接用于渲染期 `href`，导致 SSR 与客户端 `href` 不一致，出现 hydration mismatch。
+- 原因：
+  - 旧实现将完整快照直接拼到 query string（`snapshot=...`）。
+  - 渲染阶段使用随机短 token 会导致服务端与客户端输出不同。
+- 方案：
+  - 关键：`lib/printViewSnapshot.ts`、`components/chord-studio/SongEditorShell.tsx`、`components/chord-studio/SongPrintShell.tsx`、`lib/printViewSnapshot.test.ts`
+  - 新增 `buildPrintViewHrefShort()`：点击预览时将 snapshot 写入本地存储并仅传 `snapshot_key`，不可用时回退旧参数。
+  - 保留 `buildPrintViewHref()` 为稳定、可 SSR 的旧 query 形式，避免渲染阶段引入随机值。
+  - 新增 `resolvePrintSnapshotPayload()`：打印页优先读 `snapshot_key`，失败时兼容 `snapshot`。
+- 结果：已修复（全量测试通过；visual QA 中不再出现 hydration mismatch）
+
 ## #2026-04-21-04 | 打印第一页预留高度估算偏大导致提前翻页
 - 现象：
   - 两页场景下第一页底部仍有明显空白，但正文已提前切到第二页。
@@ -226,3 +240,13 @@
   - plain 模式改为三行 grid（标题/主图/底部），footer 回归正常文档流，不再绝对定位占位。
   - 把位 lane 宽度改为更保守公式（收紧主图与标签间距），标签锚点改为固定比例位置并保持 `translateY(-50%)`。
 - 结果：已修复（本地 visual QA `changelog-after-*` 截图完成；控制台仅剩既有 debug ingest 连接拒绝告警）。
+
+## #2026-04-21-05 | 批量删除未命名曲谱
+- 现象：
+  - 曲库中存在大量标题为“未命名/Untitled/空标题”的曲谱，需要一次性清理。
+- 原因：
+  - 新建空歌或未重命名保存后，积累了未命名记录。
+- 方案：
+  - 关键：通过 Prisma 直接读取当前曲谱表（`scoreRecord` 或兼容 `songRecord`），按标题规则批量删除记录，并同步删除 `data/scores/*.json` 对应文件。
+  - 判定规则：标题 trim 后为 `""`、`"未命名"`、`"untitled"`。
+- 结果：已修复（共命中并删除 23 条；复核剩余未命名为 0）。

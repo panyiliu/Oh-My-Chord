@@ -11,7 +11,7 @@ import { loadDb } from "@/lib/storage/chordDb";
 import { printPaperMeta, type PrintPaperSize } from "@/lib/printPaper";
 import {
   buildPrintViewHref,
-  parsePrintSnapshotParam,
+  resolvePrintSnapshotPayload,
 } from "@/lib/printViewSnapshot";
 import {
   persistFromStore,
@@ -217,7 +217,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const song = useStudioStore((s) => s.songs.find((x) => x.id === songId));
   const openEditor = useStudioStore((s) => s.openEditor);
   const snapshotFromUrl = useMemo(() => {
-    return parsePrintSnapshotParam(sp.get("snapshot"));
+    return resolvePrintSnapshotPayload(sp);
   }, [sp]);
   const labSyncEnabled = sp.get("lab_sync") === "1";
   const [labSyncPayload, setLabSyncPayload] = useState<DiagramLabLiveSyncPayload | null>(null);
@@ -870,7 +870,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
             type="button"
             onClick={exportProfessionalPdf}
             disabled={exportingPdf}
-            className="cs-control cs-btn-icon cs-btn-primary h-auto rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-60 sm:text-sm"
+            className="cs-control cs-btn-icon chord-print-export-btn h-auto rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-60 sm:text-sm"
           >
             <PdfIcon />
             {exportingPdf ? "导出中..." : "导出PDF"}

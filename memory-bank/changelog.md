@@ -7,6 +7,10 @@
 （记录从此开始）
 
 ## 2026-04-21
+- [修复] 预览链接短链化并消除 hydration mismatch：渲染期保持稳定 snapshot URL，点击预览时改用 `snapshot_key` 短链，打印页优先短链回退旧参数 → 详见 fix-log #2026-04-21-06
+  文件：`lib/printViewSnapshot.ts`，`components/chord-studio/SongEditorShell.tsx`，`components/chord-studio/SongPrintShell.tsx`，`lib/printViewSnapshot.test.ts`
+- [修复] 批量清理未命名曲谱（空标题/未命名/untitled），并同步删除对应 score JSON 文件 → 详见 fix-log #2026-04-21-05
+  文件：数据库曲谱表（`scoreRecord`/`songRecord`），`data/scores/*.json`
 - [修复] 打印第一页预留高度估算与真实汇总参数对齐：分页前改用参数化预留估算（含 cols/gap/svgHeight 等），修复“第一页未铺满就提前分页” → 详见 fix-log #2026-04-21-04
   文件：`lib/printSummaryReserveEstimate.ts`，`components/chord-studio/ug-print/UgScore.tsx`，`lib/printSummaryReserveEstimate.test.ts`
 - [修复] 打印预览中变体按钮行仍偏右：底部变体区按把位槽宽半值左移并与主图同轴，实测中轴偏差归零 → 详见 fix-log #2026-04-21-03
