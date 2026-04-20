@@ -181,11 +181,11 @@ export function ChordDiagramSummary({
           >
             <div className="chord-diagram-summary-header">
               <div className="chord-diagram-summary-title" title={name}>
-                {chord.title ?? name}
+                {name}
               </div>
             </div>
             <SvguitarChordDiagram
-              chord={chord}
+              chord={{ ...chord, title: "" }}
               preset="summary"
               className="chord-diagram-summary-svg"
               settings={applyFirstBarreEmphasis(chord, diagramSettings, firstBarreEmphasis)}

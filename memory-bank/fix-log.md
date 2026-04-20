@@ -6,6 +6,62 @@
 
 （记录从此开始）
 
+## #2026-04-20-04 | 指法汇总参数互相干扰（间距/标题/把位）与 D 和弦把位显示异常
+- 现象：
+  - 和弦名与图间距调到 0 仍有肉眼明显空隙
+  - 把位字号调大时和弦图一起变小
+  - 标题字号变更时和弦图上下轻微漂移
+  - D 和弦这类无横按且二品起手的开放型和弦仍显示把位数字
+- 原因：
+  - 标题区存在固定 `min-height`，与可调间距参数叠加
+  - 可读性补丁通过增大 `sidePadding` 解决把位文本空间，副作用是压窄琴颈导致缩图
+  - 汇总卡片外部标题与 svg 内部标题共存，`titleFontSize` 作用于内部布局
+  - 和弦转换逻辑仅按最小按品决定 `position`，缺少开放型无横按例外
+- 方案：
+  - 关键：`app/globals.css`、`components/chord-studio/SongPrintShell.tsx`、`components/chord-studio/svguitar/ChordDiagramSummary.tsx`、`lib/svguitar/fretLabelReadability.ts`、`lib/chordCollection/toSvguitarChord.ts`
+  - 去掉标题容器固定最小高度，标题字号改走外部 CSS 变量
+  - 把位可读性改为“钳制把位字号”，不再修改 `sidePadding`
+  - 汇总图渲染时清空 svg 内标题，只保留卡片外部标题
+  - 对“无横按 + 有空弦 + 最低按品>=2”的开放型和弦强制 `position=1`
+- 结果：已修复（新增单测覆盖把位钳制与 D/Bm 显示规则，视觉回归脚本已执行）
+
+## #2026-04-20-03 | 单页打印预览空白尾页（多页正常）
+- 现象：
+  - 打印预览内部只有 1 页时，点击「打印预览」后弹窗会多出 1 页空白
+  - 打印预览内部大于 1 页时，弹窗页数基本正确
+- 原因：
+  - 单页场景下 `.page-container` 固定页高在部分 Chromium/驱动组合中触发像素取整越界，导致额外物理页
+  - 多页场景因分页容器连续分布且缩放路径更稳定，未触发该单页临界
+- 方案：
+  - 关键：`components/chord-studio/ug-print/UgScore.tsx`、`app/globals.css`
+  - `UgScore` 增加 `data-page-count`，暴露实际分页数给打印样式层
+  - 仅在 `data-page-count="1"` 时取消 `.page-container` 固定 `height`（改为 `auto`），多页保持原固定页高
+- 结果：已修复（自动化诊断：单页 `domPageContainers=1` 且 `pdfNumPages=1`；多页仍保持 `2->2`）
+
+## #2026-04-20-02 | 打印弹窗尾页空白二次硬化（缩放边界与分页语义）
+- 现象：
+  - 个别环境中 `window.print()` 打印弹窗仍可能出现尾部空白页；页面内预览与导出 PDF 通常正常
+- 原因：
+  - 自适应 zoom 虽已接入，但安全余量较小，在部分 DPI/驱动组合下仍可能落入分页临界
+  - 打印分页规则里旧分页属性语义不够明确（非末页 `page-break-after` 为 `auto`）
+- 方案：
+  - 关键：`components/chord-studio/SongPrintShell.tsx`、`app/globals.css`
+  - 将 `PRINT_SCORE_ZOOM_MIN` 下探到 `0.95`，`PRINT_ZOOM_EPSILON` 提升到 `0.005`，使 `beforeprint` 缩放更保守
+  - 非末页分页规则改为 `break-after: page` + `page-break-after: always`
+- 结果：已修复（自动化诊断维持 DOM 页数与 PDF 页数一致；待你本机系统打印弹窗最终确认）
+
+## #2026-04-20-01 | 打印弹窗预览比页面预览/导出 PDF 多 1 页空白尾页
+- 现象：
+  - 点击打印页的「打印预览」按钮后，系统打印弹窗比页面内分页预览和导出 PDF 多出 1 页空白页
+- 原因：
+  - `beforeprint` 固定写入 `zoom: 0.99` 在部分 Chromium/驱动组合下仍会落在分页边界，导致打印弹窗采样到“多 1 物理页”
+  - 页面内预览由 `.page-container` 计数驱动，导出 PDF 路径又有 `pageRanges` 兜底，因此两者看起来正常，差异主要暴露在 `window.print()` 弹窗
+- 方案：
+  - 关键：`components/chord-studio/SongPrintShell.tsx`
+  - 新增 `resolvePrintPreviewZoom()`：根据 `.page-container` 数量、单页高度与 `.ug-score-root.scrollHeight` 计算自适应 inline zoom
+  - 在 `beforeprint` 应用该 zoom 后主动触发一次 reflow（读取 `offsetHeight`），提升系统打印预览对样式变更的稳定采样
+- 结果：已修复（脚本回归维持 DOM 页数与 PDF 页数一致；等待你在本机打印弹窗最终确认）
+
 ## #2026-04-17-01 | 打印页指法图汇总区：高而空/动画串扰/FR 可读性不足
 - 现象：
   - 10 列达成但卡片高度偏大，信息密度低

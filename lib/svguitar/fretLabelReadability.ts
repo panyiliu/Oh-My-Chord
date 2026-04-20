@@ -51,6 +51,27 @@ export function minSidePaddingForFretLabelWidth(args: {
   return hi;
 }
 
+function maxFretLabelFontSizeForSidePadding(args: {
+  strings: number;
+  fingerSizeRel: number;
+  sidePadding: number;
+  textWidthFactor?: number;
+}): number {
+  const n = Math.max(2, Math.floor(args.strings));
+  const fingerRel = Math.max(0.05, args.fingerSizeRel);
+  const s = Math.max(0.01, Math.min(0.48, args.sidePadding));
+  const textWidthFactor = args.textWidthFactor ?? 1.65;
+  const W = SVGUITAR_VIEWBOX_WIDTH;
+  const startX = W * s;
+  const stringSpacing = (W - 2 * startX) / (n - 1);
+  const padding = Math.max(
+    stringSpacing / 5,
+    (fingerRel * stringSpacing) / 2 + 5,
+  );
+  const margin = Math.max(0, startX - padding);
+  return margin / textWidthFactor;
+}
+
 export function patchChordSettingsForFretLabelReadability(
   chord: Chord,
   merged: Partial<ChordSettings>,
@@ -60,15 +81,19 @@ export function patchChordSettingsForFretLabelReadability(
 
   const strings = merged.strings ?? 6;
   const fingerRel = merged.fingerSize ?? 0.65;
-  const fs = merged.fretLabelFontSize ?? 38;
+  const fs = Math.max(1, merged.fretLabelFontSize ?? 38);
   const userPad = merged.sidePadding ?? 0.2;
-
-  const minPad = minSidePaddingForFretLabelWidth({
-    strings,
-    fingerSizeRel: fingerRel,
-    fretLabelFontSize: fs,
-  });
-
-  if (minPad <= userPad) return {};
-  return { sidePadding: minPad };
+  const maxFontSize = Math.max(
+    8,
+    Math.floor(
+      maxFretLabelFontSizeForSidePadding({
+        strings,
+        fingerSizeRel: fingerRel,
+        sidePadding: userPad,
+      }),
+    ),
+  );
+  if (fs <= maxFontSize) return {};
+  // Keep diagram geometry fixed: clamp fret-label font instead of increasing sidePadding.
+  return { fretLabelFontSize: maxFontSize };
 }

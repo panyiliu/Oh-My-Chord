@@ -12,5 +12,5 @@ export function coercePrintSummaryTitleDiagramGapPx(v: unknown): number {
 export function coercePrintSummaryDiagramFooterGapPx(v: unknown): number {
   const n = Math.round(Number(v));
   if (!Number.isFinite(n)) return PRINT_SUMMARY_DIAGRAM_FOOTER_GAP_DEFAULT_PX;
-  return Math.max(0, Math.min(64, n));
+  return Math.max(-12, Math.min(64, n));
 }

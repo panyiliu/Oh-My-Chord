@@ -65,33 +65,46 @@ export function chordCollectionShapeToSvguitar(
   const fingerings = shape.fingerings ?? [];
   const chosen = fingerings[fingeringIndex] ?? fingerings[0] ?? [];
 
-  const fingers: Finger[] = [];
-  const pressedForBarre: Array<{ stringIndex: number; relFret: number; fingerNo: number }> = [];
+  const buildFingers = (basePosition: number) => {
+    const fingers: Finger[] = [];
+    const pressedForBarre: Array<{ stringIndex: number; relFret: number; fingerNo: number }> = [];
+    for (let i = 0; i < 6; i++) {
+      const p = parsedPositions[i] ?? "x";
+      const stringIndex = toStringIndexFromCollectionIndex(i);
 
-  for (let i = 0; i < 6; i++) {
-    const p = parsedPositions[i] ?? "x";
-    const stringIndex = toStringIndexFromCollectionIndex(i);
+      if (p === "x") {
+        fingers.push([stringIndex, "x"]);
+        continue;
+      }
+      if (p === "0") {
+        fingers.push([stringIndex, 0]);
+        continue;
+      }
 
-    if (p === "x") {
-      fingers.push([stringIndex, "x"]);
-      continue;
+      const absFret = p;
+      const relFret = absFret - basePosition + 1;
+      const fingerNoRaw = chosen[i] ?? "0";
+      const fingerNo = Number.parseInt(fingerNoRaw, 10);
+      const hasFingerNo = Number.isFinite(fingerNo) && fingerNo > 0;
+      fingers.push([stringIndex, relFret] as Finger);
+      if (hasFingerNo) pressedForBarre.push({ stringIndex, relFret, fingerNo });
     }
-    if (p === "0") {
-      fingers.push([stringIndex, 0]);
-      continue;
-    }
+    return { fingers, pressedForBarre };
+  };
 
-    const absFret = p;
-    const relFret = absFret - position + 1;
-    const fingerNoRaw = chosen[i] ?? "0";
-    const fingerNo = Number.parseInt(fingerNoRaw, 10);
-    const hasFingerNo = Number.isFinite(fingerNo) && fingerNo > 0;
-    fingers.push([stringIndex, relFret] as Finger);
-    if (hasFingerNo) pressedForBarre.push({ stringIndex, relFret, fingerNo });
+  const canonical = buildFingers(position);
+  const barres = buildBarres(canonical.pressedForBarre);
+  const hasOpenString = parsedPositions.some((p) => p === "0");
+  const pressedFrets = parsedPositions.filter((p): p is number => typeof p === "number" && p > 0);
+  const minPressedFret = pressedFrets.length > 0 ? Math.min(...pressedFrets) : 1;
+  const shouldHidePositionLabel = barres.length === 0 && hasOpenString && minPressedFret >= 2;
+
+  if (!shouldHidePositionLabel) {
+    return { title: name, position, fingers: canonical.fingers, barres };
   }
 
-  const barres = buildBarres(pressedForBarre);
-  return { title: name, position, fingers, barres };
+  const openStyle = buildFingers(1);
+  return { title: name, position: 1, fingers: openStyle.fingers, barres: [] };
 }
 
 export function describeChordCollectionVariant(shape: ChordCollectionShape): string {

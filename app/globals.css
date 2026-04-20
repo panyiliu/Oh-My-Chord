@@ -722,8 +722,9 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   height: auto;
   min-height: calc(var(--chord-diagram-summary-svg-h, 90px) + 14px);
   padding: 0;
+  /* Reserve only required footer lane; do not couple with card bottom blank in plain mode. */
   padding-bottom: calc(
-    20px + var(--chord-diagram-summary-footer-gap, 6px) + var(--chord-diagram-summary-card-h, 0px)
+    var(--chord-diagram-summary-footer-lane-h, 16px) + var(--chord-diagram-summary-footer-gap, 6px)
   );
   border: 0;
   background: transparent;
@@ -732,12 +733,12 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
 
 .chord-diagram-summary-item--plain .chord-diagram-summary-header {
   margin-bottom: var(--chord-diagram-summary-title-gap, 4px);
-  min-height: 14px;
+  min-height: 0;
 }
 
 .chord-diagram-summary-item--plain .chord-diagram-summary-footer {
   position: absolute;
-  bottom: 2px;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -765,14 +766,15 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   align-items: center;
   justify-content: center;
   margin-bottom: var(--chord-diagram-summary-title-gap, 4px);
-  min-height: 14px;
+  min-height: 0;
 }
 
 .chord-diagram-summary-title {
   max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--chord-diagram-summary-title-font-size, 10px);
   font-weight: 700;
+  line-height: 1;
   color: color-mix(in oklab, var(--ink) 88%, #000);
   letter-spacing: 0;
   white-space: nowrap;
@@ -785,7 +787,8 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   flex: 0 0 auto;
   min-height: 0;
   min-width: 0;
-  width: 100%;
+  width: min(100%, var(--chord-diagram-summary-svg-w, 10000px));
+  margin-inline: auto;
   /* 图高：固定指法图占位高度（与卡片总高解耦） */
   height: var(--chord-diagram-summary-svg-h, 90px);
   min-height: var(--chord-diagram-summary-svg-h, 90px);
@@ -794,15 +797,16 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .chord-diagram-summary-svg svg {
   display: block;
-  width: auto;
-  height: auto;
-  /* 图宽：限制 SVG 最大宽度并在格内居中 */
-  max-width: min(100%, var(--chord-diagram-summary-svg-w, 10000px));
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  /* Keep rendered box stable while allowing fret-label tuning. */
+  max-width: none;
+  max-height: none;
 }
 
 @keyframes chord-diagram-swap-in {
@@ -1490,17 +1494,19 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   }
 
   /**
-   * Chromium 打印/PDF：固定纸高 + paged media 时，整卷高度会落在「多 1 物理页」一侧；
-   * Playwright 实测 CSS zoom 0.99 可消除（0.992 仍多页）；略缩谱面避免系统预览空白尾页。
+   * 单页场景：避免固定纸高在部分 Chromium/驱动组合下发生像素取整越界，
+   * 导致 window.print() / page.pdf 额外生成 1 张空白尾页。
+   * 多页场景保持固定页高，以维持分页稳定性。
    */
-  .chord-studio-print-route .ug-score-root {
-    zoom: 0.99;
+  .chord-studio-print-route .ug-score-root[data-page-count="1"] .page-container {
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   /** 页框之间强制换页（避免与 :last-child 尾随文本节点交互） */
   .page-container:not(:last-of-type) {
     break-after: page !important;
-    page-break-after: auto !important;
+    page-break-after: always !important;
   }
 
   .page-container:last-of-type {

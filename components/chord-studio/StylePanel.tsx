@@ -425,7 +425,7 @@ export function StylePanel({
                 变体按钮与图间距 {Math.round(printControls.summaryDiagramFooterGapPx ?? 6)}px
                 <input
                   type="range"
-                  min={0}
+                  min={-12}
                   max={48}
                   step={1}
                   value={Math.round(printControls.summaryDiagramFooterGapPx ?? 6)}

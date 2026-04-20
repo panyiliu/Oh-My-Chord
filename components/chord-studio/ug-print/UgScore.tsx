@@ -304,6 +304,7 @@ export function UgScore({
   return (
     <div
       className="ug-score-root"
+      data-page-count={pages.length}
       style={
         {
           ["--ug-col-gap" as string]: `${columnGapPx}px`,

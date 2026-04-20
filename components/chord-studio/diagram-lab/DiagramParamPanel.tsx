@@ -276,7 +276,7 @@ export function DiagramParamPanel({
             变体按钮与图间距(px)
             <input
               type="number"
-              min={0}
+              min={-12}
               max={64}
               step={1}
               value={state.ui.summaryDiagramFooterGapPx}

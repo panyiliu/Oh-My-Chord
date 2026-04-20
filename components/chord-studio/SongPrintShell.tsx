@@ -33,8 +33,29 @@ import {
 
 const PRINT_FONT_STEP_MIN = -6;
 const PRINT_FONT_STEP_MAX = 10;
-/** 与 `globals.css` @media print 一致；在 beforeprint 再写内联，避免部分环境下仅样式表 zoom 未参与打印排版 */
+/** beforeprint 内联 zoom 兜底：优先按分页几何计算，避免 window.print 末页临界取整。 */
 const PRINT_SCORE_ZOOM = "0.99";
+const PRINT_SCORE_ZOOM_MIN = 0.95;
+const PRINT_ZOOM_EPSILON = 0.005;
+
+function resolvePrintPreviewZoom(root: HTMLElement): string {
+  const fallback = Number.parseFloat(PRINT_SCORE_ZOOM);
+  const pages = Array.from(root.querySelectorAll(".page-container")) as HTMLElement[];
+  if (pages.length === 0) return PRINT_SCORE_ZOOM;
+  const firstHeight = pages[0]?.offsetHeight ?? 0;
+  if (!(firstHeight > 0)) return PRINT_SCORE_ZOOM;
+
+  const totalHeight = root.scrollHeight;
+  if (!(totalHeight > 0)) return PRINT_SCORE_ZOOM;
+
+  const targetTotal = pages.length * firstHeight;
+  if (!(targetTotal > 0)) return PRINT_SCORE_ZOOM;
+
+  const ratio = targetTotal / totalHeight;
+  const next = Math.min(fallback, ratio - PRINT_ZOOM_EPSILON);
+  if (!Number.isFinite(next)) return PRINT_SCORE_ZOOM;
+  return Math.max(PRINT_SCORE_ZOOM_MIN, next).toFixed(3);
+}
 
 function HomeDuotoneIcon() {
   return (
@@ -302,7 +323,11 @@ export default function SongPrintShell({ songId }: { songId: string }) {
       document
         .querySelectorAll(".chord-studio-print-route .ug-score-root")
         .forEach((node) => {
-          (node as HTMLElement).style.setProperty("zoom", PRINT_SCORE_ZOOM);
+          const root = node as HTMLElement;
+          const nextZoom = resolvePrintPreviewZoom(root);
+          root.style.setProperty("zoom", nextZoom);
+          // Force reflow so Chromium system print preview picks inline zoom deterministically.
+          void root.offsetHeight;
         });
       // #region agent log
       fetch(
@@ -322,7 +347,9 @@ export default function SongPrintShell({ songId }: { songId: string }) {
               roots: document.querySelectorAll(
                 ".chord-studio-print-route .ug-score-root",
               ).length,
-              zoom: PRINT_SCORE_ZOOM,
+              zoom: Array.from(
+                document.querySelectorAll(".chord-studio-print-route .ug-score-root"),
+              ).map((node) => (node as HTMLElement).style.zoom || PRINT_SCORE_ZOOM),
             },
             timestamp: Date.now(),
           }),
@@ -440,7 +467,6 @@ export default function SongPrintShell({ songId }: { songId: string }) {
       ...summaryChordSettingsOverride,
       style: summaryDiagramStyle,
       fretLabelFontSize: summaryFretLabelFontSize,
-      titleFontSize: summaryTitleFontSize,
       showFingerText: false,
       showBarreText: false,
       suppressFingersCoveredByBarre: true,
@@ -671,6 +697,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                 ["--chord-diagram-summary-card-h" as string]: `${summaryDiagramCardHeightPx}px`,
                 ["--chord-diagram-summary-svg-w" as string]: `${summaryDiagramSvgWidthPx}px`,
                 ["--chord-diagram-summary-title-gap" as string]: `${summaryTitleDiagramGapPx}px`,
+                ["--chord-diagram-summary-title-font-size" as string]: `${summaryTitleFontSize}px`,
                 ["--chord-diagram-summary-footer-gap" as string]: `${summaryDiagramFooterGapPx}px`,
                 ["--chord-diagram-summary-card-min-w" as string]: `${summaryCardMinWidthPx}px`,
                 ["--chord-diagram-summary-nav-size" as string]: `${summaryNavArrowSizePx}px`,

@@ -29,7 +29,8 @@ describe("printSummaryChordDiagramLayout", () => {
   });
 
   it("clamps footer gap", () => {
-    expect(coercePrintSummaryDiagramFooterGapPx(-1)).toBe(0);
+    expect(coercePrintSummaryDiagramFooterGapPx(-1)).toBe(-1);
+    expect(coercePrintSummaryDiagramFooterGapPx(-200)).toBe(-12);
     expect(coercePrintSummaryDiagramFooterGapPx(200)).toBe(64);
     expect(coercePrintSummaryDiagramFooterGapPx(12)).toBe(12);
   });

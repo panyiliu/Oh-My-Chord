@@ -6,6 +6,16 @@
 
 （记录从此开始）
 
+## 2026-04-20
+- [修复] 指法汇总四问题：间距 0 仍留白、把位字号放大缩图、标题字号推图、D 类和弦把位数字异常 → 详见 fix-log #2026-04-20-04
+  文件：`app/globals.css`，`components/chord-studio/SongPrintShell.tsx`，`components/chord-studio/svguitar/ChordDiagramSummary.tsx`，`lib/svguitar/fretLabelReadability.ts`，`lib/chordCollection/toSvguitarChord.ts`，`lib/chordCollection/toSvguitarChord.test.ts`，`lib/svguitar/fretLabelReadability.test.ts`，`scripts/visual-qa-diagram-lab.mjs`
+- [修复] 单页打印预览空白尾页：新增分页数量标记并仅对单页取消 `.page-container` 固定高度，避免像素取整触发额外空白页 → 详见 fix-log #2026-04-20-03
+  文件：`components/chord-studio/ug-print/UgScore.tsx`，`app/globals.css`
+- [修复] 打印弹窗尾页空白二次硬化：提高 `beforeprint` 自适应 zoom 的安全余量，并统一非末页分页语义为 `break-after: page` + `page-break-after: always` → 详见 fix-log #2026-04-20-02
+  文件：`components/chord-studio/SongPrintShell.tsx`，`app/globals.css`
+- [修复] 打印页「打印预览」弹窗偶发多 1 页空白尾页：`beforeprint` 从固定 zoom 改为按当前分页与滚动高度计算自适应 zoom，并在应用后触发 reflow 稳定 Chromium 采样 → 详见 fix-log #2026-04-20-01
+  文件：`components/chord-studio/SongPrintShell.tsx`
+
 ## 2026-04-17
 - [修改] 打印页指法图汇总区：支持每行列数/图高度调节，并为左右切换加入轻量动画
   文件：`app/globals.css`，`components/chord-studio/svguitar/ChordDiagramSummary.tsx`，`components/chord-studio/SongPrintShell.tsx`，`components/chord-studio/StylePanel.tsx`，`components/chord-studio/ChordScoreSheet.tsx`，`components/chord-studio/ug-print/UgScore.tsx`
