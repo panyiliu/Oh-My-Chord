@@ -7,6 +7,8 @@
 （记录从此开始）
 
 ## 2026-04-21
+- [修复] 打印第一页预留高度估算与真实汇总参数对齐：分页前改用参数化预留估算（含 cols/gap/svgHeight 等），修复“第一页未铺满就提前分页” → 详见 fix-log #2026-04-21-04
+  文件：`lib/printSummaryReserveEstimate.ts`，`components/chord-studio/ug-print/UgScore.tsx`，`lib/printSummaryReserveEstimate.test.ts`
 - [修复] 打印预览中变体按钮行仍偏右：底部变体区按把位槽宽半值左移并与主图同轴，实测中轴偏差归零 → 详见 fix-log #2026-04-21-03
   文件：`app/globals.css`，`components/chord-studio/svguitar/ChordDiagramSummary.tsx`
 - [修复] 打印汇总把位字号放大引发缩图与中轴错位：把位槽宽改为固定可调，新增把位横向偏移参数，并将标题/主图/变体区统一到同一中轴 → 详见 fix-log #2026-04-21-02

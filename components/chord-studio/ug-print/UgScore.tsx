@@ -9,17 +9,10 @@ import type { StyleConfig } from "@/lib/types";
 import { UgPageContainer } from "@/components/chord-studio/ug-print/UgPageContainer";
 import { ChordDiagramSummary } from "@/components/chord-studio/svguitar/ChordDiagramSummary";
 import { normalizeChordKey } from "@/components/chord-studio/svguitar/minimalChordShapes";
+import { estimatePrintSummaryReservePx } from "@/lib/printSummaryReserveEstimate";
 
 const MM_TO_PX = 96 / 25.4;
 const PAGE_PADDING_MM = 12;
-
-const SUMMARY_MIN_ITEM_WIDTH_PX = 92;
-const SUMMARY_GAP_PX = 10;
-const SUMMARY_ITEM_HEIGHT_PX = 132;
-const SUMMARY_PADDING_TOP_PX = 8;
-const SUMMARY_PADDING_BOTTOM_PX = 10;
-const SUMMARY_MARGIN_BOTTOM_PX = 10;
-const SUMMARY_BORDER_PX = 1;
 
 function countUniqueChords(units: UgUnit[]): number {
   const seen = new Set<string>();
@@ -33,21 +26,6 @@ function countUniqueChords(units: UgUnit[]): number {
     }
   }
   return seen.size;
-}
-
-function estimateSummaryReservePx(chordCount: number, contentWidthPx: number): number {
-  if (chordCount <= 0) return 0;
-  const cols = Math.max(
-    1,
-    Math.floor((contentWidthPx + SUMMARY_GAP_PX) / (SUMMARY_MIN_ITEM_WIDTH_PX + SUMMARY_GAP_PX)),
-  );
-  const rows = Math.ceil(chordCount / cols);
-  const body =
-    rows * SUMMARY_ITEM_HEIGHT_PX + Math.max(0, rows - 1) * SUMMARY_GAP_PX;
-  const padding = SUMMARY_PADDING_TOP_PX + SUMMARY_PADDING_BOTTOM_PX;
-  const border = SUMMARY_BORDER_PX;
-  const margin = SUMMARY_MARGIN_BOTTOM_PX;
-  return padding + border + margin + body;
 }
 
 function firstChordFromUnits(units: UgUnit[]): string {
@@ -241,8 +219,22 @@ export function UgScore({
     const padding = PAGE_PADDING_MM * MM_TO_PX;
     const contentWidth = Math.max(1, pageWidth - padding * 2);
     const metaReserve = showMeta ? measureMetaReservePx(metaTitle, metaArtist) : 0;
-    const summaryReserve =
-      showChordDiagrams ? estimateSummaryReservePx(countUniqueChords(units), contentWidth) : 0;
+    const summaryReserve = showChordDiagrams
+      ? estimatePrintSummaryReservePx({
+          chordCount: countUniqueChords(units),
+          contentWidthPx: contentWidth,
+          layout: {
+            cols: summaryDiagramLayout?.cols,
+            svgHeightPx: summaryDiagramLayout?.svgHeightPx,
+            cardMinWidthPx: summaryDiagramLayout?.cardMinWidthPx,
+            navArrowSizePx: summaryDiagramLayout?.navArrowSizePx,
+            cardEnabled: summaryDiagramLayout?.cardEnabled,
+            titleDiagramGapPx: summaryDiagramLayout?.titleDiagramGapPx,
+            diagramFooterGapPx: summaryDiagramLayout?.diagramFooterGapPx,
+            cardGapPx: summaryDiagramLayout?.cardGapPx,
+          },
+        })
+      : 0;
     const firstPageReservedHeight = metaReserve + summaryReserve;
     const next = runLayout({
       units,

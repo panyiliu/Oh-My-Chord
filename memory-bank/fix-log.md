@@ -6,6 +6,20 @@
 
 （记录从此开始）
 
+## #2026-04-21-04 | 打印第一页预留高度估算偏大导致提前翻页
+- 现象：
+  - 两页场景下第一页底部仍有明显空白，但正文已提前切到第二页。
+  - 体感上像“第一页没铺满就分页”，且在汇总区参数变化后更明显。
+- 原因：
+  - 首页预留高度计算未使用实际汇总区参数（尤其 `cols`），而是按纸宽反推列数，导致行数被高估。
+  - 汇总区已支持列数/间距/图高等参数化，但分页输入仍沿用旧估算模型，出现“渲染与分页双真相”。
+- 方案：
+  - 关键：`lib/printSummaryReserveEstimate.ts`、`components/chord-studio/ug-print/UgScore.tsx`、`lib/printSummaryReserveEstimate.test.ts`
+  - 新增 `estimatePrintSummaryReservePx()`，把 `cols/svgHeight/cardGap/titleGap/footerGap/cardEnabled/navSize` 纳入同一估算口径。
+  - `UgScore` 首页预留改为读取上述参数，不再仅依据纸宽推断列数。
+  - 补充单测锁定回归：显式 `cols` 必须降低过度预留风险，且参数变化应驱动预留高度变化。
+- 结果：已修复（本地全量 Vitest 通过；打印诊断脚本显示 `domPageContainers` 与 PDF 页数保持一致）
+
 ## #2026-04-21-02 | 把位字号放大导致缩图与中轴不齐
 - 现象：
   - 把位数字字号越大，和弦图可视宽度越小，导致整体“越调越挤”。
