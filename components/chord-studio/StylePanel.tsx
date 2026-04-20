@@ -33,6 +33,12 @@ export type PrintLayoutControls = {
   /** 打印页指法图临时参数 */
   summaryFretLabelFontSize?: number;
   setSummaryFretLabelFontSize?: (v: number) => void;
+  /** 指法图汇总区：把位标签横向偏移（px，负值更靠近和弦图） */
+  summaryFretLabelOffsetXPx?: number;
+  setSummaryFretLabelOffsetXPx?: (v: number) => void;
+  /** 指法图汇总区：把位标签预留槽宽（px） */
+  summaryFretLabelLaneWidthPx?: number;
+  setSummaryFretLabelLaneWidthPx?: (v: number) => void;
   summaryTitleFontSize?: number;
   setSummaryTitleFontSize?: (v: number) => void;
   /** 指法图汇总区：每行列数（上限由 UI 控制） */
@@ -50,12 +56,27 @@ export type PrintLayoutControls = {
   /** 指法图汇总区：指法图与底部变体 ‹ › 间距（px） */
   summaryDiagramFooterGapPx?: number;
   setSummaryDiagramFooterGapPx?: (v: number) => void;
-  /** 指法图汇总区：卡片底部留白（px） */
-  summaryDiagramCardHeightPx?: number;
-  setSummaryDiagramCardHeightPx?: (v: number) => void;
+  /** 指法图汇总区：和弦卡片间距（px） */
+  summaryCardGapPx?: number;
+  setSummaryCardGapPx?: (v: number) => void;
   /** 指法图汇总区：卡片最小宽（px） */
   summaryCardMinWidthPx?: number;
   setSummaryCardMinWidthPx?: (v: number) => void;
+  /** 指法图汇总区：变体左右按钮尺寸（px） */
+  summaryNavArrowSizePx?: number;
+  setSummaryNavArrowSizePx?: (v: number) => void;
+  /** 指法图汇总区：变体左右按钮圆角（px） */
+  summaryNavArrowRadiusPx?: number;
+  setSummaryNavArrowRadiusPx?: (v: number) => void;
+  /** 指法图汇总区：变体左右按钮边框宽（px） */
+  summaryNavArrowBorderWidthPx?: number;
+  setSummaryNavArrowBorderWidthPx?: (v: number) => void;
+  /** 指法图汇总区：变体左右按钮透明度 */
+  summaryNavArrowOpacity?: number;
+  setSummaryNavArrowOpacity?: (v: number) => void;
+  /** 指法图汇总区：变体左右按钮符号 */
+  summaryNavArrowGlyph?: "angle" | "triangle";
+  setSummaryNavArrowGlyph?: (v: "angle" | "triangle") => void;
   /** 首横按强调（预览/打印汇总区生效） */
   firstBarreEmphasisEnabled?: boolean;
   setFirstBarreEmphasisEnabled?: (v: boolean) => void;
@@ -340,16 +361,6 @@ export function StylePanel({
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                 指法图参数（临时）
               </p>
-              <label className="mb-2 flex items-center gap-2 text-xs text-stone-700">
-                <input
-                  type="checkbox"
-                  checked={printControls.summaryCardEnabled ?? false}
-                  onChange={(e) =>
-                    printControls.setSummaryCardEnabled?.(e.target.checked)
-                  }
-                />
-                显示和弦卡片背景
-              </label>
               <label className="mb-2 block text-xs text-stone-600">
                 风格
                 <select
@@ -436,6 +447,20 @@ export function StylePanel({
                 />
               </label>
               <label className="mb-2 block text-xs text-stone-600">
+                和弦卡片间距 {Math.round(printControls.summaryCardGapPx ?? 6)}px
+                <input
+                  type="range"
+                  min={0}
+                  max={40}
+                  step={1}
+                  value={Math.round(printControls.summaryCardGapPx ?? 6)}
+                  onChange={(e) =>
+                    printControls.setSummaryCardGapPx?.(Number(e.target.value))
+                  }
+                  className="cs-range mt-1"
+                />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
                 卡片最小宽 {Math.round(printControls.summaryCardMinWidthPx ?? 104)}px
                 <input
                   type="range"
@@ -450,25 +475,82 @@ export function StylePanel({
                 />
               </label>
               <label className="mb-2 block text-xs text-stone-600">
-                卡片底部留白 {Math.round(printControls.summaryDiagramCardHeightPx ?? 42)}px
+                箭头尺寸 {Math.round(printControls.summaryNavArrowSizePx ?? 15)}px
                 <input
                   type="range"
-                  min={0}
-                  max={64}
+                  min={10}
+                  max={40}
                   step={1}
-                  value={Math.round(printControls.summaryDiagramCardHeightPx ?? 42)}
+                  value={Math.round(printControls.summaryNavArrowSizePx ?? 15)}
                   onChange={(e) =>
-                    printControls.setSummaryDiagramCardHeightPx?.(Number(e.target.value))
+                    printControls.setSummaryNavArrowSizePx?.(Number(e.target.value))
                   }
                   className="cs-range mt-1"
                 />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
+                箭头圆角 {Math.round(printControls.summaryNavArrowRadiusPx ?? 2)}px
+                <input
+                  type="range"
+                  min={0}
+                  max={24}
+                  step={1}
+                  value={Math.round(printControls.summaryNavArrowRadiusPx ?? 2)}
+                  onChange={(e) =>
+                    printControls.setSummaryNavArrowRadiusPx?.(Number(e.target.value))
+                  }
+                  className="cs-range mt-1"
+                />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
+                箭头边框 {Number(printControls.summaryNavArrowBorderWidthPx ?? 1).toFixed(1)}px
+                <input
+                  type="range"
+                  min={0}
+                  max={4}
+                  step={0.1}
+                  value={printControls.summaryNavArrowBorderWidthPx ?? 1}
+                  onChange={(e) =>
+                    printControls.setSummaryNavArrowBorderWidthPx?.(Number(e.target.value))
+                  }
+                  className="cs-range mt-1"
+                />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
+                箭头透明度 {Number(printControls.summaryNavArrowOpacity ?? 0.85).toFixed(2)}
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={printControls.summaryNavArrowOpacity ?? 0.85}
+                  onChange={(e) =>
+                    printControls.setSummaryNavArrowOpacity?.(Number(e.target.value))
+                  }
+                  className="cs-range mt-1"
+                />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
+                箭头符号
+                <select
+                  value={printControls.summaryNavArrowGlyph ?? "angle"}
+                  onChange={(e) =>
+                    printControls.setSummaryNavArrowGlyph?.(
+                      e.target.value === "triangle" ? "triangle" : "angle",
+                    )
+                  }
+                  className="cs-control mt-1 w-full text-xs"
+                >
+                  <option value="angle">‹ ›</option>
+                  <option value="triangle">◀ ▶</option>
+                </select>
               </label>
               <label className="mb-2 block text-xs text-stone-600">
                 把位字号 {Math.round(printControls.summaryFretLabelFontSize ?? 18)}
                 <input
                   type="range"
                   min={8}
-                  max={72}
+                  max={120}
                   step={1}
                   value={Math.round(printControls.summaryFretLabelFontSize ?? 18)}
                   onChange={(e) => {
@@ -510,6 +592,34 @@ export function StylePanel({
                   value={Math.round(printControls.summaryTitleFontSize ?? 18)}
                   onChange={(e) =>
                     printControls.setSummaryTitleFontSize?.(Number(e.target.value))
+                  }
+                  className="cs-range mt-1"
+                />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
+                把位横向偏移 {Math.round(printControls.summaryFretLabelOffsetXPx ?? 0)}px
+                <input
+                  type="range"
+                  min={-24}
+                  max={24}
+                  step={1}
+                  value={Math.round(printControls.summaryFretLabelOffsetXPx ?? 0)}
+                  onChange={(e) =>
+                    printControls.setSummaryFretLabelOffsetXPx?.(Number(e.target.value))
+                  }
+                  className="cs-range mt-1"
+                />
+              </label>
+              <label className="mb-2 block text-xs text-stone-600">
+                把位预留宽度 {Math.round(printControls.summaryFretLabelLaneWidthPx ?? 18)}px
+                <input
+                  type="range"
+                  min={10}
+                  max={60}
+                  step={1}
+                  value={Math.round(printControls.summaryFretLabelLaneWidthPx ?? 18)}
+                  onChange={(e) =>
+                    printControls.setSummaryFretLabelLaneWidthPx?.(Number(e.target.value))
                   }
                   className="cs-range mt-1"
                 />

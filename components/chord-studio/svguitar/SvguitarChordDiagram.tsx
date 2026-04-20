@@ -35,18 +35,24 @@ export function SvguitarChordDiagram({
   preset = "summary",
   settings,
   className,
+  suppressInternalPositionLabel = false,
 }: {
   chord: Chord;
   preset?: SvguitarSizePreset;
   settings?: Partial<ChordSettings>;
   className?: string;
+  suppressInternalPositionLabel?: boolean;
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const mergedSettings = useMemo(() => {
     const base = { ...settingsForPreset(preset), ...(settings ?? {}) };
     const readability = patchChordSettingsForFretLabelReadability(chord, base);
-    return { ...base, ...readability };
-  }, [preset, settings, chord]);
+    const merged = { ...base, ...readability };
+    if (suppressInternalPositionLabel) {
+      merged.noPosition = true;
+    }
+    return merged;
+  }, [preset, settings, chord, suppressInternalPositionLabel]);
 
   useEffect(() => {
     const host = hostRef.current;

@@ -78,22 +78,10 @@ export function patchChordSettingsForFretLabelReadability(
 ): Partial<ChordSettings> {
   const position = chord.position ?? merged.position ?? 1;
   if (position <= 1 || merged.noPosition) return {};
-
-  const strings = merged.strings ?? 6;
-  const fingerRel = merged.fingerSize ?? 0.65;
-  const fs = Math.max(1, merged.fretLabelFontSize ?? 38);
-  const userPad = merged.sidePadding ?? 0.2;
-  const maxFontSize = Math.max(
-    8,
-    Math.floor(
-      maxFretLabelFontSizeForSidePadding({
-        strings,
-        fingerSizeRel: fingerRel,
-        sidePadding: userPad,
-      }),
-    ),
-  );
-  if (fs <= maxFontSize) return {};
-  // Keep diagram geometry fixed: clamp fret-label font instead of increasing sidePadding.
-  return { fretLabelFontSize: maxFontSize };
+  /**
+   * Keep fret-label size fully controlled by user input.
+   * We intentionally avoid coupling fretLabelFontSize with sidePadding/diagram geometry,
+   * so enlarging the fret label never shrinks the chord neck itself.
+   */
+  return {};
 }

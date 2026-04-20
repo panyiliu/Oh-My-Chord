@@ -92,9 +92,9 @@ const sections: Array<{ title: string; fields: ChordField[] }> = [
         label: "把位字号",
         type: "number",
         min: 8,
-        max: 72,
+        max: 120,
         step: 1,
-        title: "仅在高把位显示 Nfr 时生效；渲染时会按需自动提高「左右留白」下限，避免字号被库压扁。",
+        title: "仅在高把位显示 Nfr 时生效；该字号与主图尺寸解耦，不会联动缩放和弦主图。",
       },
       { key: "showFretMarkers", label: "显示品位标记点", type: "checkbox" },
       { key: "fretMarkerShape", label: "品位点形状", type: "select", options: ["circle", "square", "triangle"] },
@@ -285,6 +285,45 @@ export function DiagramParamPanel({
               }
             />
           </label>
+          <label>
+            和弦卡片间距(px)
+            <input
+              type="number"
+              min={0}
+              max={40}
+              step={1}
+              value={state.ui.summaryCardGapPx}
+              onChange={(e) =>
+                onPatchUi({ summaryCardGapPx: Number(e.target.value) })
+              }
+            />
+          </label>
+          <label>
+            把位横向偏移(px)
+            <input
+              type="number"
+              min={-48}
+              max={48}
+              step={1}
+              value={state.ui.summaryFretLabelOffsetXPx}
+              onChange={(e) =>
+                onPatchUi({ summaryFretLabelOffsetXPx: Number(e.target.value) })
+              }
+            />
+          </label>
+          <label>
+            把位预留宽度(px)
+            <input
+              type="number"
+              min={10}
+              max={80}
+              step={1}
+              value={state.ui.summaryFretLabelLaneWidthPx}
+              onChange={(e) =>
+                onPatchUi({ summaryFretLabelLaneWidthPx: Number(e.target.value) })
+              }
+            />
+          </label>
         </div>
         <div className="diagram-lab-link-row">
           <input type="text" readOnly value={printHref} />
@@ -461,7 +500,7 @@ export function DiagramParamPanel({
             <input
               type="number"
               min={10}
-              max={72}
+              max={120}
               step={1}
               value={state.ui.summaryFretLabelFontSize}
               onChange={(e) => {
@@ -532,14 +571,6 @@ export function DiagramParamPanel({
               <option value="angle">‹ ›</option>
               <option value="triangle">◀ ▶</option>
             </select>
-          </label>
-          <label className="diagram-lab-checkbox">
-            <input
-              type="checkbox"
-              checked={state.ui.showCardBackground}
-              onChange={(e) => onPatchUi({ showCardBackground: e.target.checked })}
-            />
-            显示和弦卡片背景
           </label>
           <label className="diagram-lab-checkbox">
             <input

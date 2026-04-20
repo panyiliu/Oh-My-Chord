@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { patchChordSettingsForFretLabelReadability } from "@/lib/svguitar/fretLabelReadability";
 
 describe("patchChordSettingsForFretLabelReadability", () => {
-  it("clamps fret label font size without changing sidePadding", () => {
+  it("does not clamp fret label font size", () => {
     const patch = patchChordSettingsForFretLabelReadability(
       { title: "Bm", position: 7, fingers: [], barres: [] },
       {
@@ -12,9 +12,7 @@ describe("patchChordSettingsForFretLabelReadability", () => {
         fretLabelFontSize: 72,
       },
     );
-    expect(patch.sidePadding).toBeUndefined();
-    expect(typeof patch.fretLabelFontSize).toBe("number");
-    expect((patch.fretLabelFontSize ?? 0) < 72).toBe(true);
+    expect(patch).toEqual({});
   });
 
   it("does nothing for first-position chords", () => {

@@ -6,7 +6,23 @@
 
 （记录从此开始）
 
+## 2026-04-21
+- [修复] 打印预览中变体按钮行仍偏右：底部变体区按把位槽宽半值左移并与主图同轴，实测中轴偏差归零 → 详见 fix-log #2026-04-21-03
+  文件：`app/globals.css`，`components/chord-studio/svguitar/ChordDiagramSummary.tsx`
+- [修复] 打印汇总把位字号放大引发缩图与中轴错位：把位槽宽改为固定可调，新增把位横向偏移参数，并将标题/主图/变体区统一到同一中轴 → 详见 fix-log #2026-04-21-02
+  文件：`components/chord-studio/svguitar/ChordDiagramSummary.tsx`，`app/globals.css`，`components/chord-studio/SongPrintShell.tsx`，`components/chord-studio/StylePanel.tsx`，`components/chord-studio/diagram-lab/DiagramParamPanel.tsx`，`lib/diagramLab/diagramLabTypes.ts`，`lib/diagramLab/diagramLabLiveSync.ts`，`lib/diagramLab/diagramLabPrintSync.ts`，`components/chord-studio/ChordScoreSheet.tsx`，`components/chord-studio/ug-print/UgScore.tsx`
+- [修复] 打印汇总三段式垂直中轴：plain 模式中将变体按钮从绝对定位改为正常流布局，标题/主图/按钮统一以主图槽位为基准垂直排布 → 详见 fix-log #2026-04-21-01
+  文件：`app/globals.css`
+- [修复] 把位标签间距与锚点稳定性：收紧右侧标签槽宽，并将标签锚点改为稳定比例位置，字号缩放时对齐关系不再明显漂移 → 详见 fix-log #2026-04-21-01
+  文件：`components/chord-studio/svguitar/ChordDiagramSummary.tsx`，`app/globals.css`
+- [新增] 视觉回归抓图脚本（before/after changelog + fret/arrow 专项）用于 print/diagram-lab UI 对比留档
+  文件：`scripts/visual-qa-capture.mjs`，`scripts/visual-qa-fret-arrow-capture.mjs`
+
 ## 2026-04-20
+- [修复] 打印汇总把位字号改为独立文本层：关闭 svguitar 内置把位标签并在外层固定锚点渲染，把位字号与和弦图几何彻底解耦；同时统一字号安全上限（8~120）与多入口参数钳制 → 详见 fix-log #2026-04-20-06
+  文件：`components/chord-studio/svguitar/ChordDiagramSummary.tsx`，`components/chord-studio/svguitar/SvguitarChordDiagram.tsx`，`app/globals.css`，`components/chord-studio/SongPrintShell.tsx`，`components/chord-studio/StylePanel.tsx`，`components/chord-studio/diagram-lab/DiagramParamPanel.tsx`，`lib/diagramLab/diagramLabPrintSync.ts`
+- [修复] 变体箭头按钮补齐 hover/click 轻交互动效，并放开把位字号上限（移除渲染层硬钳制）→ 详见 fix-log #2026-04-20-05
+  文件：`app/globals.css`，`lib/svguitar/fretLabelReadability.ts`，`lib/svguitar/fretLabelReadability.test.ts`，`components/chord-studio/StylePanel.tsx`，`components/chord-studio/diagram-lab/DiagramParamPanel.tsx`，`scripts/visual-qa-fret-arrow.mjs`
 - [修复] 指法汇总四问题：间距 0 仍留白、把位字号放大缩图、标题字号推图、D 类和弦把位数字异常 → 详见 fix-log #2026-04-20-04
   文件：`app/globals.css`，`components/chord-studio/SongPrintShell.tsx`，`components/chord-studio/svguitar/ChordDiagramSummary.tsx`，`lib/svguitar/fretLabelReadability.ts`，`lib/chordCollection/toSvguitarChord.ts`，`lib/chordCollection/toSvguitarChord.test.ts`，`lib/svguitar/fretLabelReadability.test.ts`，`scripts/visual-qa-diagram-lab.mjs`
 - [修复] 单页打印预览空白尾页：新增分页数量标记并仅对单页取消 `.page-container` 固定高度，避免像素取整触发额外空白页 → 详见 fix-log #2026-04-20-03

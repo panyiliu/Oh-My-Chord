@@ -6,6 +6,61 @@
 
 （记录从此开始）
 
+## #2026-04-21-02 | 把位字号放大导致缩图与中轴不齐
+- 现象：
+  - 把位数字字号越大，和弦图可视宽度越小，导致整体“越调越挤”。
+  - 把位数字与和弦图距离偏远，缺少单独调节参数。
+  - 和弦名与底部变体箭头看似居中，但与主图中心轴不一致。
+- 原因：
+  - 把位预留槽宽由字号动态推导，字号越大槽宽越大，主图宽度被同步扣减。
+  - 标题与 footer 按整卡片宽度居中，主图按“扣掉把位槽宽”后的区域居中，三者参考系不同。
+- 方案：
+  - 关键：`components/chord-studio/svguitar/ChordDiagramSummary.tsx`、`app/globals.css`、`components/chord-studio/SongPrintShell.tsx`、`components/chord-studio/StylePanel.tsx`、`components/chord-studio/diagram-lab/DiagramParamPanel.tsx`、`lib/diagramLab/diagramLabTypes.ts`、`lib/diagramLab/diagramLabPrintSync.ts`
+  - 把位槽宽改为固定可调参数（默认 18px），不再随字号自动增大。
+  - 新增“把位横向偏移”参数（负值更贴近和弦图）。
+  - 标题与 footer 增加同等右侧槽宽补偿，统一到主图内容中轴居中。
+- 结果：已修复（定向测试通过，视觉 QA 截图已生成 `align-fix-after-*` 组）
+
+## #2026-04-21-03 | 变体按钮行在打印预览仍未与主图同轴
+- 现象：
+  - 用户在 `/print` 预览页观察到：和弦名称已居中，但底部变体按钮行仍偏右，和主图中轴不重合。
+- 原因：
+  - footer 行在实际布局中仍以卡片整体中心为基准；而主图中心受把位槽宽影响，位于更偏左的位置。
+  - 虽然新增了 footer inner 容器，但中心点仍落在卡片中心，未跟随主图中心偏移。
+- 方案：
+  - 关键：`app/globals.css`
+  - 保留 footer inner 容器并约束其有效宽度后，再按把位槽宽的半值向左平移，使其中心与主图中心一致。
+  - 使用 Playwright 实测中心点（`deltaFooterToSvg`）验证修复结果。
+- 结果：已修复（实测 `deltaFooterToSvg: 0`，截图组 `align-fix-v3-*` 已生成）
+
+## #2026-04-20-06 | 打印把位字号改为独立文本层，彻底与和弦图几何解耦
+- 现象：
+  - 把位字号在高把位场景下不稳定：有时看不见，有时放大后仍很小
+  - 历史修复在“放大 sidePadding”与“字号钳制”之间反复，导致缩图/限大/漂移问题循环出现
+- 原因：
+  - 把位标签仍由 svguitar 在同一 SVG 内绘制，天然受 fixed viewBox 与布局测量约束
+  - 多入口可写入超大字号，缺少统一安全上限，导致不同页面表现不一致
+- 方案：
+  - 关键：`components/chord-studio/svguitar/ChordDiagramSummary.tsx`、`components/chord-studio/svguitar/SvguitarChordDiagram.tsx`、`app/globals.css`、`components/chord-studio/SongPrintShell.tsx`、`components/chord-studio/StylePanel.tsx`、`components/chord-studio/diagram-lab/DiagramParamPanel.tsx`、`lib/diagramLab/diagramLabPrintSync.ts`
+  - 在汇总区新增外部把位标签层（`position` 独立文本），并在该场景强制关闭 svguitar 内置把位标签
+  - 把位字号统一做渲染层安全钳制（8~120），同时 UI 上限与 live-sync 一致
+  - 保持和弦图渲染区域尺寸稳定，确保放大把位字号不再挤压主图
+- 结果：已修复（单测通过 + Playwright 视觉脚本通过，专项报告显示放大到 120 时预览主图外框尺寸无变化）
+
+## #2026-04-20-05 | 变体箭头无交互动效 + 把位字号被上限锁死
+- 现象：
+  - 打印汇总区变体箭头按钮 hover / click 时没有明显动态反馈
+  - 把位字号参数调大后，渲染层仍将字号压回较小值，无法继续放大
+- 原因：
+  - 箭头按钮样式缺少 hover/active/focus 过渡定义
+  - `patchChordSettingsForFretLabelReadability()` 对 `fretLabelFontSize` 做了硬钳制
+- 方案：
+  关键：`app/globals.css`、`lib/svguitar/fretLabelReadability.ts`、`components/chord-studio/StylePanel.tsx`、`components/chord-studio/diagram-lab/DiagramParamPanel.tsx`
+  - 为打印汇总与实验室箭头按钮新增 hover/active/focus 动效
+  - 移除把位字号硬钳制，让字号参数直接生效
+  - 放开 UI 上限到 220，允许大幅调大
+- 结果：已修复（定向单测通过，Playwright 视觉验收已生成截图与报告）
+
 ## #2026-04-20-04 | 指法汇总参数互相干扰（间距/标题/把位）与 D 和弦把位显示异常
 - 现象：
   - 和弦名与图间距调到 0 仍有肉眼明显空隙
@@ -144,3 +199,16 @@
   - 新增 `lib/svguitar/fretLabelReadability.ts`：在存在高把位标签时，按目标字号自动提高 `sidePadding` 下限，为把位文字腾出边距（必要时略缩琴颈宽度）
   - `SvguitarChordDiagram` 合并设置时应用该补丁，并移除发往本机 7530 端口的调试 `fetch`
 - 结果：已修复（待用户在 `/diagram-lab` 与 `/print` 用高把位和弦验证）
+
+## #2026-04-21-01 | 打印汇总中轴不稳与把位标签锚点漂移
+- 现象：
+  - 和弦名在上、主图居中、变体按钮在下时，三者视觉上并未围绕同一中轴，尤其 plain 模式下底部按钮“贴底”导致上下不对称。
+  - 把位字号放大/缩小时，标签与第一品区域的水平关系不稳定，且与主图右侧距离偏大。
+- 原因：
+  - plain 模式中 footer 使用绝对定位，布局基准从“主图容器中心”变为“卡片底边”，打破标题/主图/按钮的对称排布。
+  - 把位标签 lane 宽度与字号线性系数偏大，且垂直锚点使用较激进的 `-0.3 * svg-h` 位移，导致缩放观感漂移。
+- 方案：
+  - 关键：`app/globals.css`、`components/chord-studio/svguitar/ChordDiagramSummary.tsx`
+  - plain 模式改为三行 grid（标题/主图/底部），footer 回归正常文档流，不再绝对定位占位。
+  - 把位 lane 宽度改为更保守公式（收紧主图与标签间距），标签锚点改为固定比例位置并保持 `translateY(-50%)`。
+- 结果：已修复（本地 visual QA `changelog-after-*` 截图完成；控制台仅剩既有 debug ingest 连接拒绝告警）。

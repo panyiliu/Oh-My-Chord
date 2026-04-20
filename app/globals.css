@@ -668,12 +668,24 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  /* Tunables (set via inline CSS vars on /print)；列宽用 minmax(0,1fr) 避免 ≥7 列时最小宽度之和撑破纸宽 */
+  /* Tunables (set via inline CSS vars on /print); auto-fit avoids overflow and wraps on wider gaps. */
   grid-template-columns: repeat(
-    var(--chord-diagram-summary-cols, 10),
-    minmax(0, 1fr)
+    auto-fit,
+    minmax(
+      min(
+        max(
+          var(--chord-diagram-summary-card-min-w, 104px),
+          calc(
+            (100% - (var(--chord-diagram-summary-cols, 10) - 1) * var(--chord-diagram-summary-gap, 6px)) /
+              var(--chord-diagram-summary-cols, 10)
+          )
+        ),
+        100%
+      ),
+      1fr
+    )
   );
-  gap: 6px 6px;
+  gap: var(--chord-diagram-summary-gap, 6px);
   align-items: start;
   margin: 0 0 6px 0;
   padding: 4px 0 6px 0;
@@ -707,25 +719,32 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   border-bottom-color: transparent;
   padding: 0;
   margin-bottom: 0;
-  /**
-   * Plain mode is "SVG-only" packing（列定义与默认模式一致，避免多列溢出纸宽）
-   */
   grid-template-columns: repeat(
-    var(--chord-diagram-summary-cols, 10),
-    minmax(0, 1fr)
+    auto-fit,
+    minmax(
+      min(
+        max(
+          var(--chord-diagram-summary-card-min-w, 104px),
+          calc(
+            (100% - (var(--chord-diagram-summary-cols, 10) - 1) * var(--chord-diagram-summary-gap, 2px)) /
+              var(--chord-diagram-summary-cols, 10)
+          )
+        ),
+        100%
+      ),
+      1fr
+    )
   );
-  gap: 2px 2px;
+  gap: var(--chord-diagram-summary-gap, 2px);
 }
 
 .chord-diagram-summary-item--plain {
   position: relative;
+  display: grid;
+  grid-template-rows: auto var(--chord-diagram-summary-svg-h, 90px) auto;
   height: auto;
-  min-height: calc(var(--chord-diagram-summary-svg-h, 90px) + 14px);
+  min-height: 0;
   padding: 0;
-  /* Reserve only required footer lane; do not couple with card bottom blank in plain mode. */
-  padding-bottom: calc(
-    var(--chord-diagram-summary-footer-lane-h, 16px) + var(--chord-diagram-summary-footer-gap, 6px)
-  );
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -736,12 +755,42 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   min-height: 0;
 }
 
-.chord-diagram-summary-item--plain .chord-diagram-summary-footer {
+.chord-diagram-summary-diagram-wrap {
+  position: relative;
+  height: var(--chord-diagram-summary-svg-h, 90px);
+  min-width: 0;
+  padding-right: calc(var(--chord-diagram-summary-fret-label-lane-w, 18px) + 1px);
+}
+
+.chord-diagram-summary-fret-label {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
+  right: 0;
+  top: calc(var(--chord-diagram-summary-svg-h, 90px) * 0.205);
+  transform: translate(
+    var(--chord-diagram-summary-fret-label-offset-x, 0px),
+    -50%
+  );
+  transform-origin: center center;
+  z-index: 2;
+  font-family: var(--font-mono);
+  line-height: 1;
+  font-weight: 700;
+  color: color-mix(in oklab, var(--ink) 88%, #000);
+  pointer-events: none;
+  user-select: none;
+}
+
+.chord-diagram-summary--title-gap-zero .chord-diagram-summary-title {
+  line-height: 0.9;
+}
+
+.chord-diagram-summary--title-gap-zero .chord-diagram-summary-svg {
+  align-items: flex-start;
+}
+
+.chord-diagram-summary-item--plain .chord-diagram-summary-footer {
+  position: static;
+  margin-top: var(--chord-diagram-summary-footer-gap, 6px);
   margin-bottom: 0;
   padding: 0;
   gap: 6px;
@@ -765,8 +814,10 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-right: calc(var(--chord-diagram-summary-fret-label-lane-w, 18px) + 1px);
   margin-bottom: var(--chord-diagram-summary-title-gap, 4px);
   min-height: 0;
+  box-sizing: border-box;
 }
 
 .chord-diagram-summary-title {
@@ -787,7 +838,10 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   flex: 0 0 auto;
   min-height: 0;
   min-width: 0;
-  width: min(100%, var(--chord-diagram-summary-svg-w, 10000px));
+  width: min(
+    100%,
+    calc(var(--chord-diagram-summary-svg-w, 10000px) - var(--chord-diagram-summary-fret-label-lane-w, 18px))
+  );
   margin-inline: auto;
   /* 图高：固定指法图占位高度（与卡片总高解耦） */
   height: var(--chord-diagram-summary-svg-h, 90px);
@@ -870,6 +924,23 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+.chord-diagram-summary-footer-inner {
+  width: 100%;
+  max-width: min(
+    calc(100% - var(--chord-diagram-summary-fret-label-lane-w, 18px) - 1px),
+    calc(var(--chord-diagram-summary-svg-w, 10000px) - var(--chord-diagram-summary-fret-label-lane-w, 18px))
+  );
+  margin-inline: auto;
+  transform: translateX(
+    calc((var(--chord-diagram-summary-fret-label-lane-w, 18px) + 1px) * -0.5)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
 }
 
@@ -888,6 +959,24 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   justify-content: center;
   padding: 0;
   opacity: var(--chord-diagram-summary-nav-opacity, 0.85);
+  transition: transform 140ms ease, background-color 140ms ease,
+    box-shadow 140ms ease, opacity 120ms ease;
+}
+
+.chord-diagram-summary-nav-btn:hover:not(:disabled) {
+  background: color-mix(in oklab, #ffffff 80%, var(--surface));
+  box-shadow: 0 1px 4px color-mix(in oklab, var(--shadow) 65%, transparent);
+  transform: translateY(-0.5px);
+}
+
+.chord-diagram-summary-nav-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.96);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--shadow) 50%, transparent);
+}
+
+.chord-diagram-summary-nav-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
 }
 
 .chord-diagram-summary-nav-btn:disabled {
@@ -1189,6 +1278,23 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease,
+    box-shadow 140ms ease, opacity 120ms ease;
+}
+
+.diagram-lab-arrow-btn:hover:not(:disabled) {
+  background: #f7f9fd;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.2);
+  transform: translateY(-0.5px);
+}
+
+.diagram-lab-arrow-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.96);
+}
+
+.diagram-lab-arrow-btn:focus-visible {
+  outline: 2px solid color-mix(in oklab, #2563eb 38%, transparent);
+  outline-offset: 1px;
 }
 
 .diagram-lab-summary {

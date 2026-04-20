@@ -52,6 +52,9 @@ export type ChordScoreSheetProps = {
     cardEnabled?: boolean;
     titleDiagramGapPx?: number;
     diagramFooterGapPx?: number;
+    cardGapPx?: number;
+    fretLabelOffsetXPx?: number;
+    fretLabelLaneWidthPx?: number;
   };
 };
 
@@ -92,6 +95,9 @@ type ScoreBlockProps = {
     cardEnabled?: boolean;
     titleDiagramGapPx?: number;
     diagramFooterGapPx?: number;
+    cardGapPx?: number;
+    fretLabelOffsetXPx?: number;
+    fretLabelLaneWidthPx?: number;
   };
 };
 

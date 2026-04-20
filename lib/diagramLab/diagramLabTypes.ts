@@ -40,6 +40,12 @@ export type DiagramLabUiSettings = {
   summaryTitleDiagramGapPx: number;
   /** 汇总区：指法图与底部变体按钮之间的间距（px） */
   summaryDiagramFooterGapPx: number;
+  /** 汇总区：和弦卡片之间间距（px） */
+  summaryCardGapPx: number;
+  /** 汇总区：把位标签横向偏移（px，负值更靠近和弦图） */
+  summaryFretLabelOffsetXPx: number;
+  /** 汇总区：把位标签预留槽宽（px） */
+  summaryFretLabelLaneWidthPx: number;
 };
 
 export type DiagramLabState = {
@@ -120,7 +126,7 @@ export const defaultDiagramLabState: DiagramLabState = {
     navArrowBorderWidth: 1,
     navArrowOpacity: 0.85,
     navArrowGlyph: "angle",
-    showCardBackground: true,
+    showCardBackground: false,
     showMeta: true,
     metaTitle: "打印仿真 · 参数实验室",
     metaArtist: "Diagram Lab",
@@ -134,6 +140,9 @@ export const defaultDiagramLabState: DiagramLabState = {
     firstBarreFillOpacity: 0.9,
     summaryTitleDiagramGapPx: 4,
     summaryDiagramFooterGapPx: 6,
+    summaryCardGapPx: 6,
+    summaryFretLabelOffsetXPx: 0,
+    summaryFretLabelLaneWidthPx: 18,
   },
 };
 
@@ -151,6 +160,8 @@ export function mergeDiagramLabState(
     ui: {
       ...defaultDiagramLabState.ui,
       ...(incoming.ui ?? {}),
+      // Requirement: card background option is retired and always hidden/disabled.
+      showCardBackground: false,
       // Migration: older localStorage may pin visibleCount to small values (e.g. 6)
       // which makes the lab look too sparse; keep at least 20 for readability.
       visibleCount:

@@ -6,7 +6,7 @@
   "filePath": "data/scores/71da3dee-1691-4440-a835-914bcc67ff3e.json",
   "sections": [
     {
-      "id": "0f576d70-af66-407f-a309-97fd4aff5057",
+      "id": "7cb0cdbd-fbd3-4f39-8ba8-c5f606424cab",
       "label": "",
       "lines": [
         {
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "id": "8177d89d-1d91-4b8f-bfeb-9535c1294f12",
+      "id": "395f0fa8-2411-4ae4-b4c6-eaf75a5034d7",
       "label": "Intro",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "id": "541ff6e9-9a9c-4018-904f-1599df6b1fd4",
+      "id": "dd56fc7b-da11-4f86-9ef1-c9941f7d87d5",
       "label": "Verse 1",
       "lines": [
         {
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "id": "cd76b425-d1b5-4f81-bdd6-f9fff65a8638",
+      "id": "6ffffa0d-d7f8-4847-ae77-ed9c3e48b5fc",
       "label": "Chorus",
       "lines": [
         {
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "id": "a91a2fbc-7bb6-4d33-93a3-a6d9db047423",
+      "id": "f357f2b4-0ede-4ec0-b7e0-8a0fe28a0009",
       "label": "Verse 2",
       "lines": [
         {
@@ -259,9 +259,53 @@
       ]
     },
     {
-      "id": "d01aab23-f682-4e9b-92a1-152c18be7f2a",
+      "id": "13a7e119-a938-4546-a7da-e7dbf4fc7090",
       "label": "Chorus",
       "lines": [
+        {
+          "lyric": "Country Roads, take me home, to the place I belong",
+          "chords": [
+            {
+              "chord": "F#",
+              "charIndex": 8
+            },
+            {
+              "chord": "C#",
+              "charIndex": 23
+            },
+            {
+              "chord": "D#m",
+              "charIndex": 36
+            },
+            {
+              "chord": "B",
+              "charIndex": 46
+            }
+          ],
+          "chordSourceLine": "        G              D            Em        C"
+        },
+        {
+          "lyric": "West Virginia, mountain mama, take me home, country roads.",
+          "chords": [
+            {
+              "chord": "F#",
+              "charIndex": 8
+            },
+            {
+              "chord": "C#",
+              "charIndex": 24
+            },
+            {
+              "chord": "B",
+              "charIndex": 38
+            },
+            {
+              "chord": "F#",
+              "charIndex": 52
+            }
+          ],
+          "chordSourceLine": "        G               D             C             G"
+        },
         {
           "lyric": "Country Roads, take me home, to the place I belong",
           "chords": [
@@ -314,7 +358,7 @@
       ]
     },
     {
-      "id": "df7edf2e-fcfb-4649-a29a-66c1443f9187",
+      "id": "0d38b4d0-31b0-48a8-aa96-5f7838acca03",
       "label": "Bridge",
       "lines": [
         {
@@ -397,7 +441,7 @@
       ]
     },
     {
-      "id": "4466ab1d-d431-4c0d-82c1-f824ff4bf7a1",
+      "id": "38719ad2-4dfc-4cba-85e4-0de3bb74e02c",
       "label": "Chorus",
       "lines": [
         {
@@ -501,7 +545,7 @@
       ]
     },
     {
-      "id": "9fcbdd67-5010-4d70-a49e-52cc690a0e1b",
+      "id": "190c8b09-347a-46d5-b33b-1a30057d36c7",
       "label": "Outro",
       "lines": [
         {
@@ -553,8 +597,8 @@
     "lyricLineHeight": 1.51
   },
   "transposeOffset": -1,
-  "updatedAt": 1776324681475,
+  "updatedAt": 1776704193435,
   "favorite": false,
   "createdAt": 1776264452228,
-  "rawText": "TITLE: Take Me Home Country Roads\nARTIST: John Denver\n\n--- TAB ---\n\n[Intro]\nG  G/D  x4\n\n[Verse 1]\nG              Em             D                       C          G\n  Almost Heaven, West Virginia, Blue Ridge Mountains, Shenandoah River.\nG                    Em                    D                           C\n  Life is old there, older than the trees, younger than the mountains, growin' \n         G\nlike a breeze.\n\n[Chorus]\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads.\n\n[Verse 2]\nG               Em                 D               C                G\n All my memories  gather 'round her, miner's lady, stranger to blue water.\nG                 Em                  D                         C              \n  Dark and dusty, painted on the sky, misty taste of moonshine, teardrop in my \nG\neye.\n\n[Chorus]\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads.\n\n[Bridge]\nEm          D/F#          G\n I hear her voice, in the mornin' hour she calls me.\n    C       G              D\nThe radio reminds me of my home far away.\n    Em               F            C              G\nAnd drivin' down the road I get a feelin' that I should have been home \nD                D7\nyesterday, yesterday.\n\n[Chorus]\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads.\n\n        G              D            Em        C\nCountry Roads, take me home, to the place I belong\n        G               D             C             G\nWest Virginia, mountain mama, take me home, country roads.\n\n[Outro]\n        D                    G\nTake me home, (down) country roads.\n        D                    G\nTake me home, (down) country roads."
+  "rawText": "Title: Take Me Home Country Roads\nArtist: John Denver\n\nTITLE: Take Me Home Country Roads\nARTIST: John Denver\n\n--- TAB ---\n\n\n[Intro]\nF# F#/C#x4\n\n\n[Verse 1]\nF#             D#m            C#                      B          F#\n  Almost Heaven, West Virginia, Blue Ridge Mountains, Shenandoah River.\nF#                   D#m                   C#                          B\n  Life is old there, older than the trees, younger than the mountains, growin' \n         F#\nlike a breeze.\n\n\n[Chorus]\n        F#             C#           D#m       B\nCountry Roads, take me home, to the place I belong\n        F#              C#            B             F#\nWest Virginia, mountain mama, take me home, country roads.\n\n\n[Verse 2]\nF#              D#m                C#              B                F#\n All my memories  gather 'round her, miner's lady, stranger to blue water.\nF#                D#m                 C#                        B\n  Dark and dusty, painted on the sky, misty taste of moonshine, teardrop in my \nF#\neye.\n\n\n[Chorus]\n        F#             C#           D#m       B\nCountry Roads, take me home, to the place I belong\n        F#              C#            B             F#\nWest Virginia, mountain mama, take me home, country roads.\n        F#             C#           D#m       B\nCountry Roads, take me home, to the place I belong\n        F#              C#            B             F#\nWest Virginia, mountain mama, take me home, country roads.\n\n\n[Bridge]\nD#m         C#/F          F#\n I hear her voice, in the mornin' hour she calls me.\n    B       F#             C#\nThe radio reminds me of my home far away.\n    D#m              E            B              F#\nAnd drivin' down the road I get a feelin' that I should have been home \nC#               C#7\nyesterday, yesterday.\n\n\n[Chorus]\n        F#             C#           D#m       B\nCountry Roads, take me home, to the place I belong\n        F#              C#            B             F#\nWest Virginia, mountain mama, take me home, country roads.\n\n        F#             C#           D#m       B\nCountry Roads, take me home, to the place I belong\n        F#              C#            B             F#\nWest Virginia, mountain mama, take me home, country roads.\n\n\n[Outro]\n        C#                   F#\nTake me home, (down) country roads.\n        C#                   F#\nTake me home, (down) country roads."
 }

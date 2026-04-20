@@ -27,16 +27,100 @@ import {
   type DiagramLabLiveSyncPayload,
 } from "@/lib/diagramLab/diagramLabLiveSync";
 import {
+  coercePrintSummaryCardGapPx,
   coercePrintSummaryDiagramFooterGapPx,
   coercePrintSummaryTitleDiagramGapPx,
 } from "@/lib/printSummaryChordDiagramLayout";
 
 const PRINT_FONT_STEP_MIN = -6;
 const PRINT_FONT_STEP_MAX = 10;
+const PRINT_PREVIEW_PREFS_KEY = "print-preview-prefs:v1";
 /** beforeprint 内联 zoom 兜底：优先按分页几何计算，避免 window.print 末页临界取整。 */
 const PRINT_SCORE_ZOOM = "0.99";
 const PRINT_SCORE_ZOOM_MIN = 0.95;
 const PRINT_ZOOM_EPSILON = 0.005;
+const SUMMARY_FRET_LABEL_MIN_PX = 8;
+const SUMMARY_FRET_LABEL_MAX_PX = 120;
+
+function coerceSummaryFretLabelFontSize(v: unknown): number {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 28;
+  return Math.max(
+    SUMMARY_FRET_LABEL_MIN_PX,
+    Math.min(SUMMARY_FRET_LABEL_MAX_PX, Math.round(n)),
+  );
+}
+
+type PrintPreviewPrefs = {
+  showMeta: boolean;
+  showChordDiagrams: boolean;
+  summaryFretLabelFontSize: number;
+  summaryTitleFontSize: number;
+  summaryDiagramCols: number;
+  summaryDiagramSvgHeightPx: number;
+  summaryDiagramSvgWidthPx: number;
+  summaryTitleDiagramGapPx: number;
+  summaryDiagramFooterGapPx: number;
+  summaryCardGapPx: number;
+  summaryFretLabelOffsetXPx: number;
+  summaryFretLabelLaneWidthPx: number;
+  summaryCardMinWidthPx: number;
+  summaryNavArrowSizePx: number;
+  summaryNavArrowRadiusPx: number;
+  summaryNavArrowBorderWidthPx: number;
+  summaryNavArrowOpacity: number;
+  summaryNavArrowGlyph: "angle" | "triangle";
+  summaryDiagramStyle: "normal" | "handdrawn";
+  firstBarreEmphasisEnabled: boolean;
+  firstBarreStrokeWidthScale: number;
+  firstBarreFillOpacity: number;
+  fontStep: number;
+  paper: PrintPaperSize;
+  twoColumnMode: boolean;
+  twoColumnGapEm: number;
+};
+
+function loadPrintPreviewPrefs(): PrintPreviewPrefs | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(PRINT_PREVIEW_PREFS_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw) as Partial<PrintPreviewPrefs>;
+    if (!p || typeof p !== "object") return null;
+    return {
+      showMeta: p.showMeta ?? true,
+      showChordDiagrams: p.showChordDiagrams ?? false,
+      summaryFretLabelFontSize: coerceSummaryFretLabelFontSize(
+        p.summaryFretLabelFontSize ?? 28,
+      ),
+      summaryTitleFontSize: Number(p.summaryTitleFontSize ?? 18),
+      summaryDiagramCols: Number(p.summaryDiagramCols ?? 10),
+      summaryDiagramSvgHeightPx: Number(p.summaryDiagramSvgHeightPx ?? 112),
+      summaryDiagramSvgWidthPx: Number(p.summaryDiagramSvgWidthPx ?? 128),
+      summaryTitleDiagramGapPx: coercePrintSummaryTitleDiagramGapPx(p.summaryTitleDiagramGapPx),
+      summaryDiagramFooterGapPx: coercePrintSummaryDiagramFooterGapPx(p.summaryDiagramFooterGapPx),
+      summaryCardGapPx: coercePrintSummaryCardGapPx(p.summaryCardGapPx),
+      summaryFretLabelOffsetXPx: Number(p.summaryFretLabelOffsetXPx ?? 0),
+      summaryFretLabelLaneWidthPx: Number(p.summaryFretLabelLaneWidthPx ?? 18),
+      summaryCardMinWidthPx: Number(p.summaryCardMinWidthPx ?? 104),
+      summaryNavArrowSizePx: Number(p.summaryNavArrowSizePx ?? 15),
+      summaryNavArrowRadiusPx: Number(p.summaryNavArrowRadiusPx ?? 2),
+      summaryNavArrowBorderWidthPx: Number(p.summaryNavArrowBorderWidthPx ?? 1),
+      summaryNavArrowOpacity: Number(p.summaryNavArrowOpacity ?? 0.85),
+      summaryNavArrowGlyph: p.summaryNavArrowGlyph === "triangle" ? "triangle" : "angle",
+      summaryDiagramStyle: p.summaryDiagramStyle === "handdrawn" ? "handdrawn" : "normal",
+      firstBarreEmphasisEnabled: Boolean(p.firstBarreEmphasisEnabled),
+      firstBarreStrokeWidthScale: Number(p.firstBarreStrokeWidthScale ?? 1.6),
+      firstBarreFillOpacity: Number(p.firstBarreFillOpacity ?? 0.9),
+      fontStep: Math.max(PRINT_FONT_STEP_MIN, Math.min(PRINT_FONT_STEP_MAX, Math.round(Number(p.fontStep ?? 0)))),
+      paper: p.paper === "letter" || p.paper === "legal" ? p.paper : "a4",
+      twoColumnMode: Boolean(p.twoColumnMode),
+      twoColumnGapEm: Number(p.twoColumnGapEm ?? 2),
+    };
+  } catch {
+    return null;
+  }
+}
 
 function resolvePrintPreviewZoom(root: HTMLElement): string {
   const fallback = Number.parseFloat(PRINT_SCORE_ZOOM);
@@ -144,7 +228,6 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const [summaryTitleFontSize, setSummaryTitleFontSize] = useState(18);
   const [summaryDiagramCols, setSummaryDiagramCols] = useState(10);
   const [summaryDiagramSvgHeightPx, setSummaryDiagramSvgHeightPx] = useState(112);
-  const [summaryDiagramCardHeightPx, setSummaryDiagramCardHeightPx] = useState(42);
   const [summaryDiagramSvgWidthPx, setSummaryDiagramSvgWidthPx] = useState(128);
   const [summaryTitleDiagramGapPx, setSummaryTitleDiagramGapPx] = useState(() =>
     coercePrintSummaryTitleDiagramGapPx(undefined),
@@ -152,6 +235,11 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const [summaryDiagramFooterGapPx, setSummaryDiagramFooterGapPx] = useState(() =>
     coercePrintSummaryDiagramFooterGapPx(undefined),
   );
+  const [summaryCardGapPx, setSummaryCardGapPx] = useState(() =>
+    coercePrintSummaryCardGapPx(undefined),
+  );
+  const [summaryFretLabelOffsetXPx, setSummaryFretLabelOffsetXPx] = useState(0);
+  const [summaryFretLabelLaneWidthPx, setSummaryFretLabelLaneWidthPx] = useState(18);
   const [summaryCardMinWidthPx, setSummaryCardMinWidthPx] = useState(104);
   const [summaryNavArrowSizePx, setSummaryNavArrowSizePx] = useState(15);
   const [summaryNavArrowRadiusPx, setSummaryNavArrowRadiusPx] = useState(2);
@@ -161,7 +249,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const [summaryCardShadowOpacity, setSummaryCardShadowOpacity] = useState(0.0);
   const [summaryCardShadowBlurPx, setSummaryCardShadowBlurPx] = useState(0);
   const [summaryCardShadowOffsetYPx, setSummaryCardShadowOffsetYPx] = useState(0);
-  const [summaryCardEnabled, setSummaryCardEnabled] = useState(false);
+  const [summaryCardEnabled] = useState(false);
   const [summaryDiagramStyle, setSummaryDiagramStyle] = useState<
     "normal" | "handdrawn"
   >("normal");
@@ -178,6 +266,45 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const [snapshotStyle, setSnapshotStyle] = useState<StyleConfig | null>(null);
   const gapSliderRef = useRef(2);
   const labSyncUpdatedAtRef = useRef(0);
+  const prefsLoadedRef = useRef(false);
+
+  useEffect(() => {
+    if (prefsLoadedRef.current) return;
+    prefsLoadedRef.current = true;
+    const prefs = loadPrintPreviewPrefs();
+    if (!prefs) return;
+    setPrintShowMeta(prefs.showMeta);
+    setPrintShowChordDiagrams(prefs.showChordDiagrams);
+    setSummaryFretLabelFontSize(prefs.summaryFretLabelFontSize);
+    setSummaryTitleFontSize(prefs.summaryTitleFontSize);
+    setSummaryDiagramCols(prefs.summaryDiagramCols);
+    setSummaryDiagramSvgHeightPx(prefs.summaryDiagramSvgHeightPx);
+    setSummaryDiagramSvgWidthPx(prefs.summaryDiagramSvgWidthPx);
+    setSummaryTitleDiagramGapPx(prefs.summaryTitleDiagramGapPx);
+    setSummaryDiagramFooterGapPx(prefs.summaryDiagramFooterGapPx);
+    setSummaryCardGapPx(coercePrintSummaryCardGapPx(prefs.summaryCardGapPx));
+    setSummaryFretLabelOffsetXPx(
+      Math.max(-48, Math.min(48, Math.round(Number(prefs.summaryFretLabelOffsetXPx ?? 0)))),
+    );
+    setSummaryFretLabelLaneWidthPx(
+      Math.max(10, Math.min(80, Math.round(Number(prefs.summaryFretLabelLaneWidthPx ?? 18)))),
+    );
+    setSummaryCardMinWidthPx(prefs.summaryCardMinWidthPx);
+    setSummaryNavArrowSizePx(prefs.summaryNavArrowSizePx);
+    setSummaryNavArrowRadiusPx(prefs.summaryNavArrowRadiusPx);
+    setSummaryNavArrowBorderWidthPx(prefs.summaryNavArrowBorderWidthPx);
+    setSummaryNavArrowOpacity(prefs.summaryNavArrowOpacity);
+    setSummaryNavArrowGlyph(prefs.summaryNavArrowGlyph);
+    setSummaryDiagramStyle(prefs.summaryDiagramStyle);
+    setFirstBarreEmphasisEnabled(prefs.firstBarreEmphasisEnabled);
+    setFirstBarreStrokeWidthScale(prefs.firstBarreStrokeWidthScale);
+    setFirstBarreFillOpacity(prefs.firstBarreFillOpacity);
+    setPrintFontStep(prefs.fontStep);
+    setPrintPaper(prefs.paper);
+    setPrintTwoColumnMode(prefs.twoColumnMode);
+    setPrintTwoColumnGapEm(prefs.twoColumnGapEm);
+    setLayoutTwoColumnGapEm(prefs.twoColumnGapEm);
+  }, []);
 
   useEffect(() => {
     if (snapshotFromUrl) return;
@@ -226,6 +353,70 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   }, [sp]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefs: PrintPreviewPrefs = {
+      showMeta: printShowMeta,
+      showChordDiagrams: printShowChordDiagrams,
+      summaryFretLabelFontSize,
+      summaryTitleFontSize,
+      summaryDiagramCols,
+      summaryDiagramSvgHeightPx,
+      summaryDiagramSvgWidthPx,
+      summaryTitleDiagramGapPx,
+      summaryDiagramFooterGapPx,
+      summaryCardGapPx,
+      summaryFretLabelOffsetXPx,
+      summaryFretLabelLaneWidthPx,
+      summaryCardMinWidthPx,
+      summaryNavArrowSizePx,
+      summaryNavArrowRadiusPx,
+      summaryNavArrowBorderWidthPx,
+      summaryNavArrowOpacity,
+      summaryNavArrowGlyph,
+      summaryDiagramStyle,
+      firstBarreEmphasisEnabled,
+      firstBarreStrokeWidthScale,
+      firstBarreFillOpacity,
+      fontStep: printFontStep,
+      paper: printPaper,
+      twoColumnMode: printTwoColumnMode,
+      twoColumnGapEm: printTwoColumnGapEm,
+    };
+    try {
+      window.localStorage.setItem(PRINT_PREVIEW_PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      // ignore storage write errors
+    }
+  }, [
+    printShowMeta,
+    printShowChordDiagrams,
+    summaryFretLabelFontSize,
+    summaryTitleFontSize,
+    summaryDiagramCols,
+    summaryDiagramSvgHeightPx,
+    summaryDiagramSvgWidthPx,
+    summaryTitleDiagramGapPx,
+    summaryDiagramFooterGapPx,
+    summaryCardGapPx,
+    summaryFretLabelOffsetXPx,
+    summaryFretLabelLaneWidthPx,
+    summaryCardMinWidthPx,
+    summaryNavArrowSizePx,
+    summaryNavArrowRadiusPx,
+    summaryNavArrowBorderWidthPx,
+    summaryNavArrowOpacity,
+    summaryNavArrowGlyph,
+    summaryDiagramStyle,
+    firstBarreEmphasisEnabled,
+    firstBarreStrokeWidthScale,
+    firstBarreFillOpacity,
+    printFontStep,
+    printPaper,
+    printTwoColumnMode,
+    printTwoColumnGapEm,
+  ]);
+
+  useEffect(() => {
     if (!labSyncEnabled) return;
     const loadAndUpdate = () => {
       const next = loadDiagramLabLiveSyncPayload();
@@ -254,17 +445,34 @@ export default function SongPrintShell({ songId }: { songId: string }) {
     setPrintTwoColumnMode(labSyncPayload.twoColumnMode);
     setPrintTwoColumnGapEm(labSyncPayload.twoColumnGapEm);
     setLayoutTwoColumnGapEm(labSyncPayload.twoColumnGapEm);
-    setSummaryFretLabelFontSize(labSyncPayload.summaryFretLabelFontSize);
+    setSummaryFretLabelFontSize(
+      coerceSummaryFretLabelFontSize(labSyncPayload.summaryFretLabelFontSize),
+    );
     setSummaryTitleFontSize(labSyncPayload.summaryTitleFontSize);
     setSummaryDiagramCols(labSyncPayload.summaryDiagramCols);
     setSummaryDiagramSvgHeightPx(labSyncPayload.summaryDiagramSvgHeightPx);
-    setSummaryDiagramCardHeightPx(labSyncPayload.summaryDiagramCardHeightPx);
+    // Requirement: bottom blank is fixed to 0 in print preview.
     setSummaryDiagramSvgWidthPx(labSyncPayload.summaryDiagramSvgWidthPx);
     setSummaryTitleDiagramGapPx(
       coercePrintSummaryTitleDiagramGapPx(labSyncPayload.summaryTitleDiagramGapPx),
     );
     setSummaryDiagramFooterGapPx(
       coercePrintSummaryDiagramFooterGapPx(labSyncPayload.summaryDiagramFooterGapPx),
+    );
+    setSummaryCardGapPx(
+      coercePrintSummaryCardGapPx(labSyncPayload.summaryCardGapPx),
+    );
+    setSummaryFretLabelOffsetXPx(
+      Math.max(
+        -48,
+        Math.min(48, Math.round(Number(labSyncPayload.summaryFretLabelOffsetXPx ?? 0))),
+      ),
+    );
+    setSummaryFretLabelLaneWidthPx(
+      Math.max(
+        10,
+        Math.min(80, Math.round(Number(labSyncPayload.summaryFretLabelLaneWidthPx ?? 18))),
+      ),
     );
     setSummaryCardMinWidthPx(labSyncPayload.summaryCardMinWidthPx);
     setSummaryNavArrowSizePx(labSyncPayload.summaryNavArrowSizePx);
@@ -275,7 +483,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
     setSummaryCardShadowOpacity(labSyncPayload.summaryCardShadowOpacity);
     setSummaryCardShadowBlurPx(labSyncPayload.summaryCardShadowBlurPx);
     setSummaryCardShadowOffsetYPx(labSyncPayload.summaryCardShadowOffsetYPx);
-    setSummaryCardEnabled(labSyncPayload.summaryCardEnabled);
+    // Requirement: hide card background option and keep plain mode.
     setFirstBarreEmphasisEnabled(labSyncPayload.firstBarreEmphasisEnabled);
     setFirstBarreStrokeWidthScale(labSyncPayload.firstBarreStrokeWidthScale);
     setFirstBarreFillOpacity(labSyncPayload.firstBarreFillOpacity);
@@ -475,7 +683,6 @@ export default function SongPrintShell({ songId }: { songId: string }) {
       summaryChordSettingsOverride,
       summaryDiagramStyle,
       summaryFretLabelFontSize,
-      summaryTitleFontSize,
     ],
   );
 
@@ -694,11 +901,14 @@ export default function SongPrintShell({ songId }: { songId: string }) {
               style={{
                 ["--paper-height-mm" as string]: `${paperPreview.heightMm}mm`,
                 ["--chord-diagram-summary-svg-h" as string]: `${summaryDiagramSvgHeightPx}px`,
-                ["--chord-diagram-summary-card-h" as string]: `${summaryDiagramCardHeightPx}px`,
+                ["--chord-diagram-summary-card-h" as string]: "0px",
                 ["--chord-diagram-summary-svg-w" as string]: `${summaryDiagramSvgWidthPx}px`,
                 ["--chord-diagram-summary-title-gap" as string]: `${summaryTitleDiagramGapPx}px`,
                 ["--chord-diagram-summary-title-font-size" as string]: `${summaryTitleFontSize}px`,
                 ["--chord-diagram-summary-footer-gap" as string]: `${summaryDiagramFooterGapPx}px`,
+                ["--chord-diagram-summary-gap" as string]: `${summaryCardGapPx}px`,
+                ["--chord-diagram-summary-fret-label-offset-x" as string]: `${summaryFretLabelOffsetXPx}px`,
+                ["--chord-diagram-summary-fret-label-lane-w" as string]: `${summaryFretLabelLaneWidthPx}px`,
                 ["--chord-diagram-summary-card-min-w" as string]: `${summaryCardMinWidthPx}px`,
                 ["--chord-diagram-summary-nav-size" as string]: `${summaryNavArrowSizePx}px`,
                 ["--chord-diagram-summary-nav-radius" as string]: `${summaryNavArrowRadiusPx}px`,
@@ -707,10 +917,10 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                 ["--chord-diagram-summary-shadow-opacity" as string]: String(summaryCardShadowOpacity),
                 ["--chord-diagram-summary-shadow-blur" as string]: `${summaryCardShadowBlurPx}px`,
                 ["--chord-diagram-summary-shadow-offset-y" as string]: `${summaryCardShadowOffsetYPx}px`,
-                ["--chord-diagram-summary-card-border-w" as string]: summaryCardEnabled ? "1px" : "0px",
-                ["--chord-diagram-summary-card-bg" as string]: summaryCardEnabled ? "#fff" : "transparent",
-                ["--chord-diagram-summary-card-radius" as string]: summaryCardEnabled ? "3px" : "0px",
-                ["--chord-diagram-summary-card-padding" as string]: summaryCardEnabled ? "3px 3px 2px" : "0px",
+                ["--chord-diagram-summary-card-border-w" as string]: "0px",
+                ["--chord-diagram-summary-card-bg" as string]: "transparent",
+                ["--chord-diagram-summary-card-radius" as string]: "0px",
+                ["--chord-diagram-summary-card-padding" as string]: "0px",
               }}
             >
               <ChordScoreSheet
@@ -736,7 +946,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                   cols: summaryDiagramCols,
                   svgHeightPx: summaryDiagramSvgHeightPx,
                   svgWidthPx: summaryDiagramSvgWidthPx,
-                  cardHeightPx: summaryDiagramCardHeightPx,
+                  cardHeightPx: 0,
                   cardMinWidthPx: summaryCardMinWidthPx,
                   navArrowSizePx: summaryNavArrowSizePx,
                   navArrowRadiusPx: summaryNavArrowRadiusPx,
@@ -746,9 +956,12 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                   cardShadowOpacity: summaryCardShadowOpacity,
                   cardShadowBlurPx: summaryCardShadowBlurPx,
                   cardShadowOffsetYPx: summaryCardShadowOffsetYPx,
-                  cardEnabled: summaryCardEnabled,
+                  cardEnabled: false,
                   titleDiagramGapPx: summaryTitleDiagramGapPx,
                   diagramFooterGapPx: summaryDiagramFooterGapPx,
+                  cardGapPx: summaryCardGapPx,
+                  fretLabelOffsetXPx: summaryFretLabelOffsetXPx,
+                  fretLabelLaneWidthPx: summaryFretLabelLaneWidthPx,
                 }}
               />
             </div>
@@ -780,12 +993,28 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                   setSummaryTitleDiagramGapPx,
                   summaryDiagramFooterGapPx,
                   setSummaryDiagramFooterGapPx,
-                  summaryDiagramCardHeightPx,
-                  setSummaryDiagramCardHeightPx,
+                  summaryCardGapPx,
+                  setSummaryCardGapPx: (v) =>
+                    setSummaryCardGapPx(coercePrintSummaryCardGapPx(v)),
+                  summaryFretLabelOffsetXPx,
+                  setSummaryFretLabelOffsetXPx,
+                  summaryFretLabelLaneWidthPx,
+                  setSummaryFretLabelLaneWidthPx,
                   summaryCardMinWidthPx,
                   setSummaryCardMinWidthPx,
+                  summaryNavArrowSizePx,
+                  setSummaryNavArrowSizePx,
+                  summaryNavArrowRadiusPx,
+                  setSummaryNavArrowRadiusPx,
+                  summaryNavArrowBorderWidthPx,
+                  setSummaryNavArrowBorderWidthPx,
+                  summaryNavArrowOpacity,
+                  setSummaryNavArrowOpacity,
+                  summaryNavArrowGlyph,
+                  setSummaryNavArrowGlyph,
                   summaryFretLabelFontSize,
-                  setSummaryFretLabelFontSize,
+                  setSummaryFretLabelFontSize: (v) =>
+                    setSummaryFretLabelFontSize(coerceSummaryFretLabelFontSize(v)),
                   summaryTitleFontSize,
                   setSummaryTitleFontSize,
                   firstBarreEmphasisEnabled,
@@ -794,8 +1023,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                   setFirstBarreStrokeWidthScale,
                   firstBarreFillOpacity,
                   setFirstBarreFillOpacity,
-                  summaryCardEnabled,
-                  setSummaryCardEnabled,
+                  summaryCardEnabled: false,
                   summaryDiagramStyle,
                   setSummaryDiagramStyle,
                   fontStep: printFontStep,

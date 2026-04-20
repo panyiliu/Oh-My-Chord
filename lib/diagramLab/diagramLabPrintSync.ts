@@ -3,9 +3,22 @@ import { defaultStyleConfig } from "@/lib/types";
 import type { DiagramLabState } from "@/lib/diagramLab/diagramLabTypes";
 import type { DiagramLabLiveSyncPayload } from "@/lib/diagramLab/diagramLabLiveSync";
 import {
+  coercePrintSummaryCardGapPx,
   coercePrintSummaryDiagramFooterGapPx,
   coercePrintSummaryTitleDiagramGapPx,
 } from "@/lib/printSummaryChordDiagramLayout";
+
+const SUMMARY_FRET_LABEL_MIN_PX = 8;
+const SUMMARY_FRET_LABEL_MAX_PX = 120;
+
+function coerceSummaryFretLabelFontSize(v: unknown): number {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 28;
+  return Math.max(
+    SUMMARY_FRET_LABEL_MIN_PX,
+    Math.min(SUMMARY_FRET_LABEL_MAX_PX, Math.round(n)),
+  );
+}
 
 export function buildLabRawText(chords: string[]): string {
   const pool = (chords.length ? chords : ["C", "G", "Am", "F", "Dm", "Em", "Bm", "Bb", "E", "A"]).filter(
@@ -102,8 +115,8 @@ export function buildLiveSyncPayloadFromLab(
   const chordColor = String(state.chordSettings.color ?? base.chordColor);
   const lyricColor = String(state.chordSettings.color ?? base.lyricColor);
   /** 与 Diagram Lab「把位字号」一致；未设置时回退到速览字号 */
-  const summaryFretPx = Math.round(
-    Number(state.chordSettings.fretLabelFontSize ?? state.ui.summaryFretLabelFontSize),
+  const summaryFretPx = coerceSummaryFretLabelFontSize(
+    state.chordSettings.fretLabelFontSize ?? state.ui.summaryFretLabelFontSize,
   );
   return {
     updatedAt: Date.now(),
@@ -141,6 +154,15 @@ export function buildLiveSyncPayloadFromLab(
     summaryDiagramFooterGapPx: coercePrintSummaryDiagramFooterGapPx(
       state.ui.summaryDiagramFooterGapPx,
     ),
+    summaryCardGapPx: coercePrintSummaryCardGapPx(state.ui.summaryCardGapPx),
+    summaryFretLabelOffsetXPx: Math.max(
+      -48,
+      Math.min(48, Math.round(Number(state.ui.summaryFretLabelOffsetXPx ?? 0))),
+    ),
+    summaryFretLabelLaneWidthPx: Math.max(
+      10,
+      Math.min(80, Math.round(Number(state.ui.summaryFretLabelLaneWidthPx ?? 18))),
+    ),
     summaryCardMinWidthPx: state.ui.cardMinWidth,
     summaryNavArrowSizePx: state.ui.navArrowSize,
     summaryNavArrowRadiusPx: state.ui.navArrowRadius,
@@ -150,7 +172,7 @@ export function buildLiveSyncPayloadFromLab(
     summaryCardShadowOpacity: state.ui.cardShadowOpacity,
     summaryCardShadowBlurPx: state.ui.cardShadowBlur,
     summaryCardShadowOffsetYPx: state.ui.cardShadowOffsetY,
-    summaryCardEnabled: state.ui.showCardBackground,
+    summaryCardEnabled: false,
     summaryChordSettings: {
       ...state.chordSettings,
       fretLabelFontSize: summaryFretPx,

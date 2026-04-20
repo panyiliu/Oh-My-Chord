@@ -28,6 +28,10 @@ export type DiagramLabLiveSyncPayload = {
   summaryTitleDiagramGapPx?: number;
   /** 指法图与底部变体 ‹ › 区之间的间距（px） */
   summaryDiagramFooterGapPx?: number;
+  /** 和弦卡片之间间距（px） */
+  summaryCardGapPx?: number;
+  summaryFretLabelOffsetXPx?: number;
+  summaryFretLabelLaneWidthPx?: number;
   summaryCardMinWidthPx: number;
   summaryNavArrowSizePx: number;
   summaryNavArrowRadiusPx: number;

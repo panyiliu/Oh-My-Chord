@@ -157,6 +157,9 @@ export function UgScore({
     cardEnabled?: boolean;
     titleDiagramGapPx?: number;
     diagramFooterGapPx?: number;
+    cardGapPx?: number;
+    fretLabelOffsetXPx?: number;
+    fretLabelLaneWidthPx?: number;
   };
   summaryFirstBarreEmphasis?: {
     enabled: boolean;

@@ -39,6 +39,18 @@ function navGlyph(dir: "prev" | "next", glyph: "angle" | "triangle" = "angle") {
   return dir === "prev" ? "‹" : "›";
 }
 
+const MIN_FRET_LABEL_FONT_SIZE_PX = 8;
+const MAX_FRET_LABEL_FONT_SIZE_PX = 120;
+
+function clampFretLabelFontSizePx(v: unknown): number {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 18;
+  return Math.max(
+    MIN_FRET_LABEL_FONT_SIZE_PX,
+    Math.min(MAX_FRET_LABEL_FONT_SIZE_PX, Math.round(n)),
+  );
+}
+
 export function ChordDiagramSummary({
   units,
   show,
@@ -66,6 +78,9 @@ export function ChordDiagramSummary({
     cardEnabled?: boolean;
     titleDiagramGapPx?: number;
     diagramFooterGapPx?: number;
+    cardGapPx?: number;
+    fretLabelOffsetXPx?: number;
+    fretLabelLaneWidthPx?: number;
   };
   firstBarreEmphasis?: FirstBarreEmphasis;
 }) {
@@ -88,6 +103,14 @@ export function ChordDiagramSummary({
   if (chords.length === 0) return null;
 
   const vars: CSSProperties = {
+    ["--chord-diagram-summary-fret-label-lane-w" as string]: `${Math.max(
+      10,
+      Math.min(80, Math.round(Number(layout?.fretLabelLaneWidthPx ?? 18))),
+    )}px`,
+    ["--chord-diagram-summary-fret-label-offset-x" as string]: `${Math.max(
+      -48,
+      Math.min(48, Math.round(Number(layout?.fretLabelOffsetXPx ?? 0))),
+    )}px`,
     ...(layout?.cols != null
       ? { ["--chord-diagram-summary-cols" as string]: String(layout.cols) }
       : null),
@@ -142,12 +165,20 @@ export function ChordDiagramSummary({
           ["--chord-diagram-summary-footer-gap" as string]: `${layout.diagramFooterGapPx}px`,
         }
       : null),
+    ...(layout?.cardGapPx != null
+      ? {
+          ["--chord-diagram-summary-gap" as string]: `${layout.cardGapPx}px`,
+        }
+      : null),
   };
   const plainMode = layout?.cardEnabled === false;
+  const compactTitleGap = (layout?.titleDiagramGapPx ?? -1) === 0;
 
   return (
     <section
-      className={`chord-diagram-summary ${plainMode ? "chord-diagram-summary--plain" : ""}`.trim()}
+      className={`chord-diagram-summary ${plainMode ? "chord-diagram-summary--plain" : ""} ${
+        compactTitleGap ? "chord-diagram-summary--title-gap-zero" : ""
+      }`.trim()}
       aria-label="和弦指法汇总"
       data-chord-diagram-summary="1"
       style={vars}
@@ -162,7 +193,6 @@ export function ChordDiagramSummary({
           selectedShape != null
             ? chordCollectionShapeToSvguitar(name, selectedShape, 0)
             : minimal?.chord;
-
         if (!chord) {
           return (
             <div key={name} className="chord-diagram-summary-item chord-diagram-summary-item--missing">
@@ -173,6 +203,9 @@ export function ChordDiagramSummary({
             </div>
           );
         }
+        const position = chord.position ?? diagramSettings?.position ?? 1;
+        const showFretLabel = !diagramSettings?.noPosition && position > 1;
+        const fretLabelFontSizePx = clampFretLabelFontSizePx(diagramSettings?.fretLabelFontSize);
         return (
           <div
             key={name}
@@ -184,68 +217,81 @@ export function ChordDiagramSummary({
                 {name}
               </div>
             </div>
-            <SvguitarChordDiagram
-              chord={{ ...chord, title: "" }}
-              preset="summary"
-              className="chord-diagram-summary-svg"
-              settings={applyFirstBarreEmphasis(chord, diagramSettings, firstBarreEmphasis)}
-            />
+            <div className="chord-diagram-summary-diagram-wrap">
+              {showFretLabel ? (
+                <span
+                  className="chord-diagram-summary-fret-label"
+                  style={{ fontSize: `${fretLabelFontSizePx}px` }}
+                >
+                  {position}
+                </span>
+              ) : null}
+              <SvguitarChordDiagram
+                chord={{ ...chord, title: "" }}
+                preset="summary"
+                className="chord-diagram-summary-svg"
+                settings={applyFirstBarreEmphasis(chord, diagramSettings, firstBarreEmphasis)}
+                suppressInternalPositionLabel
+              />
+            </div>
             <div className="chord-diagram-summary-footer">
-              <button
-                type="button"
-                className="chord-diagram-summary-nav-btn"
-                aria-label={`${name} 上一个变体`}
-                disabled={shapeCount <= 1}
-                onClick={() => {
-                  if (shapeCount <= 1) return;
-                  setNavDirByChord((prev) => ({ ...prev, [name]: "prev" }));
-                  const cur = clearTimersRef.current[name];
-                  if (cur) window.clearTimeout(cur);
-                  clearTimersRef.current[name] = window.setTimeout(() => {
-                    setNavDirByChord((prev) => {
-                      if (prev[name] !== "prev") return prev;
-                      const next = { ...prev };
-                      delete next[name];
-                      return next;
-                    });
-                  }, 220);
-                  setVariantIndexByChord((prev) => ({
-                    ...prev,
-                    [name]: ((prev[name] ?? 0) - 1 + shapeCount) % shapeCount,
-                  }));
-                }}
-              >
-                {navGlyph("prev", layout?.navArrowGlyph)}
-              </button>
-              <span className="chord-diagram-summary-index">
-                {Math.min(currentIndex + 1, Math.max(1, shapeCount))}/{Math.max(1, shapeCount)}
-              </span>
-              <button
-                type="button"
-                className="chord-diagram-summary-nav-btn"
-                aria-label={`${name} 下一个变体`}
-                disabled={shapeCount <= 1}
-                onClick={() => {
-                  if (shapeCount <= 1) return;
-                  setNavDirByChord((prev) => ({ ...prev, [name]: "next" }));
-                  const cur = clearTimersRef.current[name];
-                  if (cur) window.clearTimeout(cur);
-                  clearTimersRef.current[name] = window.setTimeout(() => {
-                    setNavDirByChord((prev) => {
-                      if (prev[name] !== "next") return prev;
-                      const next = { ...prev };
-                      delete next[name];
-                      return next;
-                    });
-                  }, 220);
-                  setVariantIndexByChord((prev) => ({
-                    ...prev,
-                    [name]: ((prev[name] ?? 0) + 1) % shapeCount,
-                  }));
-                }}
-              >
-                {navGlyph("next", layout?.navArrowGlyph)}
-              </button>
+              <div className="chord-diagram-summary-footer-inner">
+                <button
+                  type="button"
+                  className="chord-diagram-summary-nav-btn"
+                  aria-label={`${name} 上一个变体`}
+                  disabled={shapeCount <= 1}
+                  onClick={() => {
+                    if (shapeCount <= 1) return;
+                    setNavDirByChord((prev) => ({ ...prev, [name]: "prev" }));
+                    const cur = clearTimersRef.current[name];
+                    if (cur) window.clearTimeout(cur);
+                    clearTimersRef.current[name] = window.setTimeout(() => {
+                      setNavDirByChord((prev) => {
+                        if (prev[name] !== "prev") return prev;
+                        const next = { ...prev };
+                        delete next[name];
+                        return next;
+                      });
+                    }, 220);
+                    setVariantIndexByChord((prev) => ({
+                      ...prev,
+                      [name]: ((prev[name] ?? 0) - 1 + shapeCount) % shapeCount,
+                    }));
+                  }}
+                >
+                  {navGlyph("prev", layout?.navArrowGlyph)}
+                </button>
+                <span className="chord-diagram-summary-index">
+                  {Math.min(currentIndex + 1, Math.max(1, shapeCount))}/{Math.max(1, shapeCount)}
+                </span>
+                <button
+                  type="button"
+                  className="chord-diagram-summary-nav-btn"
+                  aria-label={`${name} 下一个变体`}
+                  disabled={shapeCount <= 1}
+                  onClick={() => {
+                    if (shapeCount <= 1) return;
+                    setNavDirByChord((prev) => ({ ...prev, [name]: "next" }));
+                    const cur = clearTimersRef.current[name];
+                    if (cur) window.clearTimeout(cur);
+                    clearTimersRef.current[name] = window.setTimeout(() => {
+                      setNavDirByChord((prev) => {
+                        if (prev[name] !== "next") return prev;
+                        const next = { ...prev };
+                        delete next[name];
+                        return next;
+                      });
+                    }, 220);
+                    setVariantIndexByChord((prev) => ({
+                      ...prev,
+                      [name]: ((prev[name] ?? 0) + 1) % shapeCount,
+                    }));
+                  }}
+                >
+                  {navGlyph("next", layout?.navArrowGlyph)}
+                </button>
+              </div>
             </div>
           </div>
         );
