@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 
 const LOG = join(process.cwd(), "debug-a2da1b.log");
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3000";
+const EXTRA_QUERY = process.env.PRINT_QUERY ?? "";
 const songId =
   process.env.SONG_ID ?? "f28289ca-aa41-45e5-b181-907c87f0b49b";
 
@@ -19,7 +20,10 @@ function logLine(obj) {
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
-const url = `${BASE.replace(/\/$/, "")}/print/${songId}?show_meta=0&_dbg=${Date.now()}`;
+const extraQuery = EXTRA_QUERY.trim().replace(/^\?/, "");
+const url = `${BASE.replace(/\/$/, "")}/print/${songId}?show_meta=0&_dbg=${Date.now()}${
+  extraQuery ? `&${extraQuery}` : ""
+}`;
 await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120000 });
 await page.reload({ waitUntil: "domcontentloaded", timeout: 120000 });
 await page.waitForSelector(".page-container", { timeout: 120000 });
@@ -28,6 +32,9 @@ await page.waitForTimeout(1200);
 const domProbe = await page.evaluate(() => {
   const root = document.querySelector(".ug-score-root");
   if (!root) return { error: "no .ug-score-root" };
+  const modelPagesAttr = Number(
+    (/** @type {HTMLElement} */ (root)).getAttribute("data-page-count") ?? "0",
+  );
   const nodes = Array.from(root.childNodes).map((n, i) => ({
     i,
     type: n.nodeType,
@@ -41,6 +48,8 @@ const domProbe = await page.evaluate(() => {
   const pcs = Array.from(root.querySelectorAll(":scope > .page-container"));
   const lastPc = pcs[pcs.length - 1] ?? null;
   return {
+    modelPages:
+      Number.isFinite(modelPagesAttr) && modelPagesAttr > 0 ? modelPagesAttr : null,
     pageContainerCount: pcs.length,
     childNodeCount: root.childNodes.length,
     nodes,
@@ -174,6 +183,7 @@ console.log(
   JSON.stringify({
     url,
     wrote: LOG,
+    modelPages: domProbe.modelPages ?? null,
     domPageContainers: domProbe.pageContainerCount,
     beforePrintProbe,
     pdfNumPagesPrefer,

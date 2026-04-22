@@ -96,6 +96,7 @@ export function buildPrintHrefFromLab(
     twoColumnMode: state.ui.printTwoColumnMode,
     twoColumnGapEm: state.ui.printTwoColumnGapEm,
     showMeta: state.ui.showMeta,
+    showChordDiagrams: true,
   });
   const glue = href.includes("?") ? "&" : "?";
   return `${href}${glue}lab_sync=1`;

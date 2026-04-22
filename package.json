@@ -8,6 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "print:matrix": "node scripts/debug-print-stage3-matrix.mjs",
+    "print:gate:dom-vs-pdf": "node scripts/print-pagination-gate.mjs",
+    "print:gate:tail-blank": "node scripts/print-tail-blank-gate.mjs",
+    "print:gate:layout": "node scripts/print-layout-assertions-gate.mjs",
+    "print:regress": "node scripts/print-regression.mjs",
     "rules:check": "node ./.cursor/rules/scripts/validate-governance.mjs",
     "rules:encoding": "node ./.cursor/rules/scripts/check-rules-encoding.mjs"
   },

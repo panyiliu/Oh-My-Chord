@@ -56,6 +56,7 @@ export function ChordDiagramSummary({
   show,
   diagramSettings,
   layout,
+  deterministicLayout,
   firstBarreEmphasis,
 }: {
   units: UgUnit[];
@@ -81,6 +82,15 @@ export function ChordDiagramSummary({
     cardGapPx?: number;
     fretLabelOffsetXPx?: number;
     fretLabelLaneWidthPx?: number;
+  };
+  deterministicLayout?: {
+    contentWidthPx: number;
+    chordCount: number;
+    maxCols: number;
+    gapPx: number;
+    minCardWidthPx: number;
+    resolvedCols: number;
+    resolvedCardWidthPx: number;
   };
   firstBarreEmphasis?: FirstBarreEmphasis;
 }) {
@@ -170,15 +180,24 @@ export function ChordDiagramSummary({
           ["--chord-diagram-summary-gap" as string]: `${layout.cardGapPx}px`,
         }
       : null),
+    ...(deterministicLayout
+      ? {
+          ["--chord-diagram-summary-cols-resolved" as string]: String(
+            deterministicLayout.resolvedCols,
+          ),
+          ["--chord-diagram-summary-card-w" as string]: `${deterministicLayout.resolvedCardWidthPx}px`,
+        }
+      : null),
   };
   const plainMode = layout?.cardEnabled === false;
   const compactTitleGap = (layout?.titleDiagramGapPx ?? -1) === 0;
+  const deterministicMode = Boolean(deterministicLayout);
 
   return (
     <section
       className={`chord-diagram-summary ${plainMode ? "chord-diagram-summary--plain" : ""} ${
         compactTitleGap ? "chord-diagram-summary--title-gap-zero" : ""
-      }`.trim()}
+      } ${deterministicMode ? "chord-diagram-summary--deterministic" : ""}`.trim()}
       aria-label="和弦指法汇总"
       data-chord-diagram-summary="1"
       style={vars}

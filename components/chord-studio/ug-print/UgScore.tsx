@@ -28,31 +28,6 @@ function countUniqueChords(units: UgUnit[]): number {
   return seen.size;
 }
 
-function firstChordFromUnits(units: UgUnit[]): string {
-  for (const u of units) {
-    if (u.kind !== "CMdAe") continue;
-    for (const tok of u.chordLine) {
-      if (tok.type === "chord" && tok.value.trim() !== "") return tok.value;
-    }
-  }
-  return "";
-}
-
-function firstChordFromPages(pages: PageLayout[]): string {
-  for (const pg of pages) {
-    for (const side of [pg.left, pg.right]) {
-      for (const lu of side) {
-        for (const frag of lu.fragments) {
-          for (const tok of frag.chordTokens) {
-            if (tok.type === "chord" && tok.value.trim() !== "") return tok.value;
-          }
-        }
-      }
-    }
-  }
-  return "";
-}
-
 function measureMetaReservePx(metaTitle: string, metaArtist: string): number {
   const host = document.createElement("div");
   host.style.position = "fixed";
@@ -103,6 +78,7 @@ export function UgScore({
   summaryDiagramSettings,
   summaryDiagramLayout,
   summaryFirstBarreEmphasis,
+  enableSinglePageAutoHeightFix = true,
 }: {
   units: UgUnit[];
   twoColumn: boolean;
@@ -144,6 +120,7 @@ export function UgScore({
     strokeWidthScale: number;
     fillOpacity: number;
   };
+  enableSinglePageAutoHeightFix?: boolean;
 }) {
   const [pages, setPages] = useState<PageLayout[]>([]);
   const fallbackMono = '"Cascadia Mono", Consolas, "Courier New", monospace';
@@ -219,7 +196,7 @@ export function UgScore({
     const padding = PAGE_PADDING_MM * MM_TO_PX;
     const contentWidth = Math.max(1, pageWidth - padding * 2);
     const metaReserve = showMeta ? measureMetaReservePx(metaTitle, metaArtist) : 0;
-    const summaryReserve = showChordDiagrams
+    const estimatedSummaryReserve = showChordDiagrams
       ? estimatePrintSummaryReservePx({
           chordCount: countUniqueChords(units),
           contentWidthPx: contentWidth,
@@ -235,6 +212,7 @@ export function UgScore({
           },
         })
       : 0;
+    const summaryReserve = showChordDiagrams ? estimatedSummaryReserve : 0;
     const firstPageReservedHeight = metaReserve + summaryReserve;
     const next = runLayout({
       units,
@@ -249,35 +227,6 @@ export function UgScore({
       firstPageReservedHeight,
       measurementCssVars,
     });
-
-    // #region agent log
-    try {
-      const unitsFirst = firstChordFromUnits(units);
-      const pagesFirst = firstChordFromPages(next);
-      fetch("http://127.0.0.1:7530/ingest/9e58b33a-d497-4dfa-a194-eaadd689525c", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Debug-Session-Id": "9ee376",
-        },
-        body: JSON.stringify({
-          sessionId: "9ee376",
-          runId: "postfix_ugscore_layout",
-          hypothesisId: "H12",
-          location: "UgScore.tsx:useEffect:runLayout",
-          message: "first chord token in units vs laid-out pages",
-          data: {
-            pagesCount: next.length,
-            unitsFirstChord: unitsFirst,
-            renderedFirstChord: pagesFirst,
-          },
-          timestamp: Date.now(),
-        }),
-      }).catch(() => {});
-    } catch {
-      // Never break rendering due to debug instrumentation.
-    }
-    // #endregion
 
     setPages(next);
   }, [
@@ -296,10 +245,52 @@ export function UgScore({
     measurementCssVars,
   ]);
 
+  const summaryDeterministicLayout = useMemo(() => {
+    if (!showChordDiagrams) return null;
+    const pageWidth = paperWidthMm * MM_TO_PX;
+    const padding = PAGE_PADDING_MM * MM_TO_PX;
+    const contentWidthPx = Math.max(1, pageWidth - padding * 2);
+    const chordCount = countUniqueChords(units);
+    const maxCols = Math.max(1, Math.round(Number(summaryDiagramLayout?.cols ?? 10)));
+    const gapPx = Math.max(0, Math.round(Number(summaryDiagramLayout?.cardGapPx ?? 6)));
+    const minCardWidthPx = Math.max(
+      40,
+      Math.round(Number(summaryDiagramLayout?.cardMinWidthPx ?? 104)),
+    );
+    // Deterministic: choose the maximum feasible columns under the content width constraint,
+    // bounded by user max cols and actual chord count.
+    const feasibleCols = Math.floor((contentWidthPx + gapPx) / (minCardWidthPx + gapPx));
+    const resolvedCols = Math.max(
+      1,
+      Math.min(maxCols, chordCount > 0 ? chordCount : maxCols, feasibleCols > 0 ? feasibleCols : 1),
+    );
+    const resolvedCardWidthPx = Math.max(
+      1,
+      Math.floor((contentWidthPx - (resolvedCols - 1) * gapPx) / resolvedCols),
+    );
+    return {
+      contentWidthPx,
+      chordCount,
+      maxCols,
+      gapPx,
+      minCardWidthPx,
+      resolvedCols,
+      resolvedCardWidthPx,
+    };
+  }, [
+    showChordDiagrams,
+    paperWidthMm,
+    units,
+    summaryDiagramLayout?.cols,
+    summaryDiagramLayout?.cardGapPx,
+    summaryDiagramLayout?.cardMinWidthPx,
+  ]);
+
   return (
     <div
       className="ug-score-root"
       data-page-count={pages.length}
+      data-single-page-auto-height={enableSinglePageAutoHeightFix ? "1" : "0"}
       style={
         {
           ["--ug-col-gap" as string]: `${columnGapPx}px`,
@@ -323,6 +314,7 @@ export function UgScore({
                 show
                 diagramSettings={summaryDiagramSettings}
                 layout={summaryDiagramLayout}
+                deterministicLayout={summaryDeterministicLayout ?? undefined}
                 firstBarreEmphasis={summaryFirstBarreEmphasis}
               />
             ) : null

@@ -91,6 +91,7 @@ export function estimatePrintSummaryReservePx(
     cardVerticalOverheadPx;
   const bodyHeightPx = rows * perItemHeight + Math.max(0, rows - 1) * gapPx;
 
-  // Keep a small safety cushion to absorb font rasterization drift across environments.
-  return Math.max(0, Math.ceil(bodyHeightPx + containerOverheadPx + 6));
+  // Keep a safety cushion to absorb print-media rounding, SVG load jitter, and font rasterization drift.
+  // This value is intentionally conservative to avoid first-page overflow when summary is enabled.
+  return Math.max(0, Math.ceil(bodyHeightPx + containerOverheadPx + 48));
 }

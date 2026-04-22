@@ -1,4 +1,5 @@
 import type { Song, StyleConfig } from "@/lib/types";
+import type { PrintSnapshotPayload } from "@/lib/printViewSnapshot";
 
 export type ExportPaperSize =
   | { kind: "A4" }
@@ -31,9 +32,21 @@ export type ExportPdfRequest = {
    * 提供后服务端将直接以该页面作为导出源，保证与打印视图一致。
    */
   printUrl?: string;
+  /**
+   * Optional trace id for snapshot provenance.
+   * Recommended: snapshot_key token when available, otherwise a deterministic fallback id.
+   */
+  snapshotTraceId?: string;
+  /** Snapshot-level print prefs used to keep /print export context deterministic. */
+  snapshotPrintPrefs?: PrintSnapshotPayload["printPrefs"];
 
   /** 允许覆盖少量样式字段（例如导出字号步进）；字段必须属于 StyleConfig */
   styleOverrides?: Partial<StyleConfig>;
+
+  /** 导出路径的兜底能力开关（默认由服务端决定） */
+  exportFeatureFlags?: {
+    pageRanges?: boolean;
+  };
 };
 
 export type ExportPdfErrorResponse = {

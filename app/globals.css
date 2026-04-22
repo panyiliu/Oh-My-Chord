@@ -360,6 +360,23 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   padding: var(--space-2) var(--space-3);
 }
 
+.chord-print-export-btn {
+  border-color: #1e40af;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.chord-print-export-btn:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+
+.chord-print-export-btn:disabled {
+  border-color: #1e3a8a;
+  background: #1e40af;
+  color: rgba(255, 255, 255, 0.9);
+}
+
 .cs-split-shell {
   display: flex;
   min-height: 0;
@@ -692,6 +709,19 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   border-bottom: 1px solid color-mix(in oklab, var(--hair) 56%, transparent);
 }
 
+.chord-diagram-summary--deterministic {
+  /**
+   * Deterministic layout contract:
+   * - Column count is resolved by model (UGScore) and injected via CSS var.
+   * - Avoid CSS auto-fit threshold flips across screen/print/export; keep a stable
+   *   "max-per-row" decision while still allowing cards to shrink within 1fr tracks.
+   */
+  grid-template-columns: repeat(
+    var(--chord-diagram-summary-cols-resolved, 1),
+    minmax(0, 1fr)
+  );
+}
+
 .chord-diagram-summary-item {
   display: flex;
   flex-direction: column;
@@ -736,6 +766,18 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
     )
   );
   gap: var(--chord-diagram-summary-gap, 2px);
+}
+
+/**
+ * Plain + deterministic must keep fixed track count.
+ * Otherwise .chord-diagram-summary--plain (auto-fit) overrides deterministic
+ * and reintroduces threshold-based row flips across screen/print/pdf media.
+ */
+.chord-diagram-summary--plain.chord-diagram-summary--deterministic {
+  grid-template-columns: repeat(
+    var(--chord-diagram-summary-cols-resolved, 1),
+    minmax(0, 1fr)
+  );
 }
 
 .chord-diagram-summary-item--plain {
@@ -991,6 +1033,20 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
   font-size: 9px;
 }
 
+/* Print preview route: variant nav is hidden by default and revealed on hover/focus. */
+.chord-studio-print-route .chord-diagram-summary-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.chord-studio-print-route .chord-diagram-summary-item:hover .chord-diagram-summary-footer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 .chord-diagram-summary-item--missing {
   justify-content: flex-start;
   align-items: flex-start;
@@ -1244,6 +1300,7 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
 .diagram-lab-preview-diagram {
   margin-top: 8px;
   width: var(--diagram-lab-diagram-width);
+  height: var(--diagram-lab-diagram-height);
   min-height: var(--diagram-lab-diagram-height);
   max-width: 100%;
   display: grid;
@@ -1252,7 +1309,10 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
 
 .diagram-lab-preview-svg svg {
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: block;
 }
 
 .diagram-lab-preview-footer {
@@ -1339,15 +1399,18 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
 }
 
 .diagram-lab-summary-diagram {
+  height: var(--diagram-lab-summary-height);
   min-height: var(--diagram-lab-summary-height);
   display: grid;
   place-items: center;
 }
 
 .diagram-lab-summary-svg svg {
-  width: auto;
-  max-width: 100%;
-  height: var(--diagram-lab-summary-height);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: block;
 }
 
 .diagram-lab-panel-header {
@@ -1481,6 +1544,10 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
 }
 
 @media print {
+  .chord-studio-print-route .chord-diagram-summary-footer {
+    display: none !important;
+  }
+
   /**
    * economy 在部分引擎下会过度“省墨”，与 overflow:hidden 组合时曾出现正文空白；
    * exact 保留前景色与文本绘制（运行时日志：DOM 有文本、颜色正常，仅 PDF 空白）。
@@ -1604,7 +1671,9 @@ aside[data-collapsed="1"] .cs-sidebar-btn {
    * 导致 window.print() / page.pdf 额外生成 1 张空白尾页。
    * 多页场景保持固定页高，以维持分页稳定性。
    */
-  .chord-studio-print-route .ug-score-root[data-page-count="1"] .page-container {
+  .chord-studio-print-route
+    .ug-score-root[data-single-page-auto-height="1"][data-page-count="1"]
+    .page-container {
     height: auto !important;
     min-height: 0 !important;
   }

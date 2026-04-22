@@ -555,28 +555,6 @@ export function StylePanel({
                   value={Math.round(printControls.summaryFretLabelFontSize ?? 18)}
                   onChange={(e) => {
                     const next = Number(e.target.value);
-                    // #region agent log
-                    fetch(
-                      "http://127.0.0.1:7530/ingest/9e58b33a-d497-4dfa-a194-eaadd689525c",
-                      {
-                        method: "POST",
-                        headers: {
-                          "Content-Type": "application/json",
-                          "X-Debug-Session-Id": "6e8d0b",
-                        },
-                        body: JSON.stringify({
-                          sessionId: "6e8d0b",
-                          runId: "pre-fix",
-                          hypothesisId: "H1",
-                          location:
-                            "components/chord-studio/StylePanel.tsx:printControls:summaryFretLabelFontSize:onChange",
-                          message: "ui change summary fret label font size",
-                          data: { next },
-                          timestamp: Date.now(),
-                        }),
-                      },
-                    ).catch(() => {});
-                    // #endregion
                     printControls.setSummaryFretLabelFontSize?.(next);
                   }}
                   className="cs-range mt-1"

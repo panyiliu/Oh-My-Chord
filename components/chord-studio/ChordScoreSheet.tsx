@@ -3,7 +3,7 @@
 /** 打印/预览谱面：迁移到 UG layout engine（single/double 独立断点策略） */
 
 import type { RefObject } from "react";
-import { forwardRef, useEffect, useMemo } from "react";
+import { forwardRef, useMemo } from "react";
 import type { ChordSettings } from "svguitar";
 import { recognizeUnits } from "@/lib/parser/recognizeUnits";
 import type { PrintPaperMeta } from "@/lib/printPaper";
@@ -56,6 +56,8 @@ export type ChordScoreSheetProps = {
     fretLabelOffsetXPx?: number;
     fretLabelLaneWidthPx?: number;
   };
+  /** 打印单页时是否启用 auto-height 特判（默认启用） */
+  enableSinglePageAutoHeightFix?: boolean;
 };
 
 type ScoreBlockProps = {
@@ -99,6 +101,7 @@ type ScoreBlockProps = {
     fretLabelOffsetXPx?: number;
     fretLabelLaneWidthPx?: number;
   };
+  enableSinglePageAutoHeightFix: boolean;
 };
 
 const ScoreBlock = forwardRef<HTMLDivElement, ScoreBlockProps>(
@@ -120,52 +123,12 @@ const ScoreBlock = forwardRef<HTMLDivElement, ScoreBlockProps>(
       summaryDiagramSettings,
       summaryFirstBarreEmphasis,
       summaryDiagramLayout,
+      enableSinglePageAutoHeightFix,
     },
     ref,
   ) {
     const units = useMemo(() => recognizeUnits(rawText), [rawText]);
 
-    useEffect(() => {
-      // Debug: confirm whether chord tokens are recognized from rawText.
-      // This helps verify transpose consistency end-to-end.
-      const chordValues: string[] = [];
-      try {
-        for (const u of units) {
-          if (u.kind !== "CMdAe") continue;
-          for (const tok of u.chordLine) {
-            if (tok.type === "chord" && tok.value.trim() !== "") {
-              chordValues.push(tok.value);
-            }
-          }
-        }
-
-        const firstChord = chordValues[0] ?? "";
-        // #region agent log
-        fetch("http://127.0.0.1:7530/ingest/9e58b33a-d497-4dfa-a194-eaadd689525c", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Debug-Session-Id": "9ee376",
-          },
-          body: JSON.stringify({
-            sessionId: "9ee376",
-            runId: "postfix_chordtokens",
-            hypothesisId: "H9",
-            location: "ChordScoreSheet.tsx:ScoreBlock:recognizedChordTokens",
-            message: "recognized chord tokens from rawText",
-            data: {
-              rawTextPrefix: String(rawText ?? "").slice(0, 80),
-              chordTokenCount: chordValues.length,
-              firstChord,
-            },
-            timestamp: Date.now(),
-          }),
-        }).catch(() => {});
-        // #endregion
-      } catch {
-        // Never break rendering due to debug instrumentation.
-      }
-    }, [units, rawText]);
     const sheetClass = paged
       ? "box-border bg-transparent px-0 py-0"
       : editorFlowMode
@@ -198,6 +161,7 @@ const ScoreBlock = forwardRef<HTMLDivElement, ScoreBlockProps>(
             summaryDiagramSettings={summaryDiagramSettings}
             summaryFirstBarreEmphasis={summaryFirstBarreEmphasis}
             summaryDiagramLayout={summaryDiagramLayout}
+            enableSinglePageAutoHeightFix={enableSinglePageAutoHeightFix}
           />
         </div>
       </div>
@@ -226,6 +190,7 @@ export function ChordScoreSheet({
   summaryDiagramSettings,
   summaryFirstBarreEmphasis,
   summaryDiagramLayout,
+  enableSinglePageAutoHeightFix = true,
 }: ChordScoreSheetProps) {
   void _song;
   const effectiveScoreStyle =
@@ -259,6 +224,7 @@ export function ChordScoreSheet({
     summaryDiagramSettings,
     summaryFirstBarreEmphasis,
     summaryDiagramLayout,
+    enableSinglePageAutoHeightFix,
   };
 
   const paperW = `${paperPreview.widthMm}mm`;

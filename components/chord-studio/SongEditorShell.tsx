@@ -716,6 +716,7 @@ export function SongEditorShell({ songId }: { songId: string }) {
       fontStep: printFontStep,
       twoColumnMode: printTwoColumnMode,
       showMeta: printShowMeta,
+      showChordDiagrams: false,
     });
   }, [
     song,
@@ -896,6 +897,7 @@ export function SongEditorShell({ songId }: { songId: string }) {
                   fontStep: printFontStep,
                   twoColumnMode: printTwoColumnMode,
                   showMeta: printShowMeta,
+                  showChordDiagrams: false,
                 });
                 window.open(shortHref, "_blank", "noopener,noreferrer");
               }}

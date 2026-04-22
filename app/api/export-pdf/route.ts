@@ -14,6 +14,17 @@ const MAX_PRINT_URL_LENGTH = 20000;
 const MAX_RAW_TEXT_LENGTH = 300_000;
 const MAX_TITLE_LENGTH = 200;
 const MAX_ARTIST_LENGTH = 200;
+const MAX_SNAPSHOT_TRACE_ID_LENGTH = 200;
+const MAX_SNAPSHOT_PRINT_PREFS_LENGTH = 50_000;
+const PRINT_SNAPSHOT_STORAGE_PREFIX = "print-snapshot:v2:";
+
+function parseEnvBoolean(raw: string | undefined, defaultValue: boolean): boolean {
+  if (!raw) return defaultValue;
+  const v = raw.trim().toLowerCase();
+  if (v === "1" || v === "true" || v === "on" || v === "yes") return true;
+  if (v === "0" || v === "false" || v === "off" || v === "no") return false;
+  return defaultValue;
+}
 
 function badRequest(message: string, details?: unknown) {
   const body: ExportPdfErrorResponse = { code: "BAD_REQUEST", message, details };
@@ -138,29 +149,73 @@ export async function POST(req: Request) {
 
   // 通过上述校验后，按 ExportPdfRequest 处理
   const normalized = normalizeRequest(payload as ExportPdfRequest);
+  const snapshotTraceId =
+    typeof payload.snapshotTraceId === "string" && payload.snapshotTraceId.trim().length > 0
+      ? payload.snapshotTraceId.trim()
+      : null;
+  if (snapshotTraceId && snapshotTraceId.length > MAX_SNAPSHOT_TRACE_ID_LENGTH) {
+    return badRequest("snapshotTraceId is too long.");
+  }
+  if (payload.snapshotPrintPrefs != null) {
+    try {
+      const raw = JSON.stringify(payload.snapshotPrintPrefs);
+      if (raw.length > MAX_SNAPSHOT_PRINT_PREFS_LENGTH) {
+        return badRequest("snapshotPrintPrefs is too large.");
+      }
+    } catch {
+      return badRequest("snapshotPrintPrefs is invalid.");
+    }
+  }
   const absPrintUrl = toAbsolutePrintUrl(req, normalized.printUrl ?? "");
   if (!absPrintUrl) {
     return badRequest(
       "Missing printUrl. Export must render from /print/* to ensure style/layout parity.",
     );
   }
+  const envPageRangesEnabled = parseEnvBoolean(process.env.PRINT_EXPORT_USE_PAGE_RANGES, true);
+  const requestPageRangesEnabled =
+    payload.exportFeatureFlags?.pageRanges == null
+      ? false
+      : payload.exportFeatureFlags.pageRanges;
+  const pageRangesEnabled = envPageRangesEnabled && requestPageRangesEnabled;
   try {
     const pdfBuffer = await withExportPage(async (page) => {
       let layoutPagesCount = 0;
+      // If the printUrl uses snapshot_key (short link), seed the snapshot into Playwright's
+      // localStorage so /print can resolve it without embedding huge `snapshot=` in the URL.
+      try {
+        const u = new URL(absPrintUrl);
+        const token = u.searchParams.get("snapshot_key");
+        if (token && payload.rawText && payload.song?.title) {
+          const now = Date.now();
+          const snapshot = {
+            id: payload.song.id,
+            title: payload.song.title,
+            artist: typeof payload.song.artist === "string" ? payload.song.artist : "",
+            rawText: payload.rawText,
+            style: payload.style ?? defaultStyleConfig(),
+            printPrefs: payload.snapshotPrintPrefs,
+          };
+          const storageKey = `${PRINT_SNAPSHOT_STORAGE_PREFIX}${token}`;
+          const storageValue = JSON.stringify({ ts: now, snapshot });
+          await page.addInitScript(
+            ({ key, value }) => {
+              try {
+                window.localStorage.setItem(key, value);
+              } catch {
+                // ignore
+              }
+            },
+            { key: storageKey, value: storageValue },
+          );
+        }
+      } catch {
+        // ignore
+      }
       await page.goto(absPrintUrl, { waitUntil: "networkidle" });
-      await waitForPrintLayoutSettled(page);
-      const screenInfo = await page.evaluate(() => {
-        const pages = document.querySelectorAll(".page-container").length;
-        const firstPage = document.querySelector(".page-container");
-        const firstPageText = (firstPage?.textContent ?? "").trim();
-        return {
-          pages,
-          firstPageTextLength: firstPageText.length,
-          firstPageHasSectionTitle: /\[[^\]]+\]/.test(firstPageText),
-        };
-      });
-
+      // Export must settle in print media to avoid screen/print CSS divergence.
       await page.emulateMedia({ media: "print" });
+      await waitForPrintLayoutSettled(page);
       const printInfo = await page.evaluate(() => {
         const pages = document.querySelectorAll(".page-container").length;
         const firstPage = document.querySelector(".page-container");
@@ -222,14 +277,15 @@ export async function POST(req: Request) {
       });
       layoutPagesCount = Number.isFinite(printInfo.pages) ? Math.max(1, printInfo.pages) : 0;
       // attach evidence to node logs (helps debug empty-tail-page incidents)
-      void screenInfo;
       void printInfo;
 
       // preferCSSPageSize: true 会优先使用 @page size + margin
       const buf = await page.pdf({
         printBackground: true,
         preferCSSPageSize: true,
-        ...(layoutPagesCount > 0 ? { pageRanges: `1-${layoutPagesCount}` } : {}),
+        ...(pageRangesEnabled && layoutPagesCount > 0
+          ? { pageRanges: `1-${layoutPagesCount}` }
+          : {}),
         // Header/footer 作为 P1 功能；MVP 先关闭，避免与 @page margin 冲突
         displayHeaderFooter: false,
       });
@@ -245,6 +301,7 @@ export async function POST(req: Request) {
           filename,
         )}"`,
         "Cache-Control": "no-store",
+        ...(snapshotTraceId ? { "X-Print-Snapshot-Id": snapshotTraceId } : {}),
       },
     });
   } catch (e) {

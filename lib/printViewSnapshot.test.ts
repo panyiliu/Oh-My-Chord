@@ -22,6 +22,7 @@ describe("printViewSnapshot", () => {
       twoColumnMode: true,
       twoColumnGapEm: 2.5,
       showMeta: false,
+      showChordDiagrams: true,
     });
 
     const url = new URL(href, "https://example.com");
@@ -31,6 +32,7 @@ describe("printViewSnapshot", () => {
     expect(url.searchParams.get("two_col")).toBe("1");
     expect(url.searchParams.get("col_gap")).toBe("2.5");
     expect(url.searchParams.get("show_meta")).toBe("0");
+    expect(url.searchParams.get("show_chords")).toBe("1");
     expect(url.searchParams.get("snapshot_key")).toBeNull();
 
     const parsedSnapshot = parsePrintSnapshotParam(url.searchParams.get("snapshot"));
@@ -91,10 +93,12 @@ describe("printViewSnapshot", () => {
         fontStep: 0,
         twoColumnMode: false,
         showMeta: true,
+        showChordDiagrams: false,
       });
       const url = new URL(href, "https://example.com");
       expect(url.searchParams.get("snapshot_key")).toBeTruthy();
       expect(url.searchParams.get("snapshot")).toBeNull();
+      expect(url.searchParams.get("show_chords")).toBe("0");
       expect(resolvePrintSnapshotPayload(url.searchParams)).toEqual({
         title: "Keyed Song",
         rawText: "C",

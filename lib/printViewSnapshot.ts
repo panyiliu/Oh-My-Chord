@@ -7,6 +7,34 @@ export type PrintSnapshotPayload = {
   artist?: string;
   rawText: string;
   style?: StyleConfig;
+  printPrefs?: {
+    showMeta?: boolean;
+    showChordDiagrams?: boolean;
+    summaryFretLabelFontSize?: number;
+    summaryTitleFontSize?: number;
+    summaryDiagramCols?: number;
+    summaryDiagramSvgHeightPx?: number;
+    summaryDiagramSvgWidthPx?: number;
+    summaryTitleDiagramGapPx?: number;
+    summaryDiagramFooterGapPx?: number;
+    summaryCardGapPx?: number;
+    summaryFretLabelOffsetXPx?: number;
+    summaryFretLabelLaneWidthPx?: number;
+    summaryCardMinWidthPx?: number;
+    summaryNavArrowSizePx?: number;
+    summaryNavArrowRadiusPx?: number;
+    summaryNavArrowBorderWidthPx?: number;
+    summaryNavArrowOpacity?: number;
+    summaryNavArrowGlyph?: "angle" | "triangle";
+    summaryDiagramStyle?: "normal" | "handdrawn";
+    firstBarreEmphasisEnabled?: boolean;
+    firstBarreStrokeWidthScale?: number;
+    firstBarreFillOpacity?: number;
+    fontStep?: number;
+    paper?: PrintPaperSize;
+    twoColumnMode?: boolean;
+    twoColumnGapEm?: number;
+  };
 };
 
 export type PrintViewState = {
@@ -17,6 +45,8 @@ export type PrintViewState = {
   twoColumnMode: boolean;
   twoColumnGapEm?: number;
   showMeta: boolean;
+  /** Whether to show chord diagrams summary in /print. */
+  showChordDiagrams: boolean;
 };
 
 const PRINT_SNAPSHOT_STORAGE_PREFIX = "print-snapshot:v2:";
@@ -121,7 +151,26 @@ export function buildPrintViewHref(state: PrintViewState): string {
     font_size: String(state.fontStep),
     two_col: state.twoColumnMode ? "1" : "0",
     show_meta: state.showMeta ? "1" : "0",
+    show_chords: state.showChordDiagrams ? "1" : "0",
     snapshot: JSON.stringify(state.snapshot),
+  });
+  if (typeof state.twoColumnGapEm === "number") {
+    qp.set("col_gap", String(state.twoColumnGapEm));
+  }
+  return `/print/${state.songId}?${qp.toString()}`;
+}
+
+export function buildPrintViewHrefWithSnapshotKey(
+  state: Omit<PrintViewState, "snapshot">,
+  snapshotKey: string,
+): string {
+  const qp = new URLSearchParams({
+    paper: state.paper,
+    font_size: String(state.fontStep),
+    two_col: state.twoColumnMode ? "1" : "0",
+    show_meta: state.showMeta ? "1" : "0",
+    show_chords: state.showChordDiagrams ? "1" : "0",
+    snapshot_key: snapshotKey,
   });
   if (typeof state.twoColumnGapEm === "number") {
     qp.set("col_gap", String(state.twoColumnGapEm));
@@ -139,6 +188,7 @@ export function buildPrintViewHrefShort(state: PrintViewState): string {
     font_size: String(state.fontStep),
     two_col: state.twoColumnMode ? "1" : "0",
     show_meta: state.showMeta ? "1" : "0",
+    show_chords: state.showChordDiagrams ? "1" : "0",
   });
   const snapshotKey = saveSnapshotToStorage(state.snapshot);
   if (snapshotKey) qp.set("snapshot_key", snapshotKey);
@@ -147,4 +197,28 @@ export function buildPrintViewHrefShort(state: PrintViewState): string {
     qp.set("col_gap", String(state.twoColumnGapEm));
   }
   return `/print/${state.songId}?${qp.toString()}`;
+}
+
+export async function persistPrintSnapshotToServer(input: {
+  snapshot: PrintSnapshotPayload;
+  ttlMs?: number;
+}): Promise<{ ok: true; id: string; expiresAt: number } | { ok: false }> {
+  if (typeof window === "undefined") return { ok: false };
+  try {
+    const res = await fetch("/api/print-snapshot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    if (!res.ok) return { ok: false };
+    const json = (await res.json()) as unknown;
+    if (!json || typeof json !== "object") return { ok: false };
+    const r = json as { ok?: unknown; id?: unknown; expiresAt?: unknown };
+    if (r.ok !== true || typeof r.id !== "string" || typeof r.expiresAt !== "number") {
+      return { ok: false };
+    }
+    return { ok: true, id: r.id, expiresAt: r.expiresAt };
+  } catch {
+    return { ok: false };
+  }
 }

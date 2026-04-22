@@ -1,9 +1,10 @@
 import SongPrintShell from "@/components/chord-studio/SongPrintShell";
 
-export default function PrintSongPage({
+export default async function PrintSongPage({
   params,
 }: {
-  params: { songId: string };
+  params: Promise<{ songId: string }>;
 }) {
-  return <SongPrintShell songId={params.songId} />;
+  const { songId } = await params;
+  return <SongPrintShell songId={songId} />;
 }

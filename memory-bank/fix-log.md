@@ -6,6 +6,27 @@
 
 （记录从此开始）
 
+## #2026-04-22-01 | Next 15 打印路由 params 同步访问告警
+- 现象：
+  - 访问 `/print/[songId]` 时，控制台出现 `params should be awaited` 的服务端错误提示。
+  - 虽然页面可渲染，但该错误会污染自测结果并掩盖真实回归信号。
+- 原因：
+  - `app/print/[songId]/page.tsx` 里直接同步读取 `params.songId`，不符合当前 Next 动态路由参数访问约束。
+- 方案：
+  - 关键：`app/print/[songId]/page.tsx`
+  - 页面组件改为 `async`，并先 `await params` 后再解构 `songId` 传给 `SongPrintShell`。
+- 结果：已修复（浏览器复测打印页默认/关闭兜底两种 URL，未再出现该错误）
+
+## #2026-04-21-07 | 打印预览不应出现变体左右按钮
+- 现象：
+  - 打印预览页面中，指法图变体左右切换按钮属于交互调参控件，不应在预览/打印语境中出现。
+- 原因：
+  - 汇总区 footer 默认渲染变体导航控件，打印预览路由未做场景化隐藏。
+- 方案：
+  - 关键：`app/globals.css`
+  - 仅在 `.chord-studio-print-route` 下隐藏 `.chord-diagram-summary-footer`，不改组件逻辑与数据流。
+- 结果：已修复（定向回归通过；打印分页诊断维持 `2 -> 2`，无新增网络失败）
+
 ## #2026-04-21-06 | 预览链接过长且短链方案触发 hydration mismatch
 - 现象：
   - 点击预览时地址栏携带完整 `snapshot` JSON，URL 过长，不利于可读性与稳定传输。
@@ -250,3 +271,126 @@
   - 关键：通过 Prisma 直接读取当前曲谱表（`scoreRecord` 或兼容 `songRecord`），按标题规则批量删除记录，并同步删除 `data/scores/*.json` 对应文件。
   - 判定规则：标题 trim 后为 `""`、`"未命名"`、`"untitled"`。
 - 结果：已修复（共命中并删除 23 条；复核剩余未命名为 0）。
+
+## #2026-04-22-02 | 打印分页阶段 3 执行：多页 zoom 降级 + pageRanges 默认关闭 + 单页兜底保留结论
+- 现象：
+  - 打印分页仍依赖三类兜底，阶段 3 需要继续“按证据下线”且每步必须可回滚、可对账。
+- 原因：
+  - 多页临界依赖 `beforeprint zoom`，单页临界依赖 `height:auto` 特判，导出端 `pageRanges` 作为可选硬兜底仍有价值。
+- 方案：
+  - 关键：`components/chord-studio/SongPrintShell.tsx`、`app/api/export-pdf/route.ts`
+  - `beforeprint zoom` 降级为仅多页触发（单页不再应用）
+  - 导出 `pageRanges` 默认关闭（请求未传时按 false），同时保留开关回滚
+  - 单页 `height:auto` 通过基准矩阵确认“暂不可下线”，补充阶段结论文档并新增回归矩阵脚本 `scripts/debug-print-stage3-matrix.mjs`
+- 结果：已修复/已落盘（阶段 3 三项均完成执行结论，证据已写入 `optimizations/print-pagination/artifacts/`）
+
+## #2026-04-22-03 | /print 路由 hydration mismatch（服务端“载入曲库…”与客户端实际页面不一致）
+- 现象：
+  - 访问 `/print/[songId]` 偶发出现 Recoverable Error：`Hydration failed because the server rendered HTML didn't match the client`
+  - 报错对比显示：服务端输出“载入曲库…”占位，客户端首帧直接渲染完整打印页头部
+- 原因：
+  - `SongPrintShell` 首屏渲染依赖客户端状态（store loaded / query 状态），导致 SSR 与客户端首次渲染分支不一致
+- 方案：
+  - 关键：`components/chord-studio/SongPrintShell.tsx`
+  - 新增 `clientHydrated` 门控：首帧统一按未就绪渲染，待 `useEffect` 后再依据真实客户端状态切换内容
+- 结果：已修复（SSR/CSR 首帧分支一致，避免 hydration mismatch）
+
+## #2026-04-22-04 | 导出PDF按钮失效：snapshot 超长导致 printUrl 不可用；改为 snapshot_key 并在服务端注入
+- 现象：
+  - `/print/*` 点击「导出PDF」失败，`/api/export-pdf` 可能返回 4xx/5xx
+  - 长谱面更易复现
+- 原因：
+  - 导出 payload 使用 `buildPrintViewHref()` 将 `snapshot`（含 rawText）全量塞进 query，导致 URL 过长或不稳定
+  - 导出服务端需要一个可复现的 printUrl，且有长度/同源校验
+- 方案：
+  - 关键：`components/chord-studio/SongPrintShell.tsx`、`app/api/export-pdf/route.ts`
+  - 客户端导出 `printUrl` 改为 `buildPrintViewHrefShort()`（优先 `snapshot_key`）
+  - 服务端导出检测 `snapshot_key` 后，使用 `page.addInitScript` 预写 localStorage（`print-snapshot:v2:<token>`），让 `/print` 在导出环境也能还原 snapshot
+  - 补充导出链路脚本验证：`scripts/debug-export-snapshot-key.mjs`
+- 结果：已修复（脚本验证导出 200 且 PDF 可解析；打印页浏览器健康检查无新增报错）
+
+## #2026-04-22-05 | /print 调试噪声请求污染 QA + 首屏门控重复导致稳定性风险
+- 现象：
+  - `/print` 路由 browser QA 中长期出现 `127.0.0.1:7530/ingest/*` 噪声请求，干扰 network 健康判读
+  - dev 场景下偶发 hydration mismatch 日志，首屏门控逻辑存在双状态重复
+- 原因：
+  - 打印链路残留多处历史调试 ingest `fetch`
+  - `SongPrintShell` 同时维护 `clientHydrated` 与 `isHydrated` 两套首屏门控，逻辑冗余
+- 方案：
+  - 关键：
+    - `components/chord-studio/SongPrintShell.tsx`
+    - `components/chord-studio/ChordScoreSheet.tsx`
+    - `components/chord-studio/ug-print/UgScore.tsx`
+    - `components/chord-studio/StylePanel.tsx`
+    - `lib/chordCollection/client.ts`
+  - 删除打印链路内 7530 ingest 调试上报
+  - 将 `/print` 首屏门控收敛为单一 `hasMounted` 分支，SSR/CSR 首帧一致
+- 结果：已修复（browser QA 中 ingest 噪声消失；本轮未再复现 hydration mismatch）
+
+## #2026-04-22-06 | 打印分页回归门禁偶发“假失败”：矩阵日志追加导致 gate 混入历史超时记录
+- 现象：
+  - 运行打印分页回归后，`DOM vs PDF` 门禁摘要在 `default` 场景里偶发出现 `ok=0` 的条目（字段为空），看起来像回归失败。
+  - 实际原因是门禁解析到了历史运行遗留的超时/失败记录（例如指向旧端口的 `page.goto timeout`），与本次运行混在同一个 NDJSON 文件里。
+- 原因：
+  - `scripts/debug-print-stage3-matrix.mjs` 固定向同一个 `debug-print-stage3-matrix.log` 追加写入，不会在每次运行前清空。
+  - `scripts/print-pagination-gate.mjs` 虽会按 `(scenario,songId)` 取最新记录，但当历史失败记录时间戳更新更晚时，会覆盖本次成功记录，导致“假失败”。
+- 方案：
+  - 关键：`scripts/debug-print-stage3-matrix.mjs`、`scripts/print-regression.mjs`
+  - matrix 支持 `MATRIX_LOG_PATH` 并默认在运行前 truncate（`MATRIX_LOG_TRUNCATE=1`）。
+  - 一键回归 runner 默认写入按时间戳命名的新矩阵日志，并把该路径传给 gate，彻底隔离历史记录。
+- 结果：已修复（同一环境重复运行 `print:regress`，`default` 场景不再出现历史超时导致的 `ok=0` 假失败）
+
+## #2026-04-22-07 | /print 打印预览与导出链路分叉导致页数认知不一致
+- 现象：
+  - 同一页面会出现“打印预览页数”与“导出 PDF 页数”认知不一致，问题在系统打印管线下难以稳定复现和回归。
+  - `/print` 顶栏「打印预览」走 `window.print()`，而「导出 PDF」走 `/api/export-pdf`，两条链路行为差异较大。
+- 原因：
+  - `window.print()` 依赖浏览器 + OS 打印管线，受驱动与环境影响；
+  - 导出走 Playwright 服务端渲染，链路可控且可自动化；
+  - 双链路并存导致“同入口下的分页真相不唯一”。
+- 方案：
+  - 关键：`components/chord-studio/SongPrintShell.tsx`
+  - 将「打印预览」改为调用 `/api/export-pdf` 后打开 PDF 预览；
+  - 将「导出 PDF」与「打印预览」统一到 `requestProfessionalPdf(mode)`；
+  - 两按钮共享 payload 与互斥 loading 状态，避免并发导出。
+- 结果：已修复（按钮点击实测均命中 `POST /api/export-pdf 200`；目标样本 `DOM=14 / PDF=14`；交付记录见 `optimizations/print-pagination/artifacts/2026-04-22-print-single-path-via-pdf.md`）
+
+## #2026-04-22-08 | strict v2：启用和弦汇总时首页 `page-container` 内容溢出（delta≈35px）
+- 现象：
+  - `print:gate:layout` 在 strict v2 基准 `71da3dee-1691-4440-a835-914bcc67ff3e` 上稳定报 `container-bottom-overflow delta≈35px`（仅在启用和弦汇总样式断言覆盖时出现）。
+- 原因：
+  - `UgScore` 的首页“汇总区预留高度”来自 `estimatePrintSummaryReservePx()`；该估算在 print-media + SVG 渲染场景下对像素取整与载入时序偏乐观，导致分页仍按 2 页排布但首页实际 DOM 轻微越界。
+- 方案：
+  - 关键：`lib/printSummaryReserveEstimate.ts`
+  - 将 `estimatePrintSummaryReservePx()` 的安全余量从 6px 提升到 48px，覆盖 Chromium 打印介质下的取整与 SVG 抖动，避免首页容器溢出。
+- 结果：
+  - 已修复：`print:gate:layout` 不再报溢出，`print:regress` 全链路通过（dom-vs-pdf / tail-blank / layout-assertions）。
+
+## #2026-04-22-09 | 打印预览/导出 PDF 指法图消失：export 的 printUrl 未携带 showChordDiagrams 状态
+- 现象：
+  - 在页面内预览（/print 页面本身）开启“指法图”后可以看到汇总区
+  - 点击「打印预览」（打开 PDF）或「导出PDF」后，生成的 PDF 中指法图汇总区消失
+- 原因：
+  - 2026-04-22 将 `/print` 顶栏「打印预览/导出PDF」统一走 `/api/export-pdf`（Playwright 新上下文）后，PDF 渲染完全依赖 `payload.printUrl` 打开 `/print/*`
+  - `printUrl` 构建函数 `buildPrintViewHrefShort()` / `buildPrintViewHref()` 未包含“是否显示指法图”的开关参数，导致导出环境中 `/print/*` 按默认值关闭指法图渲染
+- 方案：
+  - 关键：`lib/printViewSnapshot.ts`、`components/chord-studio/SongPrintShell.tsx`
+  - 在 `PrintViewState` 中新增 `showChordDiagrams`，并将其编码为 `/print/*` query：`show_chords=1|0`
+  - `/print` 端在首次解析 URL 时消费 `show_chords`，并在 export payload 生成 `printUrl` 时携带当前 `printShowChordDiagrams`
+  - 同步补齐所有 `buildPrintViewHref*` 调用点与单测，固化 query contract
+- 结果：已修复（`npm test` 全量通过；Playwright 导出链路可复现指法图显示状态）
+
+## #2026-04-22-10 | 指法图大小不一致：预览（Diagram Lab）与打印预览/导出 PDF 缩放契约分叉 + 导出未在 print media settle
+- 现象：
+  - 在“预览”（Diagram Lab）中看到的指法图大小/占用比例，与 `/print` 打印预览与导出 PDF 中的指法图不一致。
+- 原因：
+  - 同一套 `SvguitarChordDiagram` 输出在不同入口使用了不同的外层 CSS 缩放规则：
+    - `/print` 汇总区使用“容器固定高 + svg 100% 填充”（尺寸由 `--chord-diagram-summary-svg-h/w` 约束）。
+    - Diagram Lab 使用 `height:auto/width:auto` 等比策略，导致视觉尺度随容器宽高约束变化而漂移。
+  - 导出链路 `page.pdf()` 虽切换到 print media，但在早期版本中是“先 settle（screen）后 emulate print”，导致 print media 下的尺寸变更不一定触发重排/重绘，放大差异。
+- 方案：
+  - 关键：
+    - `app/globals.css`：Diagram Lab 预览与 summary 的 SVG 规则改为“容器定高 + svg 100% 填充”，与 `/print` 汇总区同一缩放契约。
+    - `app/api/export-pdf/route.ts`：导出 PDF 改为先 `emulateMedia(print)` 再 `waitForPrintLayoutSettled()`，确保在 print media 下完成布局稳定。
+- 结果：
+  - 已修复：同一参数下 Diagram Lab 与 `/print` 的指法图视觉尺度一致性显著提升；`npm test` 与 `npm run print:regress` 通过。

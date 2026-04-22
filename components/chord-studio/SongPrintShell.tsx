@@ -10,7 +10,10 @@ import type { Song, StyleConfig } from "@/lib/types";
 import { loadDb } from "@/lib/storage/chordDb";
 import { printPaperMeta, type PrintPaperSize } from "@/lib/printPaper";
 import {
-  buildPrintViewHref,
+  buildPrintViewHrefShort,
+  buildPrintViewHrefWithSnapshotKey,
+  persistPrintSnapshotToServer,
+  type PrintSnapshotPayload,
   resolvePrintSnapshotPayload,
 } from "@/lib/printViewSnapshot";
 import {
@@ -35,7 +38,7 @@ import {
 const PRINT_FONT_STEP_MIN = -6;
 const PRINT_FONT_STEP_MAX = 10;
 const PRINT_PREVIEW_PREFS_KEY = "print-preview-prefs:v1";
-/** beforeprint 内联 zoom 兜底：优先按分页几何计算，避免 window.print 末页临界取整。 */
+/** beforeprint 内联 zoom（仅 debug/fallback 路径兜底），主验收链路仍以 /api/export-pdf 为准。 */
 const PRINT_SCORE_ZOOM = "0.99";
 const PRINT_SCORE_ZOOM_MIN = 0.95;
 const PRINT_ZOOM_EPSILON = 0.005;
@@ -141,6 +144,31 @@ function resolvePrintPreviewZoom(root: HTMLElement): string {
   return Math.max(PRINT_SCORE_ZOOM_MIN, next).toFixed(3);
 }
 
+function parseFeatureToggle(raw: string | null, defaultValue: boolean): boolean {
+  if (raw == null || raw.trim() === "") return defaultValue;
+  const v = raw.trim().toLowerCase();
+  if (v === "1" || v === "true" || v === "on" || v === "yes") return true;
+  if (v === "0" || v === "false" || v === "off" || v === "no") return false;
+  return defaultValue;
+}
+
+function buildSnapshotTraceIdFromPrintUrl(printUrl: string): string {
+  try {
+    const u = new URL(printUrl, typeof window !== "undefined" ? window.location.origin : "http://localhost");
+    const key = u.searchParams.get("snapshot_key");
+    if (key && key.trim()) return `snapshot_key:${key.trim()}`;
+    const inline = u.searchParams.get("snapshot");
+    if (inline && inline.trim()) return `snapshot_inline:${inline.length}`;
+  } catch {
+    // ignore
+  }
+  return "snapshot_unknown";
+}
+
+function coerceSummaryNavGlyph(v: unknown): "angle" | "triangle" {
+  return v === "triangle" ? "triangle" : "angle";
+}
+
 function HomeDuotoneIcon() {
   return (
     <svg viewBox="0 0 20 20" className="cs-duotone-icon" aria-hidden>
@@ -212,15 +240,32 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const router = useRouter();
   const sp = useSearchParams();
   const urlInitRef = useRef(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   const loaded = useStudioStore((s) => s.loaded);
   const song = useStudioStore((s) => s.songs.find((x) => x.id === songId));
   const openEditor = useStudioStore((s) => s.openEditor);
+  const snapshotKeyFromUrl = sp.get("snapshot_key");
   const snapshotFromUrl = useMemo(() => {
     return resolvePrintSnapshotPayload(sp);
   }, [sp]);
+  const [snapshotFromServer, setSnapshotFromServer] = useState<ReturnType<
+    typeof resolvePrintSnapshotPayload
+  > | null>(null);
   const labSyncEnabled = sp.get("lab_sync") === "1";
   const [labSyncPayload, setLabSyncPayload] = useState<DiagramLabLiveSyncPayload | null>(null);
+  const enablePrintZoomFix = useMemo(
+    () => parseFeatureToggle(sp.get("ff_print_zoom"), true),
+    [sp],
+  );
+  const enableSinglePageAutoHeightFix = useMemo(
+    () => parseFeatureToggle(sp.get("ff_single_page_auto_height"), true),
+    [sp],
+  );
+  const enablePdfPageRangesFix = useMemo(
+    () => parseFeatureToggle(sp.get("ff_page_ranges"), false),
+    [sp],
+  );
 
   const [printShowMeta, setPrintShowMeta] = useState(true);
   const [printShowChordDiagrams, setPrintShowChordDiagrams] = useState(false);
@@ -263,10 +308,44 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   const [printTwoColumnGapEm, setPrintTwoColumnGapEm] = useState(2);
   const [layoutTwoColumnGapEm, setLayoutTwoColumnGapEm] = useState(2);
   const [exportingPdf, setExportingPdf] = useState(false);
+  const [printingPdf, setPrintingPdf] = useState(false);
   const [snapshotStyle, setSnapshotStyle] = useState<StyleConfig | null>(null);
   const gapSliderRef = useRef(2);
   const labSyncUpdatedAtRef = useRef(0);
   const prefsLoadedRef = useRef(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hasMounted) return;
+    if (snapshotFromUrl) {
+      setSnapshotFromServer(null);
+      return;
+    }
+    if (!snapshotKeyFromUrl || !snapshotKeyFromUrl.trim()) return;
+    let cancelled = false;
+    void fetch(`/api/print-snapshot?id=${encodeURIComponent(snapshotKeyFromUrl)}`, {
+      method: "GET",
+      headers: { "Cache-Control": "no-store" },
+    })
+      .then((r) => r.json())
+      .then((j: unknown) => {
+        if (cancelled) return;
+        if (!j || typeof j !== "object") return;
+        const payload = j as { ok?: unknown; snapshot?: unknown };
+        if (payload.ok !== true) return;
+        if (!payload.snapshot || typeof payload.snapshot !== "object") return;
+        const s = payload.snapshot as { title?: unknown; rawText?: unknown };
+        if (typeof s.title !== "string" || typeof s.rawText !== "string") return;
+        setSnapshotFromServer(payload.snapshot as ReturnType<typeof resolvePrintSnapshotPayload>);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [hasMounted, snapshotFromUrl, snapshotKeyFromUrl]);
 
   useEffect(() => {
     if (prefsLoadedRef.current) return;
@@ -307,7 +386,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
   }, []);
 
   useEffect(() => {
-    if (snapshotFromUrl) return;
+    if (snapshotFromUrl || snapshotFromServer) return;
     void loadDb()
       .then((d) => {
         useStudioStore.getState().hydrate(d);
@@ -316,7 +395,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
         console.error("ChordStudio: 读取本地库失败", err);
         useStudioStore.getState().hydrate({ songs: [], playlists: [] });
       });
-  }, [snapshotFromUrl]);
+  }, [snapshotFromUrl, snapshotFromServer]);
 
   useEffect(() => {
     if (urlInitRef.current) return;
@@ -350,6 +429,9 @@ export default function SongPrintShell({ songId }: { songId: string }) {
     }
     const sm = sp.get("show_meta");
     if (sm === "0" || sm === "false") setPrintShowMeta(false);
+    const sc = sp.get("show_chords");
+    if (sc === "1" || sc === "true") setPrintShowChordDiagrams(true);
+    if (sc === "0" || sc === "false") setPrintShowChordDiagrams(false);
   }, [sp]);
 
   useEffect(() => {
@@ -527,43 +609,23 @@ export default function SongPrintShell({ songId }: { songId: string }) {
 
   useEffect(() => {
     const onBeforePrint = () => {
+      if (!enablePrintZoomFix) return;
       setLayoutTwoColumnGapEm(gapSliderRef.current);
       document
         .querySelectorAll(".chord-studio-print-route .ug-score-root")
         .forEach((node) => {
           const root = node as HTMLElement;
+          const pageCount = Number(root.getAttribute("data-page-count") ?? "0");
+          // Stage 3 降级：zoom 仅用于多页临界，单页交给 single-page auto-height 兜底。
+          if (Number.isFinite(pageCount) && pageCount <= 1) {
+            root.style.removeProperty("zoom");
+            return;
+          }
           const nextZoom = resolvePrintPreviewZoom(root);
           root.style.setProperty("zoom", nextZoom);
           // Force reflow so Chromium system print preview picks inline zoom deterministically.
           void root.offsetHeight;
         });
-      // #region agent log
-      fetch(
-        "http://127.0.0.1:7530/ingest/9e58b33a-d497-4dfa-a194-eaadd689525c",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Debug-Session-Id": "a2da1b",
-          },
-          body: JSON.stringify({
-            sessionId: "a2da1b",
-            hypothesisId: "H_print_inline_zoom",
-            location: "SongPrintShell.tsx:beforeprint",
-            message: "inline zoom applied for window.print preview",
-            data: {
-              roots: document.querySelectorAll(
-                ".chord-studio-print-route .ug-score-root",
-              ).length,
-              zoom: Array.from(
-                document.querySelectorAll(".chord-studio-print-route .ug-score-root"),
-              ).map((node) => (node as HTMLElement).style.zoom || PRINT_SCORE_ZOOM),
-            },
-            timestamp: Date.now(),
-          }),
-        },
-      ).catch(() => {});
-      // #endregion
     };
     const onAfterPrint = () => {
       document
@@ -584,7 +646,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
       window.removeEventListener("afterprint", onAfterPrint);
       media.removeEventListener("change", onPrintMediaChange);
     };
-  }, [printTwoColumnMode, printShowMeta, printPaper, printFontStep]);
+  }, [printTwoColumnMode, printShowMeta, printPaper, printFontStep, enablePrintZoomFix]);
 
   useEffect(() => {
     const host = document.querySelector("main.chord-studio-print-column") as HTMLElement | null;
@@ -628,14 +690,15 @@ export default function SongPrintShell({ songId }: { songId: string }) {
         transposeOffset: 0,
       };
     }
-    if (snapshotFromUrl) {
+    const effectiveSnapshot = snapshotFromUrl ?? snapshotFromServer;
+    if (effectiveSnapshot) {
       const now = Date.now();
-      const styleFromSnapshot = snapshotStyle ?? snapshotFromUrl.style ?? defaultStyleConfig();
+      const styleFromSnapshot = snapshotStyle ?? effectiveSnapshot.style ?? defaultStyleConfig();
       return {
-        id: snapshotFromUrl.id ?? songId,
-        title: snapshotFromUrl.title,
-        artist: snapshotFromUrl.artist ?? "",
-        rawText: snapshotFromUrl.rawText,
+        id: effectiveSnapshot.id ?? songId,
+        title: effectiveSnapshot.title,
+        artist: effectiveSnapshot.artist ?? "",
+        rawText: effectiveSnapshot.rawText,
         style: styleFromSnapshot,
         createdAt: now,
         updatedAt: now,
@@ -644,16 +707,96 @@ export default function SongPrintShell({ songId }: { songId: string }) {
       };
     }
     return song ?? undefined;
-  }, [labSyncEnabled, labSyncPayload, snapshotFromUrl, snapshotStyle, songId, song]);
-  const effectiveLoaded = snapshotFromUrl ? true : loaded;
+  }, [
+    labSyncEnabled,
+    labSyncPayload,
+    snapshotFromUrl,
+    snapshotFromServer,
+    snapshotStyle,
+    songId,
+    song,
+  ]);
+  // Keep SSR/CSR first render consistent to avoid hydration mismatch in /print route.
+  // Server always renders before client-side store hydration/search params settle.
+  const effectiveLoaded = hasMounted
+    ? snapshotFromUrl || snapshotFromServer
+      ? true
+      : loaded
+    : false;
 
   useEffect(() => {
-    if (!snapshotFromUrl) {
+    const effectiveSnapshot = snapshotFromUrl ?? snapshotFromServer;
+    if (!effectiveSnapshot) {
       setSnapshotStyle(null);
       return;
     }
-    setSnapshotStyle(snapshotFromUrl.style ?? defaultStyleConfig());
-  }, [snapshotFromUrl]);
+    setSnapshotStyle(effectiveSnapshot.style ?? defaultStyleConfig());
+    const prefs = effectiveSnapshot.printPrefs;
+    if (!prefs || typeof prefs !== "object") return;
+    if (typeof prefs.showMeta === "boolean") setPrintShowMeta(prefs.showMeta);
+    if (typeof prefs.showChordDiagrams === "boolean") {
+      setPrintShowChordDiagrams(prefs.showChordDiagrams);
+    }
+    if (typeof prefs.summaryFretLabelFontSize === "number") {
+      setSummaryFretLabelFontSize(coerceSummaryFretLabelFontSize(prefs.summaryFretLabelFontSize));
+    }
+    if (typeof prefs.summaryTitleFontSize === "number") setSummaryTitleFontSize(prefs.summaryTitleFontSize);
+    if (typeof prefs.summaryDiagramCols === "number") setSummaryDiagramCols(prefs.summaryDiagramCols);
+    if (typeof prefs.summaryDiagramSvgHeightPx === "number") {
+      setSummaryDiagramSvgHeightPx(prefs.summaryDiagramSvgHeightPx);
+    }
+    if (typeof prefs.summaryDiagramSvgWidthPx === "number") {
+      setSummaryDiagramSvgWidthPx(prefs.summaryDiagramSvgWidthPx);
+    }
+    if (typeof prefs.summaryTitleDiagramGapPx === "number") {
+      setSummaryTitleDiagramGapPx(coercePrintSummaryTitleDiagramGapPx(prefs.summaryTitleDiagramGapPx));
+    }
+    if (typeof prefs.summaryDiagramFooterGapPx === "number") {
+      setSummaryDiagramFooterGapPx(coercePrintSummaryDiagramFooterGapPx(prefs.summaryDiagramFooterGapPx));
+    }
+    if (typeof prefs.summaryCardGapPx === "number") {
+      setSummaryCardGapPx(coercePrintSummaryCardGapPx(prefs.summaryCardGapPx));
+    }
+    if (typeof prefs.summaryFretLabelOffsetXPx === "number") {
+      setSummaryFretLabelOffsetXPx(Math.max(-48, Math.min(48, Math.round(prefs.summaryFretLabelOffsetXPx))));
+    }
+    if (typeof prefs.summaryFretLabelLaneWidthPx === "number") {
+      setSummaryFretLabelLaneWidthPx(Math.max(10, Math.min(80, Math.round(prefs.summaryFretLabelLaneWidthPx))));
+    }
+    if (typeof prefs.summaryCardMinWidthPx === "number") {
+      setSummaryCardMinWidthPx(prefs.summaryCardMinWidthPx);
+    }
+    if (typeof prefs.summaryNavArrowSizePx === "number") setSummaryNavArrowSizePx(prefs.summaryNavArrowSizePx);
+    if (typeof prefs.summaryNavArrowRadiusPx === "number") setSummaryNavArrowRadiusPx(prefs.summaryNavArrowRadiusPx);
+    if (typeof prefs.summaryNavArrowBorderWidthPx === "number") {
+      setSummaryNavArrowBorderWidthPx(prefs.summaryNavArrowBorderWidthPx);
+    }
+    if (typeof prefs.summaryNavArrowOpacity === "number") setSummaryNavArrowOpacity(prefs.summaryNavArrowOpacity);
+    if (prefs.summaryNavArrowGlyph != null) {
+      setSummaryNavArrowGlyph(coerceSummaryNavGlyph(prefs.summaryNavArrowGlyph));
+    }
+    if (prefs.summaryDiagramStyle != null) {
+      setSummaryDiagramStyle(prefs.summaryDiagramStyle === "handdrawn" ? "handdrawn" : "normal");
+    }
+    if (typeof prefs.firstBarreEmphasisEnabled === "boolean") {
+      setFirstBarreEmphasisEnabled(prefs.firstBarreEmphasisEnabled);
+    }
+    if (typeof prefs.firstBarreStrokeWidthScale === "number") {
+      setFirstBarreStrokeWidthScale(prefs.firstBarreStrokeWidthScale);
+    }
+    if (typeof prefs.firstBarreFillOpacity === "number") setFirstBarreFillOpacity(prefs.firstBarreFillOpacity);
+    if (typeof prefs.fontStep === "number") {
+      setPrintFontStep(Math.max(PRINT_FONT_STEP_MIN, Math.min(PRINT_FONT_STEP_MAX, Math.round(prefs.fontStep))));
+    }
+    if (prefs.paper === "a4" || prefs.paper === "letter" || prefs.paper === "legal") {
+      setPrintPaper(prefs.paper);
+    }
+    if (typeof prefs.twoColumnMode === "boolean") setPrintTwoColumnMode(prefs.twoColumnMode);
+    if (typeof prefs.twoColumnGapEm === "number") {
+      setPrintTwoColumnGapEm(prefs.twoColumnGapEm);
+      setLayoutTwoColumnGapEm(prefs.twoColumnGapEm);
+    }
+  }, [snapshotFromUrl, snapshotFromServer]);
 
   const scoreStyle = useMemo(() => {
     if (!effectiveSong) return defaultStyleConfig();
@@ -686,62 +829,86 @@ export default function SongPrintShell({ songId }: { songId: string }) {
     ],
   );
 
-  useEffect(() => {
-    // #region agent log
-    fetch("http://127.0.0.1:7530/ingest/9e58b33a-d497-4dfa-a194-eaadd689525c", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "6e8d0b" },
-      body: JSON.stringify({
-        sessionId: "6e8d0b",
-        runId: "pre-fix",
-        hypothesisId: "H1",
-        location: "components/chord-studio/SongPrintShell.tsx:summaryDiagramSettings",
-        message: "print summary diagram settings",
-        data: {
-          summaryFretLabelFontSize,
-          summaryTitleFontSize,
-          summaryDiagramSvgHeightPx,
-          summaryDiagramSvgWidthPx,
-          summaryDiagramCols,
-          summaryCardEnabled,
-          summaryDiagramStyle,
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  }, [
-    summaryFretLabelFontSize,
-    summaryTitleFontSize,
-    summaryDiagramSvgHeightPx,
-    summaryDiagramSvgWidthPx,
-    summaryDiagramCols,
-    summaryCardEnabled,
-    summaryDiagramStyle,
-  ]);
-
   const goEditor = useCallback(() => {
     openEditor(songId);
     router.push("/");
   }, [openEditor, router, songId]);
 
-  const buildExportPayload = useCallback(() => {
+  const buildExportPayload = useCallback(
+    async (): Promise<{
+      song: { id: string; title: string; artist: string };
+      rawText: string;
+      style: StyleConfig;
+      paper: { kind: "A4" } | { kind: "Letter" } | { kind: "Custom"; widthMm: number; heightMm: number };
+      marginsMm: { top: number; right: number; bottom: number; left: number };
+      twoColumn: boolean;
+      twoColumnGapEm: number;
+      includeMeta: boolean;
+      printUrl: string;
+      snapshotTraceId: string;
+      snapshotPrintPrefs: PrintSnapshotPayload["printPrefs"];
+      exportFeatureFlags: { pageRanges: boolean };
+    } | null> => {
     if (!effectiveSong) return null;
-    const printUrl = buildPrintViewHref({
-      songId: effectiveSong.id,
-      snapshot: {
-        id: effectiveSong.id,
-        title: effectiveSong.title,
-        artist: effectiveSong.artist,
-        rawText: effectiveSong.rawText ?? "",
-        style: effectiveSong.style,
+    const snapshot = {
+      id: effectiveSong.id,
+      title: effectiveSong.title,
+      artist: effectiveSong.artist,
+      rawText: effectiveSong.rawText ?? "",
+      style: effectiveSong.style,
+      printPrefs: {
+        showMeta: printShowMeta,
+        showChordDiagrams: printShowChordDiagrams,
+        summaryFretLabelFontSize,
+        summaryTitleFontSize,
+        summaryDiagramCols,
+        summaryDiagramSvgHeightPx,
+        summaryDiagramSvgWidthPx,
+        summaryTitleDiagramGapPx,
+        summaryDiagramFooterGapPx,
+        summaryCardGapPx,
+        summaryFretLabelOffsetXPx,
+        summaryFretLabelLaneWidthPx,
+        summaryCardMinWidthPx,
+        summaryNavArrowSizePx,
+        summaryNavArrowRadiusPx,
+        summaryNavArrowBorderWidthPx,
+        summaryNavArrowOpacity,
+        summaryNavArrowGlyph,
+        summaryDiagramStyle,
+        firstBarreEmphasisEnabled,
+        firstBarreStrokeWidthScale,
+        firstBarreFillOpacity,
+        fontStep: printFontStep,
+        paper: printPaper,
+        twoColumnMode: printTwoColumnMode,
+        twoColumnGapEm: layoutTwoColumnGapEm,
       },
-      paper: printPaper,
-      fontStep: printFontStep,
-      twoColumnMode: printTwoColumnMode,
-      twoColumnGapEm: layoutTwoColumnGapEm,
-      showMeta: printShowMeta,
-    });
+    };
+    const persisted = await persistPrintSnapshotToServer({ snapshot });
+    const printUrl = persisted.ok
+      ? buildPrintViewHrefWithSnapshotKey(
+          {
+            songId: effectiveSong.id,
+            paper: printPaper,
+            fontStep: printFontStep,
+            twoColumnMode: printTwoColumnMode,
+            twoColumnGapEm: layoutTwoColumnGapEm,
+            showMeta: printShowMeta,
+            showChordDiagrams: printShowChordDiagrams,
+          },
+          persisted.id,
+        )
+      : buildPrintViewHrefShort({
+          songId: effectiveSong.id,
+          snapshot,
+          paper: printPaper,
+          fontStep: printFontStep,
+          twoColumnMode: printTwoColumnMode,
+          twoColumnGapEm: layoutTwoColumnGapEm,
+          showMeta: printShowMeta,
+          showChordDiagrams: printShowChordDiagrams,
+        });
     return {
       song: {
         id: effectiveSong.id,
@@ -765,8 +932,14 @@ export default function SongPrintShell({ songId }: { songId: string }) {
       twoColumnGapEm: layoutTwoColumnGapEm,
       includeMeta: printShowMeta,
       printUrl,
+      snapshotTraceId: persisted.ok ? `snapshot_server:${persisted.id}` : buildSnapshotTraceIdFromPrintUrl(printUrl),
+      snapshotPrintPrefs: snapshot.printPrefs,
+      exportFeatureFlags: {
+        pageRanges: enablePdfPageRangesFix,
+      },
     };
-  }, [
+  },
+  [
     effectiveSong,
     scoreStyle,
     printPaper,
@@ -774,42 +947,97 @@ export default function SongPrintShell({ songId }: { songId: string }) {
     printTwoColumnMode,
     layoutTwoColumnGapEm,
     printShowMeta,
+    printShowChordDiagrams,
+    summaryFretLabelFontSize,
+    summaryTitleFontSize,
+    summaryDiagramCols,
+    summaryDiagramSvgHeightPx,
+    summaryDiagramSvgWidthPx,
+    summaryTitleDiagramGapPx,
+    summaryDiagramFooterGapPx,
+    summaryCardGapPx,
+    summaryFretLabelOffsetXPx,
+    summaryFretLabelLaneWidthPx,
+    summaryCardMinWidthPx,
+    summaryNavArrowSizePx,
+    summaryNavArrowRadiusPx,
+    summaryNavArrowBorderWidthPx,
+    summaryNavArrowOpacity,
+    summaryNavArrowGlyph,
+    summaryDiagramStyle,
+    firstBarreEmphasisEnabled,
+    firstBarreStrokeWidthScale,
+    firstBarreFillOpacity,
+    enablePdfPageRangesFix,
     paperPreview.widthMm,
     paperPreview.heightMm,
-  ]);
+  ],
+  );
+
+  const requestProfessionalPdf = useCallback(
+    async (mode: "download" | "print-preview") => {
+      if (!effectiveSong || exportingPdf || printingPdf) return;
+      if (mode === "download") {
+        setExportingPdf(true);
+      } else {
+        setPrintingPdf(true);
+      }
+      try {
+        const payload = await buildExportPayload();
+        if (!payload) return;
+        const res = await fetch("/api/export-pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`导出失败：${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        if (mode === "print-preview") {
+          // 打印统一走 PDF 路径：打开浏览器内置 PDF 预览页，后续由用户触发系统打印。
+          const printTab = window.open("about:blank", "_blank");
+          if (!printTab) {
+            throw new Error("浏览器拦截了打印预览标签页，请允许弹窗后重试。");
+          }
+          printTab.location.href = url;
+          window.setTimeout(() => {
+            URL.revokeObjectURL(url);
+          }, 60_000);
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${effectiveSong.title || "score"}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        console.error(e);
+        alert("专业 PDF 导出失败，请稍后重试。");
+      } finally {
+        if (mode === "download") {
+          setExportingPdf(false);
+        } else {
+          setPrintingPdf(false);
+        }
+      }
+    },
+    [
+      effectiveSong,
+      exportingPdf,
+      printingPdf,
+      buildExportPayload,
+    ],
+  );
 
   const exportProfessionalPdf = useCallback(async () => {
-    if (!effectiveSong || exportingPdf) return;
-    setExportingPdf(true);
-    try {
-      const payload = buildExportPayload();
-      if (!payload) return;
-      const res = await fetch("/api/export-pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`导出失败：${res.status}`);
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${effectiveSong.title || "score"}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      console.error(e);
-      alert("专业 PDF 导出失败，请稍后重试。");
-    } finally {
-      setExportingPdf(false);
-    }
-  }, [
-    effectiveSong,
-    exportingPdf,
-    buildExportPayload,
-  ]);
+    await requestProfessionalPdf("download");
+  }, [requestProfessionalPdf]);
+
+  const openPdfPrintPreview = useCallback(async () => {
+    await requestProfessionalPdf("print-preview");
+  }, [requestProfessionalPdf]);
 
   if (!effectiveLoaded) {
     return (
@@ -860,16 +1088,17 @@ export default function SongPrintShell({ songId }: { songId: string }) {
           </h1>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={openPdfPrintPreview}
+            disabled={exportingPdf || printingPdf}
             className="cs-control cs-btn-icon cs-btn-secondary h-auto rounded-lg px-3 py-1.5 text-xs font-medium sm:text-sm"
           >
             <PrintIcon />
-            打印预览
+            {printingPdf ? "生成预览中..." : "打印预览"}
           </button>
           <button
             type="button"
             onClick={exportProfessionalPdf}
-            disabled={exportingPdf}
+            disabled={exportingPdf || printingPdf}
             className="cs-control cs-btn-icon chord-print-export-btn h-auto rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-60 sm:text-sm"
           >
             <PdfIcon />
@@ -963,6 +1192,7 @@ export default function SongPrintShell({ songId }: { songId: string }) {
                   fretLabelOffsetXPx: summaryFretLabelOffsetXPx,
                   fretLabelLaneWidthPx: summaryFretLabelLaneWidthPx,
                 }}
+                enableSinglePageAutoHeightFix={enableSinglePageAutoHeightFix}
               />
             </div>
           </main>
